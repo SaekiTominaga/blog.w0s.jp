@@ -59,6 +59,10 @@
 	border-inline-width: 1px;
 	border-style: solid;
 	border-color: var(--border-color-dark);
+
+	&:focus {
+		outline: none;
+	}
 }
 
 /* ===== 記事一覧 ===== */
