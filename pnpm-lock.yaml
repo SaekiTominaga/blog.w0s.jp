@@ -201,8 +201,8 @@ importers:
         specifier: '=7.0.2008'
         version: 7.0.2008
       prettier-plugin-ejs:
-        specifier: '=1.0.3'
-        version: 1.0.3(prettier@3.10.1)
+        specifier: '=1.0.4'
+        version: 1.0.4(prettier@3.10.1)
       rimraf:
         specifier: '=6.1.4'
         version: 6.1.4
@@ -3255,8 +3255,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier-plugin-ejs@1.0.3:
-    resolution: {integrity: sha512-wTL4U/ou6dHHp1ZTfS67SHVb/dRgVhpIOTgCvkgdqF/Lw6A472W90dxFtsWSXIR7GmLZRgZb2PdArR9ozxX7cg==}
+  prettier-plugin-ejs@1.0.4:
+    resolution: {integrity: sha512-AMSH7yxih0WCSiRDb7gVFFxpd2NSa64ZxSANEOh73nqq8A7em6rddvIPYdqtrjF+NbvkZgZFo/Hesrq7h/uJZQ==}
     peerDependencies:
       prettier: 2.x - 3.x
 
@@ -6747,7 +6747,7 @@ snapshots:
   prelude-ls@1.2.1:
     optional: true
 
-  prettier-plugin-ejs@1.0.3(prettier@3.10.1):
+  prettier-plugin-ejs@1.0.4(prettier@3.10.1):
     dependencies:
       prettier: 3.10.1
 
