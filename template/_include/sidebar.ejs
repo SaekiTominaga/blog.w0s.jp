@@ -14,12 +14,16 @@
 						<%_ if (categoryName === countData.categoryName) { _%>
 						<a aria-current="page">
 							<%= countData.categoryName %>
-							<span class="p-sidebar-link__icon c-entry-count"><span class="c-entry-count__num"><%= countData.count %></span>件</span>
+							<span class="p-sidebar-link__icon c-entry-count"
+								><span class="c-entry-count__num"><%= countData.count %></span>件</span
+							>
 						</a>
 						<%_ } else { _%>
 						<a href="/category/<%= encodeURI(countData.categoryName) %>">
 							<%= countData.categoryName %>
-							<span class="p-sidebar-link__icon c-entry-count"><span class="c-entry-count__num"><%= countData.count %></span>件</span>
+							<span class="p-sidebar-link__icon c-entry-count"
+								><span class="c-entry-count__num"><%= countData.count %></span>件</span
+							>
 						</a>
 						<%_ } _%>
 					</li>
@@ -31,7 +35,9 @@
 					<li>
 						<a href="/category/<%= encodeURI(countData.categoryName) %>">
 							<%= countData.categoryName %>
-							<span class="p-sidebar-link__icon c-entry-count"><span class="c-entry-count__num"><%= countData.count %></span>件</span>
+							<span class="p-sidebar-link__icon c-entry-count"
+								><span class="c-entry-count__num"><%= countData.count %></span>件</span
+							>
 						</a>
 					</li>
 					<%_ } _%>
