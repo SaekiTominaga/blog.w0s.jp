@@ -61,7 +61,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 				properties: {
 					src: `/entry/image/thumb/${filename}@d=${String(IMAGE_MAX_DIMENSIONS.width)}x${String(IMAGE_MAX_DIMENSIONS.height)};q=60.avif`,
 					srcset: `/entry/image/thumb/${filename}@d=${String(IMAGE_MAX_DIMENSIONS.width * 2)}x${String(IMAGE_MAX_DIMENSIONS.height * 2)};q=30.avif 2x`,
-					alt: 'サムネイル画像',
+					alt: '画像',
 					width: width,
 					height: height,
 					className: ['p-embed__image'],
@@ -138,7 +138,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 					},
 					{
 						type: 'text',
-						value: 'オリジナル画像',
+						value: '画像のみで表示',
 					},
 				],
 			});
