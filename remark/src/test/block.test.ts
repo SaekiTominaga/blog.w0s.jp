@@ -1058,9 +1058,9 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="サムネイル画像" class="p-embed__image" /></div>
+	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
 	<figcaption class="c-caption">
-		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />オリジナル画像</a>
+		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
 </figure>
 `.trim(),
@@ -1136,9 +1136,9 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="サムネイル画像" width="640" height="427" class="p-embed__image" /></div>
+	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" width="640" height="427" class="p-embed__image" /></div>
 	<figcaption class="c-caption">
-		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />オリジナル画像</a>
+		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
 </figure>
 `.trim(),
@@ -1195,10 +1195,10 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="サムネイル画像" class="p-embed__image" /></div>
+	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title <code>code</code></span
-		><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />オリジナル画像</a>
+		><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
 </figure>
 `.trim(),
@@ -1217,9 +1217,9 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="サムネイル画像" class="p-embed__image" /></div>
+	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
 	<figcaption class="c-caption">
-		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />オリジナル画像</a>
+		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
 </figure>
 `.trim(),
@@ -1238,9 +1238,9 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="サムネイル画像" class="p-embed__image" /></div>
+	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
 	<figcaption class="c-caption">
-		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />オリジナル画像</a>
+		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
 </figure>
 `.trim(),
