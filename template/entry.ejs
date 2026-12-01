@@ -78,7 +78,9 @@
 
 								<ul class="p-entry-footer-category__list">
 									<%_ for (const categoryName of categoryNames) { _%>
-									<li><a href="/category/<%= encodeURI(categoryName) %>" rel="tag"><%= categoryName %></a></li>
+									<li>
+										<a href="/category/<%= encodeURI(categoryName) %>" rel="tag"><%= categoryName %></a>
+									</li>
 									<%_ } _%>
 								</ul>
 							</section>
