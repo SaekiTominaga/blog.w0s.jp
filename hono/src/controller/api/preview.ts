@@ -19,6 +19,7 @@ export const previewApp = new Hono<{ Variables: Variables }>().post(validatorJso
 
 	const previewData: PreviewData = {
 		html: value.toString(),
+		// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 		messages: messages,
 	};
 
