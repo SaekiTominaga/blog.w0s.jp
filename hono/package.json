@@ -25,7 +25,7 @@
 		"kysely": "=0.29.9",
 		"maxmind": "=5.1.0",
 		"nodemailer": "=10.6.2",
-		"sharp": "=0.35.5",
+		"sharp": "=0.35.6",
 		"whatwg-mimetype": "=5.0.0",
 		"winston": "=3.19.0",
 		"winston-transport": "=4.9.0"
