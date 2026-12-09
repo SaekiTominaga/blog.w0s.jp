@@ -367,8 +367,8 @@ importers:
         specifier: '=5.1.0'
         version: 5.1.0
       nodemailer:
-        specifier: '=10.6.2'
-        version: 10.6.2
+        specifier: '=10.6.3'
+        version: 10.6.3
       sharp:
         specifier: '=0.35.6'
         version: 0.35.6(@types/node@26.6.6)
@@ -3046,8 +3046,8 @@ packages:
     resolution: {integrity: sha512-OmO8+GM1JUZqXET720VrJCwkjUCXmCMQm0Z3UDDRbfNLHS4NEAvY60j5jiFv0tkKw2PNNlqOLhahVmwJIOLDIQ==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.2:
-    resolution: {integrity: sha512-YZFYjE+wUnu1/lCmB/maoHrU2S1WEsHX+1+91CBX4YCEuvr+Gh/ZJ0GWlaaUJ0iMfzKwYEBXfOK4YO5QLEbRMw==}
+  nodemailer@10.6.3:
+    resolution: {integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==}
     engines: {node: '>=20.0.0'}
 
   nth-check@2.1.1:
@@ -6532,7 +6532,7 @@ snapshots:
 
   node-releases@2.0.60: {}
 
-  nodemailer@10.6.2: {}
+  nodemailer@10.6.3: {}
 
   nth-check@2.1.1:
     dependencies:
