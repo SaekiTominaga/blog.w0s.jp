@@ -173,7 +173,7 @@
 	}
 
 	&::part(popover__hide):hover {
-		background-color: oklch(from var(--color-black) l c h / 10%);
+		background-color: alpha(from var(--color-black) / 10%);
 	}
 
 	&::part(popover__hide):focus {

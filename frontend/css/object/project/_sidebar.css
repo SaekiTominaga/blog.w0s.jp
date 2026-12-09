@@ -128,7 +128,7 @@
 		contain: content;
 		outline-offset: -1px;
 		outline-width: var(--outline-width-bold);
-		background-color: oklch(from var(--color-aqua) l c h / 12.5%);
+		background-color: alpha(from var(--color-aqua) / 12.5%);
 		padding-block: var(--_padding-block);
 		padding-inline: var(--_padding-inline);
 		min-block-size: var(--_min-block-size);
@@ -157,7 +157,7 @@
 			&:hover {
 				--_icon-color: var(--color-gray);
 
-				background-color: oklch(from var(--color-yellow) l c h / 25%);
+				background-color: alpha(from var(--color-yellow) / 25%);
 			}
 		}
 	}
@@ -174,7 +174,7 @@
 					background-color: var(--bgcolor-light);
 
 					&:hover {
-						background-color: oklch(from var(--color-yellow) l c h / 25%);
+						background-color: alpha(from var(--color-yellow) / 25%);
 					}
 				}
 			}

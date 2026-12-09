@@ -38,7 +38,7 @@
 	--box-shadow-color: var(--border-color-light);
 
 	--text-shadow-length: 0 0 0.05em;
-	--text-shadow-color: oklch(from currentColor l c h / 25%);
+	--text-shadow-color: alpha(from currentColor / 25%);
 
 	/* ===== text ===== */
 	--line-height-wide: 1.8; /* 広い行高さ（本文など） */
