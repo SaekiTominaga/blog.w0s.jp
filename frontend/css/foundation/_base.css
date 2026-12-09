@@ -23,7 +23,7 @@ textarea {
 head /* for iOS Vialdi 7.7 (Force a dark theme on all websites) */,
 body {
 	background-color: oklch(99.836% 0.0079 106.54deg)
-		/* 本来の意図は `oklch(from var(--color-yellow) l c h / 2.5%)` だが、iOS Vivaldi の強制ダークテーマのためにアルファチャネルなしの表現で代用 */;
+		/* 本来の意図は `alpha(from var(--color-yellow) / 2.5%)` だが、iOS Vivaldi の強制ダークテーマのためにアルファチャネルなしの表現で代用 */;
 	color: inherit;
 
 	@media print {
@@ -118,7 +118,7 @@ code {
 }
 
 q {
-	background-image: linear-gradient(transparent, transparent 75%, oklch(from var(--color-yellow) l c h / 50%) 75%);
+	background-image: linear-gradient(transparent, transparent 75%, alpha(from var(--color-yellow) / 50%) 75%);
 	quotes: "\201C" "\201D" "\2018" "\2019";
 
 	&::before {
