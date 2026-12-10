@@ -182,7 +182,7 @@ await test('unordered list', async (t) => {
 	<li>list1</li>
 	<li>
 		list2
-		<ul class="p-list">
+		<ul>
 			<li>list3</li>
 		</ul>
 	</li>

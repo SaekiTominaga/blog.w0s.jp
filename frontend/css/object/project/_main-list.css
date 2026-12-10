@@ -15,13 +15,23 @@
 	& ul {
 		padding-inline-start: 1em;
 	}
+}
 
-	& > li > ul {
+@scope (.p-list) to (ul) {
+	:scope {
+		list-style-type: disc;
+	}
+}
+
+@scope (.p-list > li > ul) to (ul) {
+	:scope {
 		list-style-type: circle;
+	}
+}
 
-		& > li > ul {
-			list-style-type: square;
-		}
+@scope (.p-list > li > ul > li > ul) to (ul) {
+	:scope {
+		list-style-type: square;
 	}
 }
 

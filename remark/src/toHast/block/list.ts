@@ -1,28 +1,24 @@
-import type { ElementContent, Properties } from 'hast';
-import type { List } from 'mdast';
+import type { ElementContent } from 'hast';
+import type { List, Parent } from 'mdast';
 import type { State } from 'mdast-util-to-hast';
 
 /**
  * <ol>, <ul>
  */
 
-export const listToHast = (state: State, node: List): ElementContent | ElementContent[] | undefined => {
+export const listToHast = (state: State, node: List, parent: Parent | undefined): ElementContent | ElementContent[] | undefined => {
 	const listItems = node.children;
 
-	/* Ordered list */
 	if (node.ordered) {
-		const attributes: Properties = {
-			className: ['p-list-num'],
-			'data-digit': listItems.length.toString().length,
-		};
-		if (node.start !== null && node.start !== undefined && node.start !== 1) {
-			attributes.start = node.start;
-		}
-
+		/* Ordered list */
 		return {
 			type: 'element',
 			tagName: 'ol',
-			properties: attributes,
+			properties: {
+				className: ['p-list-num'],
+				'data-digit': listItems.length.toString().length,
+				start: node.start !== null && node.start !== 1 ? node.start : undefined,
+			},
 			children: state.all(node),
 		};
 	}
@@ -32,7 +28,7 @@ export const listToHast = (state: State, node: List): ElementContent | ElementCo
 		type: 'element',
 		tagName: 'ul',
 		properties: {
-			className: ['p-list'],
+			className: parent?.type !== 'listItem' ? ['p-list'] : undefined,
 		},
 		children: state.all(node),
 	};
