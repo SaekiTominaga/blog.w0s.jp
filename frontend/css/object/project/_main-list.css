@@ -4,19 +4,23 @@
 
 /* ===== 通常リスト ===== */
 .p-list {
-	& > li {
-		margin-inline-start: 1em;
-		list-style-type: disc;
+	list-style-type: disc;
 
-		& + li {
-			margin-block-start: 0.5em;
-		}
+	& li + li,
+	& ul {
+		margin-block-start: 0.5em;
+	}
 
-		& > .p-list {
-			& > li {
-				margin-block-start: 0.25em;
-				list-style-type: circle;
-			}
+	&,
+	& ul {
+		padding-inline-start: 1em;
+	}
+
+	& > li > ul {
+		list-style-type: circle;
+
+		& > li > ul {
+			list-style-type: square;
 		}
 	}
 }
@@ -25,7 +29,8 @@
 .p-list-num {
 	--_digit: attr(data-digit ch, 1ch);
 
-	margin-inline-start: calc(var(--_digit) + 2ch);
+	padding-inline-start: calc(var(--_digit) + 2ch);
+	list-style-type: decimal; /* for Safari https://bugs.webkit.org/show_bug.cgi?id=204163 */
 
 	@supports not (x: attr(x ch)) {
 		&[data-digit="1"] {
@@ -41,17 +46,17 @@
 		}
 	}
 
+	& li + li {
+		margin-block-start: 0.5em;
+	}
+
 	& > li {
-		list-style-type: decimal; /* for Safari https://bugs.webkit.org/show_bug.cgi?id=204163 */
 		counter-increment: item;
 
 		&::marker {
-			font-family: monospace;
+			font-family: ui-monospace, monospace; /* Specifying multiple values prevents the font size from becoming smaller */
+			font-size-adjust: 0.5;
 			content: counter(item) ". ";
-		}
-
-		& + li {
-			margin-block-start: 0.5em;
 		}
 	}
 }
