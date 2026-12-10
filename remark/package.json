@@ -18,7 +18,7 @@
 		"better-sqlite3": "=13.2.0",
 		"dayjs": "=1.11.23",
 		"github-slugger": "=2.0.0",
-		"hast-util-select": "=6.0.5",
+		"hast-util-select": "=7.0.0",
 		"highlight.js": "=11.12.0",
 		"kysely": "=0.29.9",
 		"mdast-util-definition-list": "=2.0.1",
@@ -67,7 +67,7 @@
 		"unist-util-generated": "=3.0.0",
 		"unist-util-is": "=6.0.1",
 		"unist-util-remove": "=4.0.0",
-		"unist-util-select": "=5.1.0",
+		"unist-util-select": "=6.0.0",
 		"unist-util-visit": "=5.2.0",
 		"vfile": "=6.0.3"
 	},
