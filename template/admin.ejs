@@ -298,10 +298,10 @@
 							<div class="p-form-grid">
 								<div class="p-form-grid__group">
 									<fieldset>
-										<legend class="p-form-grid__legend"><label for="c-input-media" class="c-label">ファイル</label></legend>
+										<legend class="p-form-grid__legend"><label for="fc-media" class="c-label">ファイル</label></legend>
 										<div class="p-form-grid__contents">
 											<div class="c-form-controls">
-												<p><input type="file" class="c-input-file js-input-file-preview" id="c-input-media" name="files" accept="image/*,video/*" required="" multiple="" data-preview="image-preview" /></p>
+												<p><input type="file" class="c-input-file js-input-file-preview" id="fc-media" name="files" accept="image/*,video/*" required="" multiple="" data-preview="image-preview" /></p>
 												<p>
 													<label class="c-label -check"><input type="checkbox" name="overwrite" /><span class="c-label__text">上書き許可</span></label>
 												</p>
@@ -310,7 +310,7 @@
 												<ul class="p-image-preview">
 													<template id="image-preview">
 														<li>
-															<output for="c-input-media"><code>${name}</code> (<data value="${size}">${size} byte</data>) はプレビューできません。</output>
+															<output for="fc-media"><code>${name}</code> (<data value="${size}">${size} byte</data>) はプレビューできません。</output>
 														</li>
 													</template>
 												</ul>
