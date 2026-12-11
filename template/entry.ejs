@@ -104,26 +104,26 @@
 							</section>
 
 							<%_ if (relations.length > 0) { _%>
-							<section class="p-entry-footer-relation p-box">
-								<h2 class="p-box__hdg">関連記事</h2>
+							<section class="p-entry-footer-relation">
+								<h2 class="p-entry-footer-relation__hdg">関連記事</h2>
 
-								<ul class="c-grid -wide">
+								<ul class="p-entry-footer-relation__list">
 									<%_ for (const relation of relations) { _%>
 									<li class="c-grid__item">
-										<div class="c-entry-link">
+										<div class="p-entry-footer-relation-item">
 											<a href="<%= relation.id %>">
-												<span class="c-entry-link__title"><%- relation.title %></span>
-												<span class="c-entry-link__thumb">
+												<span class="p-entry-footer-relation-item__thumb">
 													<%_ if (relation.imageInternal !== undefined) { _%>
-													<img src="/entry/image/thumb/<%= relation.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= relation.imageInternal %>@d=360x240;q=30.avif 2x" alt="" class="c-entry-link__image" />
+													<img src="/entry/image/thumb/<%= relation.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= relation.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
 													<%_ } else if (relation.imageExternal !== undefined) { _%>
-													<img src="<%= relation.imageExternal.toString() %>" alt="" class="c-entry-link__image" />
+													<img src="<%= relation.imageExternal.toString() %>" alt="" />
 													<%_ } else { _%>
-													<img src="/image/noimage.svg" alt="" width="180" height="120" class="c-entry-link__image" />
+													<img src="/image/noimage.svg" alt="" width="180" height="120" />
 													<%_ } _%>
 												</span>
+												<span class="p-entry-footer-relation-item__title"><%- relation.title %></span>
 											</a>
-											<div class="c-entry-link__date">
+											<div class="p-entry-footer-relation-item__meta">
 												<time datetime="<%= relation.registedAt.format('YYYY-MM-DDTHH:mm:ssZ') %>"><%= relation.registedAt.format('YYYY年M月D日') %></time>
 											</div>
 										</div>

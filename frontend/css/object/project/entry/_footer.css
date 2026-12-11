@@ -51,9 +51,71 @@
 .p-entry-footer-action {
 }
 
-/* 関連記事 */
+/* 関連記事エリア */
 .p-entry-footer-relation {
+	border: 1px solid var(--border-color-dark);
+	border-radius: var(--border-radius-normal);
+	background-color: var(--color-white);
+	padding: 1em;
+
 	.p-entry__footer > & {
 		margin-block-start: calc(var(--stack-margin-base) * 3);
 	}
+}
+
+.p-entry-footer-relation__hdg {
+	line-height: var(--line-height-narrow);
+}
+
+.p-entry-footer-relation__list {
+	display: block grid;
+	grid-template-columns: repeat(auto-fill, 180px);
+	gap: 30px;
+}
+
+/* 関連記事 */
+.p-entry-footer-relation-item {
+	display: block grid;
+	gap: 0.5em;
+	line-height: var(--line-height-narrow);
+
+	& > :any-link {
+		border-radius: var(--border-radius-small);
+		pointer-events: none;
+
+		&:focus {
+			outline: var(--outline-width-bold) solid var(--outline-color);
+			outline-offset: 0.25em;
+		}
+	}
+}
+
+/* stylelint-disable property-layout-mappings */
+.p-entry-footer-relation-item__thumb {
+	display: block grid;
+	align-items: center;
+	margin-block-end: 0.5em;
+	width: 180px;
+	height: 120px;
+
+	& > img {
+		border: 1px solid var(--color-black);
+		max-width: 100%;
+		height: auto;
+		pointer-events: auto;
+
+		:any-link:hover & {
+			box-shadow: var(--box-shadow-length-standout) var(--box-shadow-color);
+		}
+	}
+}
+/* stylelint-enable property-layout-mappings */
+
+.p-entry-footer-relation-item__title {
+	pointer-events: auto;
+}
+
+.p-entry-footer-relation-item__meta {
+	display: block grid;
+	font-size: calc(100% / pow(var(--font-ratio), 1));
 }
