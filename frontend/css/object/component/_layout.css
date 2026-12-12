@@ -3,7 +3,7 @@
  * ============================== */
 
 /* ===== Stack ===== */
-:is(.l-content__header, .l-content__body, .l-content__footer, .c-stack, .p-section, .p-quote, .p-box) {
+:is(.l-content__header, .l-content__body, .l-content__footer, .c-stack, .p-section, .p-quote, .p-box, .p-entry-footer-relation) {
 	& > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
@@ -35,7 +35,6 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(var(--_min-inline-size), 100%), 1fr));
 	gap: var(--_gap-row) var(--_gap-col);
 
-	/* 2カラム */
 	&.-wide {
 		--_min-inline-size: 360px;
 	}
