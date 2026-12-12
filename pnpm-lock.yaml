@@ -274,8 +274,8 @@ importers:
         specifier: '=4.0.0'
         version: 4.0.0(postcss@8.5.34)
       '@rollup/plugin-commonjs':
-        specifier: '=29.0.3'
-        version: 29.0.3(rollup@4.70.0)
+        specifier: '=29.1.0'
+        version: 29.1.0(rollup@4.70.0)
       '@rollup/plugin-node-resolve':
         specifier: '=16.0.3'
         version: 16.0.3(rollup@4.70.0)
@@ -1503,11 +1503,11 @@ packages:
     resolution: {integrity: sha512-IDF4UXBNOaCeLoEpVxf5Bg85KOWdeuBEkbo1rGzS2vXcbD+GT1asBSeeTC+5BgW6NFTHVByd6N5giHsFPGtwAA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@rollup/plugin-commonjs@29.0.3':
-    resolution: {integrity: sha512-ZaOxZceP7SOUW7Lqw5IRVweSQYWaeIPnXIGLiB690EBA3FGJTO40EEr2L5yZplJWsgTCogILRSpcAe7+U0Otdg==}
+  '@rollup/plugin-commonjs@29.1.0':
+    resolution: {integrity: sha512-JgYUVs1MX2AtgeaksP4y0wWhc6mVjbGLWElxwycF2uspybSU2Souhsk8FprnhiAdLONVDq6qn9g9vJu6T9g+dw==}
     engines: {node: '>=16.0.0 || 14 >= 14.17'}
     peerDependencies:
-      rollup: ^2.68.0||^3.0.0||^4.0.0
+      rollup: ^2.68.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -1535,6 +1535,15 @@ packages:
     engines: {node: '>=14.0.0'}
     peerDependencies:
       rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
+    peerDependenciesMeta:
+      rollup:
+        optional: true
+
+  '@rollup/pluginutils@5.6.1':
+    resolution: {integrity: sha512-UlITTvTz384lAedpWucinI8jncqZ8tTf4CqupMVwu5NAoLYkugx4qQuw6WhST2gYKjg5UKiklmg32imWF2bX8Q==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -4739,9 +4748,9 @@ snapshots:
 
   '@oxlint/plugins@1.82.0': {}
 
-  '@rollup/plugin-commonjs@29.0.3(rollup@4.70.0)':
+  '@rollup/plugin-commonjs@29.1.0(rollup@4.70.0)':
     dependencies:
-      '@rollup/pluginutils': 5.4.0(rollup@4.70.0)
+      '@rollup/pluginutils': 5.6.1(rollup@4.70.0)
       commondir: 1.0.1
       estree-walker: 2.0.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -4771,6 +4780,14 @@ snapshots:
   '@rollup/pluginutils@5.4.0(rollup@4.70.0)':
     dependencies:
       '@types/estree': 1.0.9
+      estree-walker: 2.0.2
+      picomatch: 4.0.7
+    optionalDependencies:
+      rollup: 4.70.0
+
+  '@rollup/pluginutils@5.6.1(rollup@4.70.0)':
+    dependencies:
+      '@types/estree': 1.0.11
       estree-walker: 2.0.2
       picomatch: 4.0.7
     optionalDependencies:
@@ -5494,7 +5511,7 @@ snapshots:
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       ajv: 6.15.0
       cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@10.2.2)
@@ -5847,7 +5864,7 @@ snapshots:
 
   is-reference@1.2.1:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
 
   is-reference@3.0.3:
     dependencies:
