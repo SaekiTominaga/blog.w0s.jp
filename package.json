@@ -13,7 +13,7 @@
 		"prettier": "=3.10.2"
 	},
 	"devDependencies": {
-		"@markuplint/ejs-parser": "=5.4.0",
+		"@markuplint/ejs-parser": "=5.8.0",
 		"@types/node": "=26.6.6",
 		"@w0s/markuplint-config": "=4.0.4",
 		"@w0s/oxlint-config": "=1.0.9",
