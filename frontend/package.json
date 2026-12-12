@@ -36,7 +36,7 @@
 	},
 	"devDependencies": {
 		"@csstools/postcss-global-data": "=4.0.0",
-		"@rollup/plugin-commonjs": "=29.0.3",
+		"@rollup/plugin-commonjs": "=29.1.0",
 		"@rollup/plugin-node-resolve": "=16.0.3",
 		"@rollup/plugin-sucrase": "=5.1.0",
 		"@types/jsdom": "=30.0.0",
@@ -50,7 +50,7 @@
 		"postcss-discard-empty": "=9.0.8",
 		"postcss-import": "=17.0.1",
 		"postcss-nesting": "=14.0.3",
-		"rollup": "=4.69.3",
+		"rollup": "=4.70.0",
 		"rollup-plugin-prettier": "=4.2.0"
 	},
 	"packageManager": "pnpm@12.16.1"
