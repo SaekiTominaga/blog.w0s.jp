@@ -318,7 +318,7 @@ app.onError(async (err, context) => {
 	return context.html(html, status, Object.fromEntries(headers.entries()));
 });
 
-if (process.env['TEST'] !== 'test') {
+if (process.env['ENV'] !== 'test') {
 	const logger = getLogger(path.basename(import.meta.url));
 
 	serve(

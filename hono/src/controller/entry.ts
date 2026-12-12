@@ -29,10 +29,12 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 
 	const htmlFilePath = `${env('ROOT')}/${env('HTML_DIR')}/${configEntry.html.directory}/${String(entryId)}.html`;
 
-	const response = await readCache(context, htmlFilePath);
-	if (response !== undefined) {
-		/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
-		return response;
+	if (process.env['ENV'] !== 'dev') {
+		const response = await readCache(context, htmlFilePath);
+		if (response !== undefined) {
+			/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
+			return response;
+		}
 	}
 
 	/* DB からデータ取得 */
