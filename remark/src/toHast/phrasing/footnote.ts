@@ -33,7 +33,7 @@ export const footnoteReferenceToHast = (state: State, node: FootnoteReference): 
 		type: 'element',
 		tagName: 'footnote-reference',
 		properties: {
-			ignore: '.p-footnote__backref',
+			ignore: '.entry-footnote__backref',
 			'popover-label': '脚注',
 			className: ['c-footnote-ref'],
 		},

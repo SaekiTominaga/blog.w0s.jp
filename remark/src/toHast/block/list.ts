@@ -15,7 +15,7 @@ export const listToHast = (state: State, node: List, parent: Parent | undefined)
 			type: 'element',
 			tagName: 'ol',
 			properties: {
-				className: ['p-list-num'],
+				className: ['entry-list-ordered'],
 				'data-digit': listItems.length.toString().length,
 				start: node.start !== null && node.start !== 1 ? node.start : undefined,
 			},
@@ -28,7 +28,7 @@ export const listToHast = (state: State, node: List, parent: Parent | undefined)
 		type: 'element',
 		tagName: 'ul',
 		properties: {
-			className: parent?.type !== 'listItem' ? ['p-list'] : undefined,
+			className: parent?.type !== 'listItem' ? ['entry-list'] : undefined,
 		},
 		children: state.all(node),
 	};

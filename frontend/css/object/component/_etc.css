@@ -1,0 +1,15 @@
+/** ==============================
+ *   その他のコンポーネント
+ * ============================== */
+
+/* ===== ボックス ===== */
+.c-box {
+	border: 1px solid var(--border-color-dark);
+	border-radius: var(--border-radius-normal);
+	background-color: var(--color-white);
+	padding: 1em;
+}
+
+.c-box__hdg {
+	line-height: var(--line-height-narrow);
+}

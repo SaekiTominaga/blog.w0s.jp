@@ -98,17 +98,17 @@ text[^1]text
 				),
 			),
 			`<p>
-	text<footnote-reference ignore=".p-footnote__backref" popover-label="脚注" class="c-footnote-ref"
+	text<footnote-reference ignore=".entry-footnote__backref" popover-label="脚注" class="c-footnote-ref"
 		><a href="#fn-1" id="fnref-1" slot="anchor">[1]</a><template slot="popover__hide"><img src="/image/footnote-popover-close.svg" alt="閉じる" width="12" height="12" /></template></footnote-reference
 	>text
 </p>
-<section class="p-footnote">
-	<h2 class="p-footnote__hdg">脚注</h2>
-	<ul class="p-footnote__list">
+<section class="entry-footnote">
+	<h2 class="entry-footnote__hdg">脚注</h2>
+	<ul class="entry-footnote__list">
 		<li>
-			<data value="1" class="p-footnote__no">1.</data>
-			<div id="fn-1" class="p-footnote__content">
-				<p>ref1 <a href="#fnref-1" class="p-footnote__backref">↩ 戻る</a></p>
+			<data value="1" class="entry-footnote__no">1.</data>
+			<div id="fn-1" class="entry-footnote__content">
+				<p>ref1 <a href="#fnref-1" class="entry-footnote__backref">↩ 戻る</a></p>
 			</div>
 		</li>
 	</ul>
