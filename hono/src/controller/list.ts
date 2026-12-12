@@ -26,10 +26,12 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 
 	const htmlFilePath = `${env('ROOT')}/${env('HTML_DIR')}/${configList.html.directory}/${String(page)}.html`;
 
-	const response = await readCache(context, htmlFilePath);
-	if (response !== undefined) {
-		/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
-		return response;
+	if (process.env['ENV'] !== 'dev') {
+		const response = await readCache(context, htmlFilePath);
+		if (response !== undefined) {
+			/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
+			return response;
+		}
 	}
 
 	/* DB からデータ取得 */

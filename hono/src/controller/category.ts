@@ -29,10 +29,12 @@ export const categoryApp = new Hono<{ Variables: Variables }>().get('/:categoryN
 
 	const htmlFilePath = `${env('ROOT')}/${env('HTML_DIR')}/${configCategory.html.directory}/${filenamify(categoryName)}.html`;
 
-	const response = await readCache(context, htmlFilePath);
-	if (response !== undefined) {
-		/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
-		return response;
+	if (process.env['ENV'] !== 'dev') {
+		const response = await readCache(context, htmlFilePath);
+		if (response !== undefined) {
+			/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */
+			return response;
+		}
 	}
 
 	/* DB からデータ取得 */
