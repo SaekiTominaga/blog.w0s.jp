@@ -100,7 +100,7 @@
 	padding-inline: min(1.25dvi, 1.25em);
 	line-height: var(--line-height-narrow);
 
-	.p-entry & {
+	.l-entry & {
 		&:not(:first-child) {
 			margin-block-start: calc(var(--stack-margin-base) * 3);
 		}
@@ -154,7 +154,7 @@
 	padding: 1em;
 	font-size: calc(100% / pow(var(--font-ratio), 1));
 
-	.p-entry & {
+	.l-entry & {
 		border-color: var(--border-color-light);
 
 		&:last-child {

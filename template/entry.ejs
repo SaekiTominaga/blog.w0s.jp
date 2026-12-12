@@ -45,13 +45,13 @@
 
 			<main id="content" class="l-content">
 				<div class="l-content__body">
-					<article class="p-entry">
-						<header class="p-entry__header">
-							<div class="p-entry-header-title">
-								<h1><%- structuredData.titleMarked %></h1>
+					<article class="l-entry">
+						<header class="l-entry-header">
+							<div class="l-entry-header__title">
+								<h1 class="p-entry-title"><%- structuredData.titleMarked %></h1>
 							</div>
 
-							<div class="p-entry-header-date">
+							<div class="l-entry-header__meta">
 								<div class="c-entry-meta">
 									<p>
 										<span class="c-entry-meta__name">投稿</span>
@@ -69,68 +69,72 @@
 							</div>
 						</header>
 
-						<div class="p-entry__body"><%- message %></div>
+						<div class="l-entry-body"><%- message %></div>
 
-						<footer class="p-entry__footer">
+						<footer class="l-entry-footer">
 							<%_ if (categoryNames.length >= 1) { _%>
-							<section class="p-entry-footer-category">
-								<h2 class="p-entry-footer-category__hdg">カテゴリ</h2>
+							<div class="l-entry-footer__category">
+								<section class="p-entry-category">
+									<h2 class="p-entry-category__hdg">カテゴリー</h2>
 
-								<ul class="p-entry-footer-category__list">
-									<%_ for (const categoryName of categoryNames) { _%>
-									<li>
-										<a href="/category/<%= encodeURI(categoryName) %>" rel="tag"><%= categoryName %></a>
-									</li>
-									<%_ } _%>
-								</ul>
-							</section>
+									<ul class="p-entry-category__list">
+										<%_ for (const categoryName of categoryNames) { _%>
+										<li>
+											<a href="/category/<%= encodeURI(categoryName) %>" rel="tag"><%= categoryName %></a>
+										</li>
+										<%_ } _%>
+									</ul>
+								</section>
+							</div>
 							<%_ } _%>
 
-							<section class="p-entry-footer-action">
-								<div class="c-flex -buttons">
-									<p class="c-flex__item">
+							<div class="l-entry-footer__action">
+								<section class="p-entry-action">
+									<p>
 										<a href="/feed" type="application/atom+xml" class="c-button -feed">
 											<img src="/image/icon/feed.svg" alt="" width="16" height="16" class="c-button__icon" />
 											<span class="c-button__text">新着フィード</span>
 										</a>
 									</p>
-									<p class="c-flex__item">
+									<p>
 										<a href="https://github.com/SaekiTominaga/blog.w0s.jp/issues/new/choose" rel="external" class="c-button -github">
 											<img src="/image/icon/github.svg" alt="GitHub" width="16" height="16" class="c-button__icon" />
 											<span class="c-button__text">コメント <small>(Issue)</small></span>
 										</a>
 									</p>
-								</div>
-							</section>
+								</section>
+							</div>
 
 							<%_ if (relations.length > 0) { _%>
-							<section class="p-entry-footer-relation">
-								<h2 class="p-entry-footer-relation__hdg">関連記事</h2>
+							<div class="l-entry-footer__relation">
+								<section class="p-entry-relation">
+									<h2 class="p-entry-relation__hdg">関連記事</h2>
 
-								<ul class="p-entry-footer-relation__list">
-									<%_ for (const relation of relations) { _%>
-									<li class="c-grid__item">
-										<div class="p-entry-footer-relation-item">
-											<a href="<%= relation.id %>">
-												<span class="p-entry-footer-relation-item__thumb">
-													<%_ if (relation.imageInternal !== undefined) { _%>
-													<img src="/entry/image/thumb/<%= relation.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= relation.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
-													<%_ } else if (relation.imageExternal !== undefined) { _%>
-													<img src="<%= relation.imageExternal.toString() %>" alt="" />
-													<%_ } else { _%>
-													<img src="/image/noimage.svg" alt="" width="180" height="120" />
-													<%_ } _%>
-												</span>
-												<span class="p-entry-footer-relation-item__title"><%- relation.title %></span>
-											</a>
-											<div class="p-entry-footer-relation-item__meta">
-												<time datetime="<%= relation.registedAt.format('YYYY-MM-DDTHH:mm:ssZ') %>"><%= relation.registedAt.format('YYYY年M月D日') %></time>
+									<ul class="p-entry-relation__list">
+										<%_ for (const relation of relations) { _%>
+										<li class="c-grid__item">
+											<div class="p-entry-relation-item">
+												<a href="<%= relation.id %>">
+													<span class="p-entry-relation-item__thumb">
+														<%_ if (relation.imageInternal !== undefined) { _%>
+														<img src="/entry/image/thumb/<%= relation.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= relation.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
+														<%_ } else if (relation.imageExternal !== undefined) { _%>
+														<img src="<%= relation.imageExternal.toString() %>" alt="" />
+														<%_ } else { _%>
+														<img src="/image/noimage.svg" alt="" width="180" height="120" />
+														<%_ } _%>
+													</span>
+													<span class="p-entry-relation-item__title"><%- relation.title %></span>
+												</a>
+												<div class="p-entry-relation-item__meta">
+													<time datetime="<%= relation.registedAt.format('YYYY-MM-DDTHH:mm:ssZ') %>"><%= relation.registedAt.format('YYYY年M月D日') %></time>
+												</div>
 											</div>
-										</div>
-									</li>
-									<%_ } _%>
-								</ul>
-							</section>
+										</li>
+										<%_ } _%>
+									</ul>
+								</section>
+							</div>
 							<%_ } _%>
 						</footer>
 					</article>
@@ -138,6 +142,7 @@
 			</main>
 
 			<%- include('./_include/sidebar') -%>
+
 			<%_ if (categoryFileNames === 'railway') { _%>
 			<div id="cm" class="l-cm">
 				<aside class="p-box" aria-labelledby="landmark-cm-label">

@@ -50,7 +50,7 @@
 	color: var(--color-darkgray);
 	font-size: calc(100% / pow(var(--font-ratio), 1));
 
-	.p-entry & {
+	.l-entry & {
 		margin-inline: 1em;
 		color: var(--entry-color-note);
 
@@ -72,7 +72,7 @@
 	flex-wrap: wrap;
 	line-height: var(--line-height-normal);
 
-	.p-entry & {
+	.l-entry & {
 		margin-inline: 1em;
 		color: var(--entry-color-note);
 	}

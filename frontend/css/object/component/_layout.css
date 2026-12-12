@@ -3,19 +3,13 @@
  * ============================== */
 
 /* ===== Stack ===== */
-:is(.l-content__header, .l-content__body, .l-content__footer, .c-stack, .p-section, .p-quote, .p-box, .p-entry-footer-relation) {
+:is(.l-content__header, .l-content__body, .l-content__footer, .c-stack, .p-section, .p-quote, .p-box) {
 	& > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
 }
 
-.p-entry__header {
-	& > * + * {
-		margin-block-start: calc(var(--stack-margin-base) / 2);
-	}
-}
-
-:is(.p-entry__body, .p-entry-section, .p-entry__footer) {
+:is(.l-entry-body, .p-entry-section) {
 	& > * + * {
 		margin-block-start: calc(var(--stack-margin-base) * 1.5);
 	}
@@ -42,26 +36,4 @@
 
 .c-grid__item {
 	container-type: inline-size;
-}
-
-/* ===== フレックスボックス ===== */
-.c-flex {
-	--_gap-row: 1em;
-	--_gap-col: 50px;
-
-	display: block flex;
-	flex-wrap: wrap;
-	gap: var(--_gap-row) var(--_gap-col);
-
-	&.-buttons {
-		--_gap-row: 25px;
-		--_gap-col: 25px;
-
-		.p-entry & {
-			--_gap-row: 15px;
-		}
-	}
-}
-
-.c-flex__item {
 }
