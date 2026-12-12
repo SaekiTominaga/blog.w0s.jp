@@ -239,7 +239,7 @@
 		border-color: var(--outline-color); /* 横スクロールバーが表示される場合はブラウザによってフォーカス可能 */
 	}
 
-	.p-entry & {
+	.l-entry & {
 		font-size: calc(100% / pow(var(--font-ratio), 1));
 	}
 

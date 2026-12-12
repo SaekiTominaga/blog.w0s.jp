@@ -2,11 +2,6 @@
  *   記事本体
  * ============================== */
 
-.p-entry__body {
-	padding-block: 30px;
-	padding-inline: var(--_entry-padding-inline);
-}
-
 .p-entry-section {
 	--_margin-block: var(--stack-margin-base);
 
@@ -15,7 +10,7 @@
 		animation-duration: 1s;
 	}
 
-	.p-entry & {
+	.l-entry & {
 		&:not(:first-child) {
 			margin-block-start: var(--_margin-block);
 		}
@@ -28,7 +23,7 @@
 	&.-hdg1 {
 		--_margin-block: calc(var(--stack-margin-base) * 4);
 
-		.p-entry .p-toc + & {
+		.l-entry .p-toc + & {
 			margin-block-start: calc(var(--stack-margin-base) * 3);
 		}
 	}

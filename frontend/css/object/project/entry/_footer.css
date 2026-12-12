@@ -2,13 +2,8 @@
  *   記事フッター
  * ============================== */
 
-.p-entry__footer {
-	padding-block: 30px;
-	padding-inline: var(--_entry-padding-inline);
-}
-
 /* カテゴリー */
-.p-entry-footer-category {
+.p-entry-category {
 	--_tag-border-width: 1px;
 	--_tag-pading-row: 0.75em;
 	--_tag-pading-col: 0.5em;
@@ -16,82 +11,79 @@
 	display: block flex;
 	flex-wrap: nowrap;
 	column-gap: 0.5em;
-	justify-content: flex-end;
 	line-height: var(--line-height-nowrap);
 }
 
-.p-entry-footer-category__hdg {
+.p-entry-category__hdg {
 	padding-block: calc(var(--_tag-border-width) + var(--_tag-pading-row));
 	text-wrap-mode: nowrap;
 }
 
-.p-entry-footer-category__list {
+.p-entry-category__list {
 	display: block flex;
 	flex-wrap: wrap;
 	gap: 0.5em;
 
 	& a {
-		display: inline flow-root;
-		outline-offset: calc(0px - var(--_tag-border-width));
-		outline-width: var(--outline-width-bold);
+		display: block flow;
 		border: var(--_tag-border-width) solid var(--border-color-light);
 		border-radius: var(--border-radius-normal);
 		background-color: var(--color-white);
 		padding-block: var(--_tag-pading-row);
 		padding-inline: var(--_tag-pading-col);
-		text-decoration-line: none;
 
-		&:hover {
-			box-shadow: var(--box-shadow-length) var(--box-shadow-color);
+		&:any-link {
+			outline-offset: calc(0px - var(--_tag-border-width));
+			outline-width: var(--outline-width-bold);
+			text-decoration-line: unset;
+
+			&:hover {
+				box-shadow: var(--box-shadow-length) var(--box-shadow-color);
+			}
 		}
 	}
 }
 
-/* ソーシャルボタン */
-.p-entry-footer-action {
+/* アクションリンク */
+.p-entry-action {
+	display: block flex;
+	flex-wrap: wrap;
+	gap: 0.5em 2em;
 }
 
-/* 関連記事エリア */
-.p-entry-footer-relation {
+/* 関連記事 */
+.p-entry-relation {
 	border: 1px solid var(--border-color-dark);
 	border-radius: var(--border-radius-normal);
 	background-color: var(--color-white);
 	padding: 1em;
-
-	.p-entry__footer > & {
-		margin-block-start: calc(var(--stack-margin-base) * 3);
-	}
 }
 
-.p-entry-footer-relation__hdg {
-	line-height: var(--line-height-narrow);
+.p-entry-relation__hdg {
 }
 
-.p-entry-footer-relation__list {
+.p-entry-relation__list {
 	display: block grid;
 	grid-template-columns: repeat(auto-fill, 180px);
 	gap: 30px;
+	margin-block-start: 1em;
 }
 
 /* 関連記事 */
-.p-entry-footer-relation-item {
+.p-entry-relation-item {
 	display: block grid;
 	gap: 0.5em;
-	line-height: var(--line-height-narrow);
 
 	& > :any-link {
+		outline-offset: 0.25em;
+		outline-width: var(--outline-width-bold);
 		border-radius: var(--border-radius-small);
 		pointer-events: none;
-
-		&:focus {
-			outline: var(--outline-width-bold) solid var(--outline-color);
-			outline-offset: 0.25em;
-		}
 	}
 }
 
 /* stylelint-disable property-layout-mappings */
-.p-entry-footer-relation-item__thumb {
+.p-entry-relation-item__thumb {
 	display: block grid;
 	grid-template-rows: 100%;
 	align-items: center;
@@ -114,11 +106,11 @@
 }
 /* stylelint-enable property-layout-mappings */
 
-.p-entry-footer-relation-item__title {
+.p-entry-relation-item__title {
 	pointer-events: auto;
 }
 
-.p-entry-footer-relation-item__meta {
+.p-entry-relation-item__meta {
 	display: block grid;
 	font-size: calc(100% / pow(var(--font-ratio), 1));
 }

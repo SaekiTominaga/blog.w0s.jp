@@ -7,7 +7,8 @@
 @import url("foundation/_base.css") layer(base);
 
 /* Layout */
-@import url("layout/_common.css") layer(layout);
+@import url("layout/_page-common.css") layer(layout);
+@import url("layout/_entry.css") layer(layout);
 
 /* Object - Component */
 @import url("object/component/_grouping.css") layer(component);
@@ -29,8 +30,6 @@
 @import url("object/project/_main-form.css") layer(project);
 @import url("object/project/_main-admin.css") layer(project);
 @import url("object/project/_main.css") layer(project);
-@import url("object/project/entry/_entry.css") layer(project);
-@import url("object/project/entry/_header.css") layer(project);
 @import url("object/project/entry/_body.css") layer(project);
 @import url("object/project/entry/_footer.css") layer(project);
 @import url("object/project/_sidebar.css") layer(project);
