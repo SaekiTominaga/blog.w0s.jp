@@ -16,7 +16,7 @@ export const xBoxToHast = (state: State, node: XBox): ElementContent | ElementCo
 		type: 'element',
 		tagName: 'div',
 		properties: {
-			className: ['p-box', `-${node.name}`],
+			className: ['entry-box', `-${node.name}`],
 		},
 		children: state.all(node),
 	};

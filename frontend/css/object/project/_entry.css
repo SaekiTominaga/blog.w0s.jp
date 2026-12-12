@@ -1,6 +1,15 @@
 /** ==============================
- *   記事フッター
+ *   記事
  * ============================== */
+
+/* タイトル */
+.p-entry-title {
+	text-shadow: var(--text-shadow-length) var(--text-shadow-color);
+	text-wrap-style: pretty;
+	line-height: var(--line-height-narrow);
+	color: var(--color-black);
+	font-size: clamp(calc(100% * pow(var(--font-ratio), 3)), 5svi, calc(100% * pow(var(--font-ratio), 5)));
+}
 
 /* カテゴリー */
 .p-entry-category {

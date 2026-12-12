@@ -17,7 +17,9 @@ export const xHeadingToHast = (state: State, node: XHeading): ElementContent | E
 		return {
 			type: 'element',
 			tagName: 'hr',
-			properties: {},
+			properties: {
+				className: ['entry-separator'],
+			},
 			children: [],
 		};
 	}
@@ -26,7 +28,7 @@ export const xHeadingToHast = (state: State, node: XHeading): ElementContent | E
 		type: 'element',
 		tagName: 'div',
 		properties: {
-			className: ['p-entry-section__hdg'],
+			className: ['entry-hdg'],
 		},
 		children: [
 			{
@@ -39,7 +41,7 @@ export const xHeadingToHast = (state: State, node: XHeading): ElementContent | E
 				type: 'element',
 				tagName: 'p',
 				properties: {
-					className: ['p-entry-section__self-link'],
+					className: ['entry-hdg__self'],
 				},
 				children: [
 					{

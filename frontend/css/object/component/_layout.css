@@ -3,19 +3,53 @@
  * ============================== */
 
 /* ===== Stack ===== */
-:is(.l-content__header, .l-content__body, .l-content__footer, .c-stack, .p-section, .p-quote, .p-box) {
+:where(.l-content__header, .l-content__body, .l-content__body > section:not([class]), .l-content__footer, .c-stack, .c-box, .entry-quote, .entry-box) {
 	& > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
 }
 
-:is(.l-entry-body, .p-entry-section) {
+@scope (.l-content__body) to (section > section) {
+	section:not([class]) {
+		margin-block-start: calc(var(--stack-margin-base) * 3);
+	}
+}
+
+:where(.l-entry-body, .l-entry-body > section:not([class]), .l-entry-body > section:not([class]) > section:not([class])) {
 	& > * + * {
 		margin-block-start: calc(var(--stack-margin-base) * 1.5);
 	}
 
-	& > hr {
+	& > .entry-toc {
 		margin-block: calc(var(--stack-margin-base) * 3);
+	}
+
+	& > .entry-note + .entry-note {
+		margin-block-start: calc(var(--stack-margin-base) / 2);
+	}
+
+	& > .entry-footnote {
+		margin-block-start: calc(var(--stack-margin-base) * 6);
+	}
+}
+
+@scope (.l-entry-body) to (section > section) {
+	section:not([class]) {
+		margin-block-start: calc(var(--stack-margin-base) * 3);
+	}
+
+	.entry-separator {
+		margin-block: calc(var(--stack-margin-base) * 3);
+	}
+}
+
+@scope (.l-entry-body > section) to (section > section) {
+	section:not([class]) {
+		margin-block-start: calc(var(--stack-margin-base) * 2);
+	}
+
+	.entry-separator {
+		margin-block: calc(var(--stack-margin-base) * 2);
 	}
 }
 
