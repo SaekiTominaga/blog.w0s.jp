@@ -52,10 +52,6 @@
 	container: content / inline-size;
 	grid-column: content;
 
-	@media (--breakpoint) {
-		margin-inline: calc(0px - var(--page-padding-inline));
-	}
-
 	/* サイドバーがない場合は全幅で表示 */
 	&:not(:has(+ .l-sidebar)) {
 		grid-column: content / sidebar;
@@ -68,6 +64,12 @@
 .l-content__body {
 	.l-content__header + & {
 		margin-block-start: 80px;
+	}
+
+	&:has(:is(& > .p-title-list, & > .l-entry)) {
+		@media (--breakpoint) {
+			margin-inline: calc(0px - var(--page-padding-inline));
+		}
 	}
 }
 
