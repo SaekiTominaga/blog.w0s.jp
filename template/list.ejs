@@ -44,23 +44,25 @@
 					</nav>
 				</div>
 				<div class="l-content__body">
-					<ul class="p-title-list -list">
+					<ul class="p-entry-list -list">
 						<%_ for (const entry of entries) { _%>
 						<li>
-							<div class="c-entry-link">
+							<div class="p-entry-list__entry">
 								<a href="/entry/<%= entry.id %>">
-									<span class="c-entry-link__title"><%- entry.title %></span>
-									<span class="c-entry-link__thumb">
+									<span class="p-entry-list__title">
+										<span class="p-entry-list__link"><%- entry.title %></span>
+									</span>
+									<span class="p-entry-list__thumb">
 										<%_ if (entry.imageInternal !== undefined) { _%>
-										<img src="/entry/image/thumb/<%= entry.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= entry.imageInternal %>@d=360x240;q=30.avif 2x" alt="" class="c-entry-link__image" />
+										<img src="/entry/image/thumb/<%= entry.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= entry.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
 										<%_ } else if (entry.imageExternal !== undefined) { _%>
-										<img src="<%= entry.imageExternal.toString() %>" alt="" class="c-entry-link__image" />
+										<img src="<%= entry.imageExternal.toString() %>" alt="" />
 										<%_ } else { _%>
-										<img src="/image/noimage.svg" alt="" width="180" height="120" class="c-entry-link__image" />
+										<img src="/image/noimage.svg" alt="" width="180" height="120" />
 										<%_ } _%>
 									</span>
 								</a>
-								<div class="c-entry-link__date">
+								<div class="p-entry-list__meta">
 									<div class="c-entry-meta">
 										<p>
 											<span class="c-entry-meta__name">投稿</span>
