@@ -11,7 +11,7 @@ export const linkToHast = (state: State, node: Root): ElementContent | ElementCo
 		type: 'element',
 		tagName: 'div',
 		properties: {
-			className: ['p-link'],
+			className: ['entry-link'],
 		},
 		children: node.children.map((child): ElementContent => {
 			const content = state.one(child, node);

@@ -83,7 +83,7 @@ export const tableToHast = (state: State, node: XTable): ElementContent | Elemen
 		type: 'element',
 		tagName: 'table',
 		properties: {
-			className: ['p-table'],
+			className: ['entry-table'],
 		},
 		children: [
 			{

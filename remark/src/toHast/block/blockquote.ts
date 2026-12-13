@@ -28,7 +28,7 @@ export const xBlockquoteToHast = (state: State, node: XBlockquote): ElementConte
 				if (paragraphChild?.type === 'text' && paragraphChild.value === '~') {
 					/* <blockquote> の中の行が '~' の場合は中略 */
 					const omitAttribute: Properties = {
-						className: ['p-quote__omit'],
+						className: ['entry-quote__omit'],
 					};
 					if (lang !== undefined && lang !== config.lang) {
 						omitAttribute.lang = config.lang;
@@ -70,7 +70,7 @@ export const xBlockquoteToHast = (state: State, node: XBlockquote): ElementConte
 	});
 
 	const blockquoteAttribute: Properties = {
-		className: ['p-quote'],
+		className: ['entry-quote'],
 	};
 	if (lang !== undefined && lang !== config.lang) {
 		blockquoteAttribute.lang = lang;

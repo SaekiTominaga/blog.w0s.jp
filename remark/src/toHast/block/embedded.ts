@@ -64,7 +64,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 					alt: '画像',
 					width: width,
 					height: height,
-					className: ['p-embed__image'],
+					className: ['entry-embed__image'],
 				},
 				children: [],
 			});
@@ -79,7 +79,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 					alt: '画像',
 					width: dimensions?.width,
 					height: dimensions?.height,
-					className: ['p-embed__image'],
+					className: ['entry-embed__image'],
 				},
 				children: [],
 			});
@@ -94,7 +94,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 					controls: true,
 					width: dimensions?.width,
 					height: dimensions?.height,
-					className: ['p-embed__video'],
+					className: ['entry-embed__video'],
 				},
 				children: [],
 			});
@@ -156,7 +156,7 @@ const xEmbeddedMediaToHast = (state: State, node: XEmbeddedMedia): ElementConten
 				type: 'element',
 				tagName: 'div',
 				properties: {
-					className: ['p-embed'],
+					className: ['entry-embed'],
 				},
 				children: media,
 			},
@@ -202,7 +202,7 @@ const xEmbeddedYouTubeToHast = (_state: State, node: XEmbeddedYouTube): ElementC
 				type: 'element',
 				tagName: 'div',
 				properties: {
-					className: ['p-embed'],
+					className: ['entry-embed'],
 				},
 				children: [
 					{
@@ -214,7 +214,7 @@ const xEmbeddedYouTubeToHast = (_state: State, node: XEmbeddedYouTube): ElementC
 							title: 'YouTube 動画',
 							width: width,
 							height: height,
-							className: ['p-embed__frame'],
+							className: ['entry-embed__frame'],
 							style: `--aspect-ratio:${String(width)}/${String(height)}`,
 						},
 						children: [
@@ -318,20 +318,20 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 		imageElementProperties.width = '113';
 		imageElementProperties.height = '160';
 	}
-	imageElementProperties.className = ['p-amazon__image'];
+	imageElementProperties.className = ['entry-amazon__image'];
 
 	return {
 		type: 'element',
 		tagName: 'div',
 		properties: {
-			className: ['p-amazon'],
+			className: ['entry-amazon'],
 		},
 		children: [
 			{
 				type: 'element',
 				tagName: 'div',
 				properties: {
-					className: ['p-amazon__label'],
+					className: ['entry-amazon__label'],
 				},
 				children: [
 					{
@@ -344,7 +344,7 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 				type: 'element',
 				tagName: 'p',
 				properties: {
-					className: ['p-amazon__item'],
+					className: ['entry-amazon__item'],
 				},
 				children: [
 					{
@@ -359,7 +359,7 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 								type: 'element',
 								tagName: 'span',
 								properties: {
-									className: ['p-amazon__thumb'],
+									className: ['entry-amazon__thumb'],
 								},
 								children: [
 									{
@@ -374,7 +374,7 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 								type: 'element',
 								tagName: 'span',
 								properties: {
-									className: ['p-amazon__title'],
+									className: ['entry-amazon__title'],
 								},
 								children: [
 									{

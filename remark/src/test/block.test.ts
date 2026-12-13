@@ -20,10 +20,10 @@ text
 			),
 			`
 <p>text</p>
-<section class="p-entry-section -hdg1" id="見出し2">
-	<div class="p-entry-section__hdg">
+<section id="見出し2">
+	<div class="entry-hdg">
 		<h2>見出し2</h2>
-		<p class="p-entry-section__self-link"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972" class="c-self-link">§</a></p>
+		<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972" class="c-self-link">§</a></p>
 	</div>
 	<p>text</p>
 </section>
@@ -55,33 +55,33 @@ text
 			),
 			`
 <p>text</p>
-<nav class="p-toc" aria-labelledby="toc">
-	<h2 id="toc">目次</h2>
-	<ul class="p-toc__list">
+<nav class="entry-toc" aria-labelledby="toc">
+	<h2 id="toc" class="entry-toc__hdg">目次</h2>
+	<ul class="entry-toc__list">
 		<li><a href="#%E8%A6%8B%E5%87%BA%E3%81%972">見出し2</a></li>
 		<li>
 			<a href="#%E8%A6%8B%E5%87%BA%E3%81%972-1">見出し<em>2</em></a>
 		</li>
 	</ul>
 </nav>
-<section class="p-entry-section -hdg1" id="見出し2">
-	<div class="p-entry-section__hdg">
+<section id="見出し2">
+	<div class="entry-hdg">
 		<h2>見出し2</h2>
-		<p class="p-entry-section__self-link"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972" class="c-self-link">§</a></p>
+		<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972" class="c-self-link">§</a></p>
 	</div>
 	<p>text</p>
-	<section class="p-entry-section -hdg2" id="見出し3">
-		<div class="p-entry-section__hdg">
+	<section id="見出し3">
+		<div class="entry-hdg">
 			<h3>見出し3</h3>
-			<p class="p-entry-section__self-link"><a href="#%E8%A6%8B%E5%87%BA%E3%81%973" class="c-self-link">§</a></p>
+			<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%973" class="c-self-link">§</a></p>
 		</div>
 		<p>text</p>
 	</section>
 </section>
-<section class="p-entry-section -hdg1" id="見出し2-1">
-	<div class="p-entry-section__hdg">
+<section id="見出し2-1">
+	<div class="entry-hdg">
 		<h2>見出し<em>2</em></h2>
-		<p class="p-entry-section__self-link"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972-1" class="c-self-link">§</a></p>
+		<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972-1" class="c-self-link">§</a></p>
 	</div>
 	<p>text</p>
 </section>
@@ -135,6 +135,53 @@ text
 `.trim(),
 		);
 	});
+
+	await t.test('separator', async () => {
+		const markdown = new Markdown();
+		assert.equal(
+			await format(
+				await markdown.toHtml(
+					`
+## 見出し2
+
+text
+
+### 見出し3
+
+text
+
+###
+
+text
+
+##
+
+text
+`,
+				),
+			),
+			`
+<section id="見出し2">
+	<div class="entry-hdg">
+		<h2>見出し2</h2>
+		<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%972" class="c-self-link">§</a></p>
+	</div>
+	<p>text</p>
+	<section id="見出し3">
+		<div class="entry-hdg">
+			<h3>見出し3</h3>
+			<p class="entry-hdg__self"><a href="#%E8%A6%8B%E5%87%BA%E3%81%973" class="c-self-link">§</a></p>
+		</div>
+		<p>text</p>
+	</section>
+	<hr class="entry-separator" />
+	<p>text</p>
+</section>
+<hr class="entry-separator" />
+<p>text</p>
+`.trim(),
+		);
+	});
 });
 
 await test('paragraph', async (t) => {
@@ -157,7 +204,7 @@ await test('unordered list', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>list1</li>
 	<li>list2</li>
 </ul>
@@ -178,7 +225,7 @@ await test('unordered list', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>list1</li>
 	<li>
 		list2
@@ -212,7 +259,7 @@ await test('ordered list', async (t) => {
 				),
 			),
 			`
-<ol class="p-list-num" data-digit="1">
+<ol class="entry-list-ordered" data-digit="1">
 	<li>list1</li>
 	<li>list2</li>
 	<li>list3</li>
@@ -247,7 +294,7 @@ await test('ordered list', async (t) => {
 				),
 			),
 			`
-<ol class="p-list-num" data-digit="2">
+<ol class="entry-list-ordered" data-digit="2">
 	<li>list1</li>
 	<li>list2</li>
 	<li>list3</li>
@@ -275,7 +322,7 @@ await test('ordered list', async (t) => {
 				),
 			),
 			`
-<ol class="p-list-num" data-digit="1" start="2">
+<ol class="entry-list-ordered" data-digit="1" start="2">
 	<li>list1</li>
 	<li>list2</li>
 </ol>
@@ -301,7 +348,7 @@ dt*2*
 				),
 			),
 			`
-<dl class="p-list-description">
+<dl class="entry-list-description">
 	<dt>dt1</dt>
 	<dd>dd1-1</dd>
 	<dt>dt<em>2</em></dt>
@@ -328,7 +375,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote">
+	<blockquote class="entry-quote">
 		<p>quote1</p>
 		<p>quote<em>2</em></p>
 	</blockquote>
@@ -353,9 +400,9 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote">
+	<blockquote class="entry-quote">
 		<p>quote1</p>
-		<p><b class="p-quote__omit">(中略)</b></p>
+		<p><b class="entry-quote__omit">(中略)</b></p>
 		<p>quote2</p>
 	</blockquote>
 </figure>
@@ -380,9 +427,9 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote" lang="en">
+	<blockquote class="entry-quote" lang="en">
 		<p>quote1</p>
-		<p><b class="p-quote__omit" lang="ja">(中略)</b></p>
+		<p><b class="entry-quote__omit" lang="ja">(中略)</b></p>
 		<p>quote2</p>
 	</blockquote>
 </figure>
@@ -404,7 +451,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote"><p>quote</p></blockquote>
+	<blockquote class="entry-quote"><p>quote</p></blockquote>
 	<figcaption class="c-caption -meta"><span class="c-caption__text">引用元</span></figcaption>
 </figure>
 `.trim(),
@@ -425,7 +472,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote" lang="en"><p>quote</p></blockquote>
+	<blockquote class="entry-quote" lang="en"><p>quote</p></blockquote>
 </figure>
 `.trim(),
 		);
@@ -445,7 +492,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote"><p>quote</p></blockquote>
+	<blockquote class="entry-quote"><p>quote</p></blockquote>
 	<figcaption class="c-caption -meta">
 		<span class="c-caption__text"><a href="http://example.com" rel="external">http://example.com</a></span>
 	</figcaption>
@@ -469,7 +516,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote"><p>quote</p></blockquote>
+	<blockquote class="entry-quote"><p>quote</p></blockquote>
 	<figcaption class="c-caption -meta">
 		<span class="c-caption__text"
 			><a href="https://www.amazon.co.jp/dp/1111111111/ref=nosim?tag=w0s.jp-22" rel="external">text</a><small class="c-domain"><img src="/image/icon/amazon.png" alt="(Amazon)" width="16" height="16" /></small
@@ -494,7 +541,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote>
+	<blockquote class="entry-quote" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote>
 </figure>
 `.trim(),
 		);
@@ -514,7 +561,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote"><p>quote</p></blockquote>
+	<blockquote class="entry-quote"><p>quote</p></blockquote>
 </figure>
 `.trim(),
 		);
@@ -538,7 +585,7 @@ await test('blockquote', async (t) => {
 			),
 			`
 <figure>
-	<blockquote class="p-quote" lang="en" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote>
+	<blockquote class="entry-quote" lang="en" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote>
 	<figcaption class="c-caption -meta">
 		<span class="c-caption__text"><a href="http://example.com" rel="external">引用元</a><small class="c-domain">(<code>example.com</code>)</small></span>
 	</figcaption>
@@ -562,8 +609,8 @@ code1
 				),
 			),
 			`
-<div class="p-code">
-	<pre class="p-code__code"><code id="code-608b37cf873ae12ce9d2169eeb9f1359">code1</code></pre>
+<div class="entry-code">
+	<pre class="entry-code__code"><code id="code-608b37cf873ae12ce9d2169eeb9f1359">code1</code></pre>
 </div>
 `.trim(),
 		);
@@ -583,11 +630,11 @@ code*2*
 				),
 			),
 			`
-<div class="p-code">
-	<div class="p-code__clipboard">
-		<button type="button" class="p-code__clipboard-button js-button-clipboard" data-target="code-3247df396b0e96d79af9ae67b7500fea" data-feedbacked-by="fb-3247df396b0e96d79af9ae67b7500fea" data-feedback-text="コピーしました" data-feedback-duration="3s"><img src="/image/copy.svg" alt="コピー" width="16" height="16" /></button><output class="p-code__clipboard-feedback" id="fb-3247df396b0e96d79af9ae67b7500fea"></output>
+<div class="entry-code">
+	<div class="entry-code__clipboard">
+		<button type="button" class="entry-code__clipboard-button js-button-clipboard" data-target="code-3247df396b0e96d79af9ae67b7500fea" data-feedbacked-by="fb-3247df396b0e96d79af9ae67b7500fea" data-feedback-text="コピーしました" data-feedback-duration="3s"><img src="/image/copy.svg" alt="コピー" width="16" height="16" /></button><output class="entry-code__clipboard-feedback" id="fb-3247df396b0e96d79af9ae67b7500fea"></output>
 	</div>
-	<pre class="p-code__code"><code id="code-3247df396b0e96d79af9ae67b7500fea">code1
+	<pre class="entry-code__code"><code id="code-3247df396b0e96d79af9ae67b7500fea">code1
 code*2*</code></pre>
 </div>
 `.trim(),
@@ -608,11 +655,11 @@ code*2*</code></pre>
 				),
 			),
 			`
-<div class="p-code">
-	<div class="p-code__clipboard">
-		<button type="button" class="p-code__clipboard-button js-button-clipboard" data-target="code-e29e42be83cd7ab3e69a92ec404915c8" data-feedbacked-by="fb-e29e42be83cd7ab3e69a92ec404915c8" data-feedback-text="コピーしました" data-feedback-duration="3s"><img src="/image/copy.svg" alt="コピー" width="16" height="16" /></button><output class="p-code__clipboard-feedback" id="fb-e29e42be83cd7ab3e69a92ec404915c8"></output>
+<div class="entry-code">
+	<div class="entry-code__clipboard">
+		<button type="button" class="entry-code__clipboard-button js-button-clipboard" data-target="code-e29e42be83cd7ab3e69a92ec404915c8" data-feedbacked-by="fb-e29e42be83cd7ab3e69a92ec404915c8" data-feedback-text="コピーしました" data-feedback-duration="3s"><img src="/image/copy.svg" alt="コピー" width="16" height="16" /></button><output class="entry-code__clipboard-feedback" id="fb-e29e42be83cd7ab3e69a92ec404915c8"></output>
 	</div>
-	<pre class="p-code__code"><code id="code-e29e42be83cd7ab3e69a92ec404915c8" class="hljs lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>></span>code1<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>></span>
+	<pre class="entry-code__code"><code id="code-e29e42be83cd7ab3e69a92ec404915c8" class="hljs lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>></span>code1<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>></span>
 <span class="hljs-tag">&lt;<span class="hljs-name">p</span>></span>code*2*<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>></span></code></pre>
 </div>
 `.trim(),
@@ -635,7 +682,7 @@ await test('table', async (t) => {
 				),
 			),
 			`
-<table class="p-table">
+<table class="entry-table">
 	<thead>
 		<tr>
 			<th scope="col">th</th>
@@ -677,7 +724,7 @@ await test('table', async (t) => {
 				),
 			),
 			`
-<table class="p-table">
+<table class="entry-table">
 	<thead>
 		<tr>
 			<th scope="col">th</th>
@@ -713,7 +760,7 @@ await test('table', async (t) => {
 				),
 			),
 			`
-<table class="p-table">
+<table class="entry-table">
 	<thead>
 		<tr>
 			<th scope="col">th</th>
@@ -749,7 +796,7 @@ await test('table', async (t) => {
 				),
 			),
 			`
-<table class="p-table">
+<table class="entry-table">
 	<thead>
 		<tr>
 			<td></td>
@@ -803,7 +850,7 @@ text1
 				),
 			),
 			`
-<div class="p-box -normal"><p>text1</p></div>
+<div class="entry-box -normal"><p>text1</p></div>
 `.trim(),
 		);
 	});
@@ -823,7 +870,7 @@ text*2*
 				),
 			),
 			`
-<div class="p-box -normal">
+<div class="entry-box -normal">
 	<p>text1</p>
 	<p>text<em>2</em></p>
 </div>
@@ -847,7 +894,7 @@ text*2*
 				),
 			),
 			`
-<div class="p-box -normal">
+<div class="entry-box -normal">
 	<p>text1</p>
 	<p>text<em>2</em></p>
 </div>
@@ -871,9 +918,9 @@ text1
 				),
 			),
 			`
-<div class="p-box -normal">
+<div class="entry-box -normal">
 	<p>text1</p>
-	<ul class="p-list">
+	<ul class="entry-list">
 		<li>list</li>
 	</ul>
 </div>
@@ -894,9 +941,9 @@ note: note*1*
 				),
 			),
 			`
-<div class="p-box -normal">
-	<p class="p-note">
-		<span class="p-note__sign">※</span><span class="p-note__text">note<em>1</em></span>
+<div class="entry-box -normal">
+	<p class="entry-note">
+		<span class="entry-note__sign">※</span><span class="entry-note__text">note<em>1</em></span>
 	</p>
 </div>
 `.trim(),
@@ -948,7 +995,7 @@ await test('Link', async (t) => {
 		assert.equal(
 			await format(await markdown.toHtml('[link](http://example.com)')),
 			`
-<div class="p-link">
+<div class="entry-link">
 	<p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p>
 </div>
 `.trim(),
@@ -960,7 +1007,7 @@ await test('Link', async (t) => {
 		assert.equal(
 			await format(await markdown.toHtml('[link](http://example.com)\n[link](http://example.com)')),
 			`
-<div class="p-link">
+<div class="entry-link">
 	<p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p>
 	<p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p>
 </div>
@@ -981,8 +1028,8 @@ note: note*1*
 				),
 			),
 			`
-<p class="p-note">
-	<span class="p-note__sign">※</span><span class="p-note__text">note<em>1</em></span>
+<p class="entry-note">
+	<span class="entry-note__sign">※</span><span class="entry-note__text">note<em>1</em></span>
 </p>
 `.trim(),
 		);
@@ -999,7 +1046,7 @@ note: note*1*
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>note: note<em>1</em></li>
 </ul>
 `.trim(),
@@ -1019,8 +1066,8 @@ await test('Insert', async (t) => {
 				),
 			),
 			`
-<p class="p-insert">
-	<span class="p-insert__date">2023年1月1日追記</span><ins datetime="2023-01-01" class="p-insert__text">ins<em>1</em></ins>
+<p class="entry-insert">
+	<span class="entry-insert__date">2023年1月1日追記</span><ins datetime="2023-01-01" class="entry-insert__text">ins<em>1</em></ins>
 </p>
 `.trim(),
 		);
@@ -1037,7 +1084,7 @@ await test('Insert', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>+2023-01-01: ins<em>1</em></li>
 </ul>
 `.trim(),
@@ -1058,7 +1105,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="entry-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
@@ -1079,7 +1126,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/file.svg" alt="画像" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/file.svg" alt="画像" class="entry-embed__image" /></div>
 	<figcaption class="c-caption"><span class="c-caption__text">title</span></figcaption>
 </figure>
 `.trim(),
@@ -1098,7 +1145,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><video src="/entry/video/file.mp4" controls class="p-embed__video"></video></div>
+	<div class="entry-embed"><video src="/entry/video/file.mp4" controls class="entry-embed__video"></video></div>
 	<figcaption class="c-caption"><span class="c-caption__text">title</span></figcaption>
 </figure>
 `.trim(),
@@ -1117,7 +1164,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"></div>
+	<div class="entry-embed"></div>
 	<figcaption class="c-caption"><span class="c-caption__text">title</span></figcaption>
 </figure>
 `.trim(),
@@ -1136,7 +1183,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" width="640" height="427" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" width="640" height="427" class="entry-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
@@ -1157,7 +1204,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/file.svg" alt="画像" width="1920" height="1280" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/file.svg" alt="画像" width="1920" height="1280" class="entry-embed__image" /></div>
 	<figcaption class="c-caption"><span class="c-caption__text">title</span></figcaption>
 </figure>
 `.trim(),
@@ -1176,7 +1223,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><video src="/entry/video/file.mp4" controls width="1920" height="1280" class="p-embed__video"></video></div>
+	<div class="entry-embed"><video src="/entry/video/file.mp4" controls width="1920" height="1280" class="entry-embed__video"></video></div>
 	<figcaption class="c-caption"><span class="c-caption__text">title</span></figcaption>
 </figure>
 `.trim(),
@@ -1195,7 +1242,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="entry-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title <code>code</code></span
 		><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
@@ -1217,7 +1264,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="entry-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
@@ -1238,7 +1285,7 @@ await test('Image', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="p-embed__image" /></div>
+	<div class="entry-embed"><img src="/entry/image/thumb/file.jpg@d=640x480;q=60.avif" srcset="/entry/image/thumb/file.jpg@d=1280x960;q=30.avif 2x" alt="画像" class="entry-embed__image" /></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text">title</span><a href="/entry/image/file.jpg" class="c-caption__media-expansion"><img src="/image/media-expansion.svg" alt="" width="16" height="16" />画像のみで表示</a>
 	</figcaption>
@@ -1274,7 +1321,7 @@ await test('Image', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>@file.jpg: title</li>
 </ul>
 `.trim(),
@@ -1295,7 +1342,7 @@ await test('YouTube', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="p-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
+	<div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text"
 			><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16" /></small
@@ -1318,7 +1365,7 @@ await test('YouTube', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="100" height="150" class="p-embed__frame" style="--aspect-ratio: 100/150"></iframe></div>
+	<div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio: 100/150"></iframe></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text"
 			><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16" /></small
@@ -1341,7 +1388,7 @@ await test('YouTube', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="p-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
+	<div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text"
 			><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16" /></small
@@ -1364,7 +1411,7 @@ await test('YouTube', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="p-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
+	<div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio: 640/360"></iframe></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text"
 			><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16" /></small
@@ -1387,7 +1434,7 @@ await test('YouTube', async (t) => {
 			),
 			`
 <figure>
-	<div class="p-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="100" height="150" class="p-embed__frame" style="--aspect-ratio: 100/150"></iframe></div>
+	<div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media; fullscreen; gyroscope; picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio: 100/150"></iframe></div>
 	<figcaption class="c-caption">
 		<span class="c-caption__text"
 			><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16" /></small
@@ -1425,7 +1472,7 @@ await test('YouTube', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>@youtube: 1234567890 title</li>
 </ul>
 `.trim(),
@@ -1445,11 +1492,11 @@ await test('Amazon', async (t) => {
 				),
 			),
 			`
-<div class="p-amazon">
-	<div class="p-amazon__label">Amazonで買う</div>
-	<p class="p-amazon__item">
+<div class="entry-amazon">
+	<div class="entry-amazon__label">Amazonで買う</div>
+	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="p-amazon__thumb"><img src="/image/amazon-noimage.svg" alt="" width="113" height="160" class="p-amazon__image" /></span><span class="p-amazon__title">title</span></a
+			><span class="entry-amazon__thumb"><img src="/image/amazon-noimage.svg" alt="" width="113" height="160" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
 		>
 	</p>
 </div>
@@ -1468,11 +1515,11 @@ await test('Amazon', async (t) => {
 				),
 			),
 			`
-<div class="p-amazon">
-	<div class="p-amazon__label">Amazonで買う</div>
-	<p class="p-amazon__item">
+<div class="entry-amazon">
+	<div class="entry-amazon__label">Amazonで買う</div>
+	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="p-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" class="p-amazon__image" /></span><span class="p-amazon__title">title</span></a
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
 		>
 	</p>
 </div>
@@ -1491,11 +1538,11 @@ await test('Amazon', async (t) => {
 				),
 			),
 			`
-<div class="p-amazon">
-	<div class="p-amazon__label">Amazonで買う</div>
-	<p class="p-amazon__item">
+<div class="entry-amazon">
+	<div class="entry-amazon__label">Amazonで買う</div>
+	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="p-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="160" height="106" class="p-amazon__image" /></span><span class="p-amazon__title">title</span></a
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="160" height="106" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
 		>
 	</p>
 </div>
@@ -1514,11 +1561,11 @@ await test('Amazon', async (t) => {
 				),
 			),
 			`
-<div class="p-amazon">
-	<div class="p-amazon__label">Amazonで買う</div>
-	<p class="p-amazon__item">
+<div class="entry-amazon">
+	<div class="entry-amazon__label">Amazonで買う</div>
+	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="p-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="106" height="160" class="p-amazon__image" /></span><span class="p-amazon__title">title</span></a
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="106" height="160" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
 		>
 	</p>
 </div>
@@ -1553,7 +1600,7 @@ await test('Amazon', async (t) => {
 				),
 			),
 			`
-<ul class="p-list">
+<ul class="entry-list">
 	<li>@amazon: 1234567890 title</li>
 </ul>
 `.trim(),

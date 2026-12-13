@@ -11,7 +11,7 @@ export const defListToHast = (state: State, node: DefListNode): ElementContent |
 		type: 'element',
 		tagName: 'dl',
 		properties: {
-			className: ['p-list-description'],
+			className: ['entry-list-description'],
 		},
 		children: state.all(node),
 	};

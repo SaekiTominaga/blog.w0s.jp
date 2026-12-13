@@ -28,7 +28,7 @@ export const xTocToHast = (state: State, node: XToc): ElementContent | ElementCo
 		type: 'element',
 		tagName: 'nav',
 		properties: {
-			className: ['p-toc'],
+			className: ['entry-toc'],
 			'aria-labelledby': headingId,
 		},
 		children: [
@@ -37,6 +37,7 @@ export const xTocToHast = (state: State, node: XToc): ElementContent | ElementCo
 				tagName: 'h2',
 				properties: {
 					id: headingId,
+					className: ['entry-toc__hdg'],
 				},
 				children: [
 					{
@@ -49,7 +50,7 @@ export const xTocToHast = (state: State, node: XToc): ElementContent | ElementCo
 				type: 'element',
 				tagName: 'ul',
 				properties: {
-					className: ['p-toc__list'],
+					className: ['entry-toc__list'],
 				},
 				children: children.map((childNode): ElementContent => {
 					const heading = select(nameXHeading, childNode);

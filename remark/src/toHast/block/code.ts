@@ -38,7 +38,7 @@ export const codeToHast = (_state: State, node: Code): ElementContent | ElementC
 			type: 'element',
 			tagName: 'div',
 			properties: {
-				className: ['p-code__clipboard'],
+				className: ['entry-code__clipboard'],
 			},
 			children: [
 				{
@@ -46,7 +46,7 @@ export const codeToHast = (_state: State, node: Code): ElementContent | ElementC
 					tagName: 'button',
 					properties: {
 						type: 'button',
-						className: ['p-code__clipboard-button', 'js-button-clipboard'],
+						className: ['entry-code__clipboard-button', 'js-button-clipboard'],
 						'data-target': codeId,
 						'data-feedbacked-by': feedbackId,
 						'data-feedback-text': 'コピーしました',
@@ -70,7 +70,7 @@ export const codeToHast = (_state: State, node: Code): ElementContent | ElementC
 					type: 'element',
 					tagName: 'output',
 					properties: {
-						className: ['p-code__clipboard-feedback'],
+						className: ['entry-code__clipboard-feedback'],
 						id: feedbackId,
 					},
 					children: [],
@@ -82,7 +82,7 @@ export const codeToHast = (_state: State, node: Code): ElementContent | ElementC
 		type: 'element',
 		tagName: 'pre',
 		properties: {
-			className: ['p-code__code'],
+			className: ['entry-code__code'],
 		},
 		children: [
 			{
@@ -103,7 +103,7 @@ export const codeToHast = (_state: State, node: Code): ElementContent | ElementC
 		type: 'element',
 		tagName: 'div',
 		properties: {
-			className: ['p-code'],
+			className: ['entry-code'],
 		},
 		children: codeChildren,
 	};

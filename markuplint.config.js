@@ -60,7 +60,7 @@ export default {
 	],
 	childNodeRules: [
 		{
-			selector: '.p-code__code',
+			selector: '.entry-code__code',
 			inheritance: true,
 			rules: {
 				'class-naming': false,

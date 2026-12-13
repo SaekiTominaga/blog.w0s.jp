@@ -11,14 +11,14 @@ export const xNoteToHast = (state: State, node: Root): ElementContent | ElementC
 		type: 'element',
 		tagName: 'p',
 		properties: {
-			className: ['p-note'],
+			className: ['entry-note'],
 		},
 		children: [
 			{
 				type: 'element',
 				tagName: 'span',
 				properties: {
-					className: ['p-note__sign'],
+					className: ['entry-note__sign'],
 				},
 				children: [
 					{
@@ -31,7 +31,7 @@ export const xNoteToHast = (state: State, node: Root): ElementContent | ElementC
 				type: 'element',
 				tagName: 'span',
 				properties: {
-					className: ['p-note__text'],
+					className: ['entry-note__text'],
 				},
 				children: state.all(node),
 			},

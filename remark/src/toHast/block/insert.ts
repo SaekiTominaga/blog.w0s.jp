@@ -18,14 +18,14 @@ export const xInsertToHast = (state: State, node: XInsert): ElementContent | Ele
 		type: 'element',
 		tagName: 'p',
 		properties: {
-			className: ['p-insert'],
+			className: ['entry-insert'],
 		},
 		children: [
 			{
 				type: 'element',
 				tagName: 'span',
 				properties: {
-					className: ['p-insert__date'],
+					className: ['entry-insert__date'],
 				},
 				children: [
 					{
@@ -39,7 +39,7 @@ export const xInsertToHast = (state: State, node: XInsert): ElementContent | Ele
 				tagName: 'ins',
 				properties: {
 					datetime: date.format('YYYY-MM-DD'),
-					className: ['p-insert__text'],
+					className: ['entry-insert__text'],
 				},
 				children: state.all(node),
 			},

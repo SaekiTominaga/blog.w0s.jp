@@ -4,20 +4,6 @@
 	}
 }
 
-@keyframes section-target {
-	0% {
-		background-color: var(--bgcolor-lightred);
-	}
-
-	50% {
-		background-color: var(--bgcolor-lightred);
-	}
-
-	100% {
-		background-color: transparent;
-	}
-}
-
 @keyframes entry-section-target {
 	0% {
 		background-color: var(--bgcolor-lightred);

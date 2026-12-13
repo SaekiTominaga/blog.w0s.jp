@@ -16,13 +16,13 @@ import type { Plugin } from 'unified';
  *
  * ↓
  *
- * <section class="p-footnote">
- * 	<h2 class="p-footnote__hdg">脚注</h2>
- * 	<ul class="p-footnote__list">
+ * <section class="entry-footnote">
+ * 	<h2 class="entry-footnote__hdg">脚注</h2>
+ * 	<ul class="entry-footnote__list">
  * 		<li>
- * 			<data value="1" class="p-footnote__no">1.</data>
- * 			<div id="fn-1" class="p-footnote__content">
- * 				<p>Footnote text. <a href="#fnref-1" class="p-footnote__backref">↩ 戻る</a></p>
+ * 			<data value="1" class="entry-footnote__no">1.</data>
+ * 			<div id="fn-1" class="entry-footnote__content">
+ * 				<p>Footnote text. <a href="#fnref-1" class="entry-footnote__backref">↩ 戻る</a></p>
  * 			</div>
  * 		</li>
  * 	</ul>
@@ -36,13 +36,13 @@ const hast: Plugin<[], Root> = () => {
 			return;
 		}
 		section.properties = {
-			className: ['p-footnote'],
+			className: ['entry-footnote'],
 		};
 
 		const heading = select('#footnote-label', section);
 		if (heading !== undefined) {
 			heading.properties = {
-				className: ['p-footnote__hdg'],
+				className: ['entry-footnote__hdg'],
 			};
 			heading.children = [
 				{
@@ -56,7 +56,7 @@ const hast: Plugin<[], Root> = () => {
 		if (list !== undefined) {
 			list.tagName = 'ul';
 			list.properties = {
-				className: ['p-footnote__list'],
+				className: ['entry-footnote__list'],
 			};
 		}
 
@@ -71,7 +71,7 @@ const hast: Plugin<[], Root> = () => {
 					tagName: 'data',
 					properties: {
 						value: String(index + 1),
-						className: ['p-footnote__no'],
+						className: ['entry-footnote__no'],
 					},
 					children: [
 						{
@@ -85,7 +85,7 @@ const hast: Plugin<[], Root> = () => {
 					tagName: 'div',
 					properties: {
 						id: id,
-						className: ['p-footnote__content'],
+						className: ['entry-footnote__content'],
 					},
 					children: children,
 				},
@@ -97,7 +97,7 @@ const hast: Plugin<[], Root> = () => {
 
 				backref.properties = {
 					href: href,
-					className: ['p-footnote__backref'],
+					className: ['entry-footnote__backref'],
 				};
 				backref.children = [
 					{
