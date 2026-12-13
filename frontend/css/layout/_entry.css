@@ -4,6 +4,7 @@
 
 .l-entry {
 	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
 	row-gap: 5em;
 	font-family: arial, sans-serif;
 
