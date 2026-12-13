@@ -34,7 +34,7 @@
 	}
 }
 
-.p-entry-list__entry {
+.p-entry-list__item {
 	--_bullet-block-size: 0.75em;
 	--_bullet-inline-size: 0.45em;
 	--_bullet-color: var(--link-color-bullet);
