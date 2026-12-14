@@ -318,7 +318,6 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 		imageElementProperties.width = '113';
 		imageElementProperties.height = '160';
 	}
-	imageElementProperties.className = ['entry-amazon__image'];
 
 	return {
 		type: 'element',
@@ -359,6 +358,28 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 								type: 'element',
 								tagName: 'span',
 								properties: {
+									className: ['entry-amazon__title'],
+								},
+								children: [
+									{
+										type: 'element',
+										tagName: 'span',
+										properties: {
+											className: ['entry-amazon__link'],
+										},
+										children: [
+											{
+												type: 'text',
+												value: title,
+											},
+										],
+									},
+								],
+							},
+							{
+								type: 'element',
+								tagName: 'span',
+								properties: {
 									className: ['entry-amazon__thumb'],
 								},
 								children: [
@@ -367,19 +388,6 @@ const xEmbeddedAmazonToHast = (_state: State, node: XEmbeddedAmazon): ElementCon
 										tagName: 'img',
 										properties: imageElementProperties,
 										children: [],
-									},
-								],
-							},
-							{
-								type: 'element',
-								tagName: 'span',
-								properties: {
-									className: ['entry-amazon__title'],
-								},
-								children: [
-									{
-										type: 'text',
-										value: title,
 									},
 								],
 							},

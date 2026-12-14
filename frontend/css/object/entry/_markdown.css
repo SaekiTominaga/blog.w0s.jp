@@ -488,102 +488,88 @@
 
 /* ===== Amazon 商品 ===== */
 .entry-amazon {
+	--_padding: 16px;
 	--_bg-color: oklch(from var(--color-orange) calc(l + 0.15) calc(c - 0.125) h);
 
 	border: 1px solid var(--_bg-color);
 	border-radius: var(--border-radius-large);
 	background-color: var(--_bg-color);
+	padding: var(--_padding);
 	inline-size: min(30em, 100%);
 	line-height: var(--line-height-narrow);
 	color: var(--color-black);
 }
 
-/* stylelint-disable property-layout-mappings, unit-layout-mappings */
 .entry-amazon__label {
-	display: inline flow-root;
-	margin-block-start: -1px;
-	margin-inline-start: -1px;
+	margin-block-start: calc(0px - 1px - var(--_padding));
+	margin-inline-start: calc(0px - 1px - var(--_padding));
 	border: 1px solid oklch(from var(--_bg-color) l calc(c + 0.1) h);
 	border-start-start-radius: calc(var(--border-radius-large) - 1px);
 	border-end-end-radius: calc(var(--border-radius-large) - 1px);
 	background-color: oklch(from var(--_bg-color) l calc(c + 0.1) h);
-	padding: 0.5em 0.5lh;
-	vertical-align: top;
+	padding: 0.5em;
+	inline-size: fit-content;
+	text-box-trim: trim-both;
 	font-size: calc(100% / pow(var(--font-ratio), 2));
 	font-weight: var(--font-weight-bold);
 }
-/* stylelint-enable property-layout-mappings, unit-layout-mappings */
 
-/* stylelint-disable property-layout-mappings, unit-layout-mappings */
 .entry-amazon__item {
-	--_gap: 15px;
-	--_bullet-inline-size: 0.45em;
 	--_bullet-block-size: 0.75em;
+	--_bullet-inline-size: 0.45em;
 	--_bullet-color: var(--link-color-bullet);
 	--_bullet-gap: 0.5em;
-	--_image-width: min(160px, 30dvw);
-	--_image-height: 160px;
 
-	contain: layout;
-	margin: 1em min(1dvi, 1em);
-	padding-inline: calc(var(--_image-width) + var(--_gap) + var(--_bullet-inline-size) + var(--_bullet-gap)) 0;
-	min-height: calc(var(--_image-height));
+	display: block grid;
+	grid-template:
+		"image title" auto
+		"image .    " 1fr / auto 1fr;
+	gap: 0.5em calc(24px + var(--_bullet-inline-size) + var(--_bullet-gap));
+	margin-block-start: 1em;
 
-	& > :any-link {
+	& > a {
+		display: block grid;
+		grid-area: 1 / 1 / -1 / -1;
+		grid-template-rows: subgrid;
+		grid-template-columns: subgrid;
 		outline: none;
 		color: var(--color-darkgray);
-
-		&:hover {
-			text-shadow: var(--text-shadow-length) var(--text-shadow-color);
-		}
+		pointer-events: none;
 	}
 }
-/* stylelint-enable property-layout-mappings, unit-layout-mappings */
-
-/* 画像エリア */
-/* stylelint-disable property-layout-mappings, unit-layout-mappings */
-.entry-amazon__thumb {
-	display: inline flex;
-	position: absolute;
-	inset-block-start: 0;
-	inset-inline: 0 auto;
-	flex-wrap: nowrap;
-	justify-content: center;
-	width: var(--_image-width);
-	pointer-events: none;
-}
-/* stylelint-enable property-layout-mappings, unit-layout-mappings */
-
-/* 商品画像 */
-/* stylelint-disable property-layout-mappings, unit-layout-mappings */
-.entry-amazon__image {
-	display: block flow;
-	background-color: var(--color-white);
-	max-width: var(--_image-width);
-	height: auto;
-	max-height: var(--_image-height);
-	color: var(--color-black);
-	pointer-events: auto;
-
-	:focus & {
-		outline: var(--outline-width-bold) solid var(--outline-color);
-		outline-offset: -1px;
-	}
-
-	:any-link:hover & {
-		box-shadow: var(--box-shadow-length-standout) oklch(from var(--_bg-color) calc(l - 0.1) calc(c + 0.1) h);
-	}
-}
-/* stylelint-enable property-layout-mappings, unit-layout-mappings */
 
 /* 商品タイトル */
 .entry-amazon__title {
-	margin-inline-start: calc(0px - var(--_bullet-inline-size) - var(--_bullet-gap));
-	font-weight: var(--font-weight-bold);
+	grid-area: title;
 
-	:focus & {
-		outline: var(--outline-width) solid var(--outline-color);
-		outline-offset: var(--outline-offset-linkonly);
+	/* リンクテキストが複数行になった時の Firefox におけるフォーカスリングの見た目改善 */
+	@supports (-moz-appearance: none) {
+		border-radius: var(--border-radius-small);
+
+		:focus & {
+			outline: var(--outline-width) solid var(--outline-color);
+			outline-offset: var(--outline-offset-linkonly);
+			inline-size: fit-content;
+		}
+	}
+}
+
+/* 商品テキストリンク */
+.entry-amazon__link {
+	margin-inline-start: calc(0px - var(--_bullet-inline-size) - var(--_bullet-gap));
+	border-radius: var(--border-radius-small);
+	font-weight: var(--font-weight-bold);
+	pointer-events: auto;
+
+	@supports not (-moz-appearance: none) {
+		:focus & {
+			outline: var(--outline-width) solid var(--outline-color);
+			outline-offset: var(--outline-offset-linkonly);
+		}
+	}
+
+	:any-link:hover & {
+		text-shadow: var(--text-shadow-length) var(--text-shadow-color);
 	}
 
 	&::before {
@@ -596,6 +582,31 @@
 		content: "";
 	}
 }
+
+/* 商品画像 */
+/* stylelint-disable property-layout-mappings, unit-layout-mappings */
+.entry-amazon__thumb {
+	display: block grid;
+	grid-area: image;
+	justify-content: center;
+
+	& > img {
+		background-color: var(--color-white);
+		max-width: 20dvw;
+		height: auto;
+		color: var(--color-black);
+		pointer-events: auto;
+
+		:focus & {
+			outline: var(--outline-width-bold) solid var(--outline-color);
+		}
+
+		:any-link:hover & {
+			box-shadow: var(--box-shadow-length-standout) oklch(from var(--_bg-color) calc(l - 0.1) calc(c + 0.1) h);
+		}
+	}
+}
+/* stylelint-enable property-layout-mappings, unit-layout-mappings */
 
 /* ===== 脚注 ===== */
 .entry-footnote {

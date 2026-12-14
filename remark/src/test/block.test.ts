@@ -1496,8 +1496,9 @@ await test('Amazon', async (t) => {
 	<div class="entry-amazon__label">Amazonで買う</div>
 	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="entry-amazon__thumb"><img src="/image/amazon-noimage.svg" alt="" width="113" height="160" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
-		>
+			><span class="entry-amazon__title"><span class="entry-amazon__link">title</span></span
+			><span class="entry-amazon__thumb"><img src="/image/amazon-noimage.svg" alt="" width="113" height="160" /></span
+		></a>
 	</p>
 </div>
 `.trim(),
@@ -1519,8 +1520,9 @@ await test('Amazon', async (t) => {
 	<div class="entry-amazon__label">Amazonで買う</div>
 	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
-		>
+			><span class="entry-amazon__title"><span class="entry-amazon__link">title</span></span
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" /></span
+		></a>
 	</p>
 </div>
 `.trim(),
@@ -1542,8 +1544,9 @@ await test('Amazon', async (t) => {
 	<div class="entry-amazon__label">Amazonで買う</div>
 	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="160" height="106" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
-		>
+			><span class="entry-amazon__title"><span class="entry-amazon__link">title</span></span
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="160" height="106" /></span
+		></a>
 	</p>
 </div>
 `.trim(),
@@ -1565,8 +1568,9 @@ await test('Amazon', async (t) => {
 	<div class="entry-amazon__label">Amazonで買う</div>
 	<p class="entry-amazon__item">
 		<a href="https://www.amazon.co.jp/dp/1234567890/ref=nosim?tag=w0s.jp-22" rel="external"
-			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="106" height="160" class="entry-amazon__image" /></span><span class="entry-amazon__title">title</span></a
-		>
+			><span class="entry-amazon__title"><span class="entry-amazon__link">title</span></span
+			><span class="entry-amazon__thumb"><img src="https://m.media-amazon.com/images/I/abcdef._SL160_.jpg" srcset="https://m.media-amazon.com/images/I/abcdef._SL320_.jpg 2x" alt="" width="106" height="160" /></span
+		></a>
 	</p>
 </div>
 `.trim(),
