@@ -3,8 +3,6 @@ import winston from 'winston';
 import TransportStream from 'winston-transport';
 import { env } from '@w0s/env-value-type';
 
-const development = process.env['NODE_ENV'] !== 'production';
-
 class EmailTransport extends TransportStream {
 	readonly #transporter: Transporter;
 
@@ -40,7 +38,7 @@ class EmailTransport extends TransportStream {
 
 export const getLogger = (name: string): winston.Logger => {
 	const logger = winston.createLogger(
-		development
+		env('NODE_ENV') !== 'production'
 			? {
 					level: 'silly',
 					format: winston.format.combine(
