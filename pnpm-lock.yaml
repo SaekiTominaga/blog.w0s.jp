@@ -395,12 +395,6 @@ importers:
         specifier: '=4.23.15'
         version: 4.23.15
 
-  media:
-    dependencies:
-      sharp:
-        specifier: '=0.35.6'
-        version: 0.35.6(@types/node@26.6.6)
-
   remark:
     dependencies:
       '@w0s/env-value-type':

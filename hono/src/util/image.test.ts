@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { getDimensions, getFileName } from './thumbImage.ts';
+import { getDimensions, getFileName } from './image.ts';
 
 await test('getDimensions', async (t) => {
 	await t.test('オリジナル画像より幅、高さとも小さい', async (t2) => {
