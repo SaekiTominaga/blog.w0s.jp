@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { getDimensions as getThumbImageDimensions, getFileName as getThumbImageFileName } from './util/thumbImage.ts';
+import { getDimensions as getThumbImageDimensions, getFileName as getThumbImageFileName } from '../util/image.ts';
 
 /**
  * サムネイル画像を生成
