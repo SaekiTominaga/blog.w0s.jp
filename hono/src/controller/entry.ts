@@ -29,7 +29,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 
 	const htmlFilePath = `${env('ROOT')}/${env('HTML_DIR')}/${configEntry.html.directory}/${String(entryId)}.html`;
 
-	if (process.env['ENV'] !== 'dev') {
+	if (env('NODE_ENV') !== 'development') {
 		const response = await readCache(context, htmlFilePath);
 		if (response !== undefined) {
 			/* サーバーのキャッシュファイルがあればそれをレスポンスで返す */

@@ -193,7 +193,7 @@ app.use(
 
 			/* Cache-Control */
 			const cacheControl =
-				process.env['NODE_ENV'] === 'production'
+				env('NODE_ENV') === 'production'
 					? (config.static.headers.cacheControl.path?.find((ccPath) => ccPath.paths.includes(urlPath))?.value ??
 						config.static.headers.cacheControl.extension.find((ccExt) => ccExt.extensions.includes(urlExtension))?.value ??
 						config.static.headers.cacheControl.default)
@@ -318,7 +318,7 @@ app.onError(async (err, context) => {
 	return context.html(html, status, Object.fromEntries(headers.entries()));
 });
 
-if (process.env['ENV'] !== 'test') {
+if (env('NODE_ENV') !== 'test') {
 	const logger = getLogger(path.basename(import.meta.url));
 
 	serve(
