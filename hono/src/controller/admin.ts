@@ -14,7 +14,7 @@ import { getEntryUrl } from '../util/blogUrl.ts';
 import { getCsp as cspHeader } from '../util/httpHeader.ts';
 import { type RequestQuery, query as validatorQuery } from '../validator/admin.ts';
 import { form as validatorPostForm } from '../validator/adminPost.ts';
-import type { Categories } from '../../@types/view.d.ts';
+import type { Category } from '../../@types/view.d.ts';
 
 interface ProcessResult {
 	success: boolean;
@@ -84,7 +84,7 @@ const rendering = async (
 		dao.getCategoryMaster(), // カテゴリー情報
 	]);
 
-	const categoryMasterView = new Map<string, Categories>();
+	const categoryMasterView = new Map<string, Category[]>();
 	categoryMaster.forEach((category) => {
 		const { group_name: groupName } = category;
 
@@ -219,7 +219,7 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 			);
 			logger.info(`新規記事追加: ${String(entryData.id)}`);
 
-			postResults.push({ success: true, message: `${configProcess.post.processMessage.insert.success} ${getEntryUrl(entryData.id)}` });
+			postResults.push({ success: true, message: `${configProcess.post.processMessage.insert.success} ${getEntryUrl(entryData.id, env('ORIGIN'))}` });
 		} else {
 			/* 既存記事更新 */
 			entryData.id = requestForm.id;
@@ -253,7 +253,7 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 			);
 			logger.info(`既存記事更新: ${String(entryData.id)}`);
 
-			postResults.push({ success: true, message: `${configProcess.post.processMessage.update.success} ${getEntryUrl(entryData.id)}` });
+			postResults.push({ success: true, message: `${configProcess.post.processMessage.update.success} ${getEntryUrl(entryData.id, env('ORIGIN'))}` });
 		}
 
 		const [clearResult, insertSNSQueue, createFeedResult, createSitemapResult, createNewlyJsonResult] = await Promise.allSettled([

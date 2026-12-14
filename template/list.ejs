@@ -53,10 +53,10 @@
 										<span class="p-entry-list__link"><%- entry.title %></span>
 									</span>
 									<span class="p-entry-list__thumb">
-										<%_ if (entry.imageInternal !== undefined) { _%>
-										<img src="/entry/image/thumb/<%= entry.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= entry.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
-										<%_ } else if (entry.imageExternal !== undefined) { _%>
-										<img src="<%= entry.imageExternal.toString() %>" alt="" />
+										<%_ if (entry.image !== undefined && entry.image?.['2x'] !== undefined) { _%>
+										<img src="<%= entry.image['1x'] %>" srcset="<%= entry.image['2x'] %> 2x" alt="" />
+										<%_ } else if (entry.image !== undefined) { _%>
+										<img src="<%= entry.image['1x'] %>" alt="" />
 										<%_ } else { _%>
 										<img src="/image/noimage.svg" alt="" width="180" height="120" />
 										<%_ } _%>

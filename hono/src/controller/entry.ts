@@ -7,10 +7,11 @@ import type { Variables } from '../app.ts';
 import configEntry from '../config/entry.ts';
 import configHono from '../config/hono.ts';
 import EntryDao from '../db/Entry.ts';
+import { getImageUrl, getImageUrlOgp } from '../util/blogUrl.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/entry.ts';
-import type { Entries } from '../../@types/view.d.ts';
+import type { Entry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import Markdown from '../../../remark/dist/Markdown.js';
 // oxlint-disable-next-line import/extensions
@@ -55,18 +56,10 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	let imageUrl: URL | undefined;
-	if (entryDto.image_internal !== undefined) {
-		imageUrl = new URL(`https://blog.w0s.jp/entry/image/${entryDto.image_internal}`);
-	} else if (entryDto.image_external !== undefined) {
-		imageUrl = entryDto.image_external;
-	}
-
-	const relations: Entries = relationDataListDto.map((relationData) => ({
+	const relations = relationDataListDto.map((relationData): Entry => ({
 		id: relationData.id,
 		title: new MarkdownTitle(relationData.title).mark(),
-		imageInternal: relationData.image_internal,
-		imageExternal: relationData.image_external,
+		image: getImageUrl(relationData.image_internal ?? relationData.image_external, configEntry.relation.image),
 		registedAt: dayjs(relationData.registed_at),
 	}));
 
@@ -76,7 +69,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		datePublished: dayjs(entryDto.registed_at),
 		dateModified: entryDto.updated_at !== undefined ? dayjs(entryDto.updated_at) : undefined,
 		description: entryDto.description,
-		image: imageUrl,
+		image: getImageUrlOgp(entryDto.image_internal ?? entryDto.image_external, env('ORIGIN')),
 	}; // 構造データ
 
 	const jsonLd = new Map<string, string | string[] | object>([
