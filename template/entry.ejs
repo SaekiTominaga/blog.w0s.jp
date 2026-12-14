@@ -116,10 +116,10 @@
 											<div class="p-entry-relation-item">
 												<a href="<%= relation.id %>">
 													<span class="p-entry-relation-item__thumb">
-														<%_ if (relation.imageInternal !== undefined) { _%>
-														<img src="/entry/image/thumb/<%= relation.imageInternal %>@d=180x120;q=60.avif" srcset="/entry/image/thumb/<%= relation.imageInternal %>@d=360x240;q=30.avif 2x" alt="" />
-														<%_ } else if (relation.imageExternal !== undefined) { _%>
-														<img src="<%= relation.imageExternal.toString() %>" alt="" />
+														<%_ if (relation.image !== undefined && relation.image?.['2x'] !== undefined) { _%>
+														<img src="<%= relation.image['1x'] %>" srcset="<%= relation.image['2x'] %> 2x" alt="" />
+														<%_ } else if (relation.image !== undefined) { _%>
+														<img src="<%= relation.image['1x'] %>" alt="" />
 														<%_ } else { _%>
 														<img src="/image/noimage.svg" alt="" width="180" height="120" />
 														<%_ } _%>

@@ -1,36 +1,40 @@
 import type { Dayjs } from 'dayjs';
 
-export type Entries = readonly Readonly<{
+export interface ImageSrc {
+	'1x': string;
+	'2x'?: string;
+}
+
+export interface Entry {
 	id: number;
 	title: string;
 	message?: string;
 	description?: string | undefined;
-	imageInternal: string | undefined;
-	imageExternal: URL | undefined;
+	image: ImageSrc | undefined;
 	registedAt: Dayjs;
 	updatedAt?: Dayjs | undefined;
-}>[];
+}
 
-export type Categories = Readonly<{
+export interface Category {
 	id: string;
 	name: string;
-}>[]; // TODO: readonly 付けたい
+}
 
-export type FeedEntry = Readonly<{
+export interface FeedEntry {
 	id: number;
 	title: string;
 	description: string | undefined;
 	message: string;
 	updatedAt: Dayjs;
 	update: boolean;
-}>;
+}
 
-export type SitemapEntry = Readonly<{
+export interface SitemapEntry {
 	id: number;
 	updatedAt: Dayjs;
-}>;
+}
 
-export type NewlyEntry = Readonly<{
+export interface NewlyEntry {
 	id: number;
 	title: string;
-}>;
+}
