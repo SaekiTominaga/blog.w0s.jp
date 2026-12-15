@@ -7,7 +7,7 @@
 		"stg": "tsx --watch --env-file=../.env.development --env-file=../.env.node-staging --tsconfig tsconfig.json src/app.ts",
 		"prebuild": "rimraf dist tsconfig.tsbuildinfo",
 		"build": "tsc",
-		"pretest": "pnpm -F media -F remark build",
+		"pretest": "pnpm -F frontend -F remark build",
 		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.node-test --test \"src/**/*.test.ts\""
 	},
 	"dependencies": {
