@@ -53,7 +53,9 @@ export const categoryApp = new Hono<{ Variables: Variables }>().get('/:categoryN
 	const entries = entriesDto.map((entryDto): Entry => ({
 		id: entryDto.id,
 		title: new MarkdownTitle(entryDto.title).mark(),
-		image: getImageUrl(entryDto.image_internal ?? entryDto.image_external, configCategory.image),
+		imageSrc: getImageUrl(entryDto.image_internal ?? entryDto.image_external, configCategory.image),
+		imageWidth: entryDto.image_width,
+		imageHeight: entryDto.image_height,
 		registedAt: dayjs(entryDto.registed_at),
 		updatedAt: entryDto.updated_at !== undefined ? dayjs(entryDto.updated_at) : undefined,
 	}));

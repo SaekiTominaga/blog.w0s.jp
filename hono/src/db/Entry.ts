@@ -116,18 +116,20 @@ export default class extends Database {
 	 *
 	 * @returns 関連記事データ
 	 */
-	async getRelations(entryId: number): Promise<
-		{
-			id: number;
-			title: string;
-			image_internal: string | undefined;
-			image_external: URL | undefined;
-			registed_at: Date;
-		}[]
-	> {
+	async getRelations(
+		entryId: number,
+	): Promise<Pick<Selectable<DEntry>, 'id' | 'title' | 'image_internal' | 'image_external' | 'image_width' | 'image_height' | 'registed_at'>[]> {
 		let query = this.db
 			.selectFrom(['d_entry as e', 'd_entry_relation as er'])
-			.select(['e.id as id', 'e.title as title', 'e.image_internal as image_internal', 'e.image_external as image_external', 'e.registed_at as registed_at']);
+			.select([
+				'e.id as id',
+				'e.title as title',
+				'e.image_internal as image_internal',
+				'e.image_external as image_external',
+				'e.image_width as image_width',
+				'e.image_height as image_height',
+				'e.registed_at as registed_at',
+			]);
 
 		query = query.where('er.entry_id', '=', jsToSQLiteComparison(entryId));
 		query = query.whereRef('er.relation_id', '=', 'e.id');
@@ -141,6 +143,8 @@ export default class extends Database {
 			title: sqliteToJS(row.title),
 			image_internal: sqliteToJS(row.image_internal),
 			image_external: sqliteToJS(row.image_external, 'url'),
+			image_width: sqliteToJS(row.image_width),
+			image_height: sqliteToJS(row.image_height),
 			registed_at: sqliteToJS(row.registed_at, 'date'),
 		}));
 	}

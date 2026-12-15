@@ -18,8 +18,10 @@ export default class extends Database {
 	async getEntries(
 		page: number,
 		limit: number,
-	): Promise<Pick<Selectable<DEntry>, 'id' | 'title' | 'image_internal' | 'image_external' | 'registed_at' | 'updated_at'>[]> {
-		let query = this.db.selectFrom('d_entry').select(['id', 'title', 'image_internal', 'image_external', 'registed_at', 'updated_at']);
+	): Promise<Pick<Selectable<DEntry>, 'id' | 'title' | 'image_internal' | 'image_external' | 'image_width' | 'image_height' | 'registed_at' | 'updated_at'>[]> {
+		let query = this.db
+			.selectFrom('d_entry')
+			.select(['id', 'title', 'image_internal', 'image_external', 'image_width', 'image_height', 'registed_at', 'updated_at']);
 
 		query = query.where('public', '=', jsToSQLiteComparison(true));
 		query = query.orderBy('registed_at', 'desc');
@@ -33,6 +35,8 @@ export default class extends Database {
 			title: sqliteToJS(row.title),
 			image_internal: sqliteToJS(row.image_internal),
 			image_external: sqliteToJS(row.image_external, 'url'),
+			image_width: sqliteToJS(row.image_width),
+			image_height: sqliteToJS(row.image_height),
 			registed_at: sqliteToJS(row.registed_at, 'date'),
 			updated_at: sqliteToJS(row.updated_at, 'date'),
 		}));

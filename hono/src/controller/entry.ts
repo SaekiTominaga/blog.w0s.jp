@@ -59,7 +59,9 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 	const relations = relationDataListDto.map((relationData): Entry => ({
 		id: relationData.id,
 		title: new MarkdownTitle(relationData.title).mark(),
-		image: getImageUrl(relationData.image_internal ?? relationData.image_external, configEntry.relation.image),
+		imageSrc: getImageUrl(relationData.image_internal ?? relationData.image_external, configEntry.relation.image),
+		imageWidth: entryDto.image_width,
+		imageHeight: entryDto.image_height,
 		registedAt: dayjs(relationData.registed_at),
 	}));
 

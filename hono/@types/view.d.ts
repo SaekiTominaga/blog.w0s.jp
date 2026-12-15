@@ -10,7 +10,9 @@ export interface Entry {
 	title: string;
 	message?: string;
 	description?: string | undefined;
-	image: ImageSrc | undefined;
+	imageSrc: ImageSrc | undefined;
+	imageWidth: number | undefined;
+	imageHeight: number | undefined;
 	registedAt: Dayjs;
 	updatedAt?: Dayjs | undefined;
 }
