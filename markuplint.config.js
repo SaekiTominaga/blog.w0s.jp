@@ -8,7 +8,7 @@ export default {
 	rules: {
 		'no-restricted-element': ['noscript', 'embed', 'base', 'style', 'h5', 'h6', 's', 'i', 'u', 'wbr', 'area'],
 		'class-naming': [
-			'/^[lcpu]-([a-z][a-z0-9]*)(-[a-z0-9]+)*(?:__[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*)?(?:--[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*){0,2}$/',
+			'/^(l|c|p|u|entry)-([a-z][a-z0-9]*)(-[a-z0-9]+)*(?:__[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*)?(?:--[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*){0,2}$/',
 			'/^-([a-z][a-z0-9]*)(-[a-z0-9]+)*$/',
 			'/^js-([a-z][a-z0-9]*)(-[a-z0-9]+)*$/',
 			'/^adsbygoogle$/',
@@ -40,27 +40,21 @@ export default {
 			},
 		},
 		{
-			selector: '.p-book-item__link > a[aria-labelledby]',
+			selector: '.p-post-preview__messages',
 			rules: {
-				'no-redundant-accessible-name': false,
+				'require-owned-elements': false,
 			},
 		},
 		{
-			selector: '.p-entry__body dl',
+			selector: '.entry-list-description',
 			rules: {
 				'require-element': false,
 			},
 		},
 		{
-			selector: '.p-entry__body table',
+			selector: '.entry-table',
 			rules: {
 				'require-element': ['thead'],
-			},
-		},
-		{
-			selector: '.p-post-preview__messages',
-			rules: {
-				'require-owned-elements': false,
 			},
 		},
 	],
