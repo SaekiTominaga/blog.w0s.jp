@@ -35,7 +35,7 @@ jobs:
         run: pnpm exec prettier . -c
 
       - name: Run build
-        run: pnpm -F media -F remark build
+        run: pnpm -F remark build
 
       - name: Run lint
         run: pnpm lint
@@ -61,4 +61,4 @@ jobs:
         run: pnpm i --frozen-lockfile
 
       - name: Run test
-        run: pnpm -F frontend -F media -F remark test
+        run: pnpm -F frontend -F remark test

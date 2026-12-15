@@ -7,7 +7,7 @@
 		"stg": "tsx --watch --env-file=../.env.development --env-file=../.env.node-staging --tsconfig tsconfig.json src/app.ts",
 		"prebuild": "rimraf dist tsconfig.tsbuildinfo",
 		"build": "tsc",
-		"pretest": "pnpm -F media -F remark build",
+		"pretest": "pnpm -F frontend -F remark build",
 		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.node-test --test \"src/**/*.test.ts\""
 	},
 	"dependencies": {
@@ -25,7 +25,7 @@
 		"ip-range-check": "=0.2.1",
 		"kysely": "=0.29.9",
 		"maxmind": "=5.1.1",
-		"nodemailer": "=10.6.3",
+		"nodemailer": "=10.6.4",
 		"sharp": "=0.35.6",
 		"whatwg-mimetype": "=5.0.0",
 		"winston": "=3.19.0",
