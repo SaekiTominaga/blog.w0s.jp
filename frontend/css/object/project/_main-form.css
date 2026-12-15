@@ -41,6 +41,10 @@
 
 .p-form-grid__contents {
 	grid-column: contents;
+
+	& > * + * {
+		margin-block-start: 1em;
+	}
 }
 
 @container content (inline-size <= 36em) {
@@ -109,10 +113,6 @@
 /* ===== 記事概要 ===== */
 .p-form-entry-summary {
 	line-height: var(--line-height-narrow);
-
-	* + & {
-		margin-block-start: 1em;
-	}
 
 	& > li + li {
 		margin-block-start: 0.5em;

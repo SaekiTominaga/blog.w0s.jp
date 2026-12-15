@@ -9,6 +9,8 @@ export interface DEntry {
 	message: string;
 	image_internal: string | undefined;
 	image_external: URL | undefined;
+	image_width: number | undefined;
+	image_height: number | undefined;
 	registed_at: Date;
 	updated_at: Date | undefined;
 	public: boolean;

@@ -17,7 +17,7 @@ export default class extends Database {
 	async findEntry(id: number): Promise<Omit<Selectable<DEntry>, 'public'> | undefined> {
 		let query = this.db
 			.selectFrom('d_entry')
-			.select(['id', 'title', 'description', 'message', 'image_internal', 'image_external', 'registed_at', 'updated_at']);
+			.select(['id', 'title', 'description', 'message', 'image_internal', 'image_external', 'image_width', 'image_height', 'registed_at', 'updated_at']);
 
 		query = query.where('id', '=', jsToSQLiteComparison(id));
 		query = query.where('public', '=', jsToSQLiteComparison(true));
@@ -35,6 +35,8 @@ export default class extends Database {
 			message: sqliteToJS(row.message),
 			image_internal: sqliteToJS(row.image_internal),
 			image_external: sqliteToJS(row.image_external, 'url'),
+			image_width: sqliteToJS(row.image_width),
+			image_height: sqliteToJS(row.image_height),
 			registed_at: sqliteToJS(row.registed_at, 'date'),
 			updated_at: sqliteToJS(row.updated_at, 'date'),
 		};
@@ -50,7 +52,7 @@ export default class extends Database {
 	async findEntries(ids: readonly number[]): Promise<Omit<Selectable<DEntry>, 'public'>[]> {
 		const query = this.db
 			.selectFrom('d_entry')
-			.select(['id', 'title', 'description', 'message', 'image_internal', 'image_external', 'registed_at', 'updated_at'])
+			.select(['id', 'title', 'description', 'message', 'image_internal', 'image_external', 'image_width', 'image_height', 'registed_at', 'updated_at'])
 			.where(
 				'id',
 				'in',
@@ -67,6 +69,8 @@ export default class extends Database {
 			message: sqliteToJS(row.message),
 			image_internal: sqliteToJS(row.image_internal),
 			image_external: sqliteToJS(row.image_external, 'url'),
+			image_width: sqliteToJS(row.image_width),
+			image_height: sqliteToJS(row.image_height),
 			registed_at: sqliteToJS(row.registed_at, 'date'),
 			updated_at: sqliteToJS(row.updated_at, 'date'),
 		}));

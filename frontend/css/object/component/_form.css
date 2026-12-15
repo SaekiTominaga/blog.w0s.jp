@@ -4,15 +4,24 @@
 
 /* ===== 一行入力欄（type="text", type="search", type="date", ...） ===== */
 .c-input {
+	--_spin-inline-size: 0px;
+	--_size: calc(attr(data-size ch) + (1px + var(--form-control-padding-block) * 2) + var(--_spin-inline-size));
+
 	outline-offset: -1px;
 	outline-width: var(--outline-width-bold);
 	border: 1px solid var(--border-color-dark);
 	border-radius: var(--border-radius-normal);
 	background-color: var(--color-white);
 	padding: var(--form-control-padding-block);
-	inline-size: var(--inline-size, auto);
+	inline-size: var(--_size, auto);
 	max-inline-size: 100%;
 	color: var(--color-black);
+
+	&[type="number" i] {
+		--_spin-inline-size: 18px; /* Firefox: 18px, Vivaldi: 15px */
+
+		padding-inline-end: unset;
+	}
 
 	/* 全幅 */
 	&.-full {
