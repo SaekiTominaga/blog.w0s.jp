@@ -74,9 +74,9 @@ const exec = async ($ctrl: HTMLInputElement, $output: HTMLTemplateElement): Prom
  */
 const entrySummary = async (
 	$ctrls: NodeListOf<Element>,
-	options: {
+	options: Readonly<{
 		load: boolean;
-	},
+	}>,
 ): Promise<void> => {
 	await Promise.all(
 		[...$ctrls].map(async ($ctrl) => {

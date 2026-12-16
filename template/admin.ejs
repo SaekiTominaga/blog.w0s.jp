@@ -186,18 +186,22 @@
 										<div class="p-form-grid__contents">
 											<ul class="c-form-controls" role="radiogroup" aria-labelledby="label-image">
 												<template id="js-select-image" data-selected="<%= entryData.imageInternal ?? entryData.imageExternal?.toString() %>">
-													<li class="p-post-select-image">
-														<label>
-															<input type="radio" name="image" value="" />
-															<img src="" alt="" title="" width="240" height="240" />
+													<li>
+														<label class="p-post-select-image">
+															<input type="radio" name="image" value="" data-image-width="" data-image-height="" />
+															<img src="" alt="" width="" height="" />
+															<div class="p-post-select-image__meta">
+																<p><span class="js-image-dimensions"></span></p>
+																<p><code class="js-image-path"></code></p>
+															</div>
 														</label>
 													</li>
 												</template>
 											</ul>
 
 											<div class="c-form-controls">
-												<label>幅 <input class="c-input" type="number" name="image-width" value="<%= entryData.imageWidth %>" min="1" id="fc-image-width" data-size="4" /></label>
-												<label>高さ <input class="c-input" type="number" name="image-height" value="<%= entryData.imageHeight %>" min="1" id="fc-image-height" data-size="4" /></label>
+												<label>幅 <input class="c-input" type="number" name="image-width" min="1" readonly="" id="fc-image-width" data-size="4" /></label>
+												<label>高さ <input class="c-input" type="number" name="image-height" min="1" readonly="" id="fc-image-height" data-size="4" /></label>
 											</div>
 										</div>
 									</fieldset>

@@ -82,11 +82,23 @@ document.querySelectorAll<HTMLInputElement>('.js-disabled-control').forEach(($el
  * @param elementSelector - 要素のセレクター
  * @param elementSelector.titleCtrl - タイトルの入力コントロール
  * @param elementSelector.messageCtrl - 本文の入力コントロール
+ * @param elementSelector.imageWidthCtrl - 画像幅の入力コントロール
+ * @param elementSelector.imageHeightCtrl - 画像高さの入力コントロール
  * @param elementSelector.markdownMessages - Markdown 変換結果のメッセージを表示する要素
  * @param elementSelector.preview - 本文プレビューを表示する要素
  * @param elementSelector.selectImage - 記事画像
  */
-const messageCtrl = async (elementSelector: { titleCtrl: string; messageCtrl: string; markdownMessages: string; preview: string; selectImage: string }) => {
+const messageCtrl = async (
+	elementSelector: Readonly<{
+		titleCtrl: string;
+		messageCtrl: string;
+		imageWidthCtrl: string;
+		imageHeightCtrl: string;
+		markdownMessages: string;
+		preview: string;
+		selectImage: string;
+	}>,
+) => {
 	const $titleCtrl = document.querySelector(elementSelector.titleCtrl);
 	if ($titleCtrl === null || !($titleCtrl instanceof HTMLInputElement)) {
 		throw new Error(`\`${elementSelector.titleCtrl}\` is not HTMLInputElement`);
@@ -95,6 +107,15 @@ const messageCtrl = async (elementSelector: { titleCtrl: string; messageCtrl: st
 	const $messageCtrl = document.querySelector(elementSelector.messageCtrl);
 	if ($messageCtrl === null || !($messageCtrl instanceof HTMLTextAreaElement)) {
 		throw new Error(`\`${elementSelector.messageCtrl}\` is not HTMLTextAreaElement`);
+	}
+
+	const $imageWidthCtrl = document.querySelector(elementSelector.imageWidthCtrl);
+	if ($imageWidthCtrl === null || !($imageWidthCtrl instanceof HTMLInputElement)) {
+		throw new Error(`\`${elementSelector.imageWidthCtrl}\` is not HTMLInputElement`);
+	}
+	const $imageHeightCtrl = document.querySelector(elementSelector.imageHeightCtrl);
+	if ($imageHeightCtrl === null || !($imageHeightCtrl instanceof HTMLInputElement)) {
+		throw new Error(`\`${elementSelector.imageHeightCtrl}\` is not HTMLInputElement`);
 	}
 
 	const $markdownMessages = document.querySelector(elementSelector.markdownMessages);
@@ -124,9 +145,11 @@ const messageCtrl = async (elementSelector: { titleCtrl: string; messageCtrl: st
 			preview: $messagePreview,
 		});
 
-		messageImage({
-			$preview: $messagePreview,
-			$image: $selectImage,
+		await messageImage({
+			preview: $messagePreview,
+			image: $selectImage,
+			imageWidth: $imageWidthCtrl,
+			imageHeight: $imageHeightCtrl,
 		});
 	};
 
@@ -154,13 +177,13 @@ const messageCtrl = async (elementSelector: { titleCtrl: string; messageCtrl: st
  */
 const formSubmitHook = <T extends ApiPostData>(
 	endpoint: string,
-	elementSelector: {
+	elementSelector: Readonly<{
 		form: string;
 		result: string;
-	},
-	callback?: {
+	}>,
+	callback?: Readonly<{
 		successMessage?: (response: Readonly<T>) => string;
-	},
+	}>,
 ): void => {
 	// oxlint-disable-next-line unicorn/consistent-function-scoping
 	const submitterStatus = ($submitter: HTMLElement | null, status?: 'loading'): void => {
@@ -278,6 +301,8 @@ await Promise.all([
 	messageCtrl({
 		titleCtrl: '#fc-title',
 		messageCtrl: '#fc-message',
+		imageWidthCtrl: '#fc-image-width',
+		imageHeightCtrl: '#fc-image-height',
 		markdownMessages: '#js-markdown-messages',
 		preview: '#js-preview',
 		selectImage: '#js-select-image',

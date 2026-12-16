@@ -14,7 +14,7 @@
 		"build:js": "rollup -c --environment build:production",
 		"build:static": "node build/src/static.ts -s static -d ../public --svgoConfig svgo.config.js",
 		"postbuild": "prettier --config ../.prettierrc.mjs -w \"../public/style/*.css\" && brotli-cli compress -g \"../public/.well-known/*.json\" \"../public/script/*.{js,mjs}\" \"../public/style/*.css\" \"../public/image/**/*.svg\" \"../public/*.svg\" \"../public/favicon.ico\" -m text",
-		"test": "node --experimental-test-coverage --test \"javascript/src/**/*.test.ts\""
+		"test": "node --experimental-test-coverage --experimental-test-module-mocks --test \"javascript/src/**/*.test.ts\""
 	},
 	"dependencies": {
 		"@w0s/base.css": "=1.9.0",
@@ -31,6 +31,7 @@
 		"@w0s/string-convert": "=4.0.2",
 		"@w0s/tab": "=7.0.0",
 		"chokidar": "=6.0.0",
+		"image-dimensions": "=2.6.0",
 		"slash": "=5.1.0",
 		"svgo": "=4.1.0"
 	},

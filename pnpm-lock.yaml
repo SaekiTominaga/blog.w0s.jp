@@ -169,6 +169,9 @@ importers:
       prettier:
         specifier: '=3.10.2'
         version: 3.10.2
+      sharp:
+        specifier: '=0.35.6'
+        version: 0.35.6(@types/node@26.6.6)
     devDependencies:
       '@markuplint/ejs-parser':
         specifier: '=5.4.0'
@@ -263,6 +266,9 @@ importers:
       chokidar:
         specifier: '=6.0.0'
         version: 6.0.0
+      image-dimensions:
+        specifier: '=2.6.0'
+        version: 2.6.0
       slash:
         specifier: '=5.1.0'
         version: 5.1.0
@@ -369,9 +375,6 @@ importers:
       nodemailer:
         specifier: '=10.6.4'
         version: 10.6.4
-      sharp:
-        specifier: '=0.35.6'
-        version: 0.35.6(@types/node@26.6.6)
       whatwg-mimetype:
         specifier: '=5.0.0'
         version: 5.0.0
@@ -2642,6 +2645,11 @@ packages:
   ignore@7.0.14:
     resolution: {integrity: sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==}
     engines: {node: '>= 4'}
+
+  image-dimensions@2.6.0:
+    resolution: {integrity: sha512-j1cgVnvl0ltv7tYImMYMlrkYeDB43oSUiQv3zodkImsFbJWmJZ6M5e5N9k5/8zdMVjrtYzRbmcqTqpxvyh29vw==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   image-size@2.0.4:
     resolution: {integrity: sha512-QRUkFFsRV/6fuESxb9Vkq+a0LkSrgKXuc2NEqfikiXxxN/G3tjWt5EVUlMaImRBZRZK/jRBEbYvpPYZL8t08Zw==}
@@ -5803,6 +5811,8 @@ snapshots:
   ignore@7.0.12: {}
 
   ignore@7.0.14: {}
+
+  image-dimensions@2.6.0: {}
 
   image-size@2.0.4: {}
 
