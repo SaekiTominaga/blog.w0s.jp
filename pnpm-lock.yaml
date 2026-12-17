@@ -280,8 +280,8 @@ importers:
         specifier: '=4.0.0'
         version: 4.0.0(postcss@8.5.34)
       '@rollup/plugin-commonjs':
-        specifier: '=29.1.0'
-        version: 29.1.0(rollup@4.70.1)
+        specifier: '=29.1.1'
+        version: 29.1.1(rollup@4.70.1)
       '@rollup/plugin-node-resolve':
         specifier: '=16.0.3'
         version: 16.0.3(rollup@4.70.1)
@@ -1500,8 +1500,8 @@ packages:
     resolution: {integrity: sha512-IDF4UXBNOaCeLoEpVxf5Bg85KOWdeuBEkbo1rGzS2vXcbD+GT1asBSeeTC+5BgW6NFTHVByd6N5giHsFPGtwAA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@rollup/plugin-commonjs@29.1.0':
-    resolution: {integrity: sha512-JgYUVs1MX2AtgeaksP4y0wWhc6mVjbGLWElxwycF2uspybSU2Souhsk8FprnhiAdLONVDq6qn9g9vJu6T9g+dw==}
+  '@rollup/plugin-commonjs@29.1.1':
+    resolution: {integrity: sha512-zOyn4U4D2oSZWZPb270yO1JIReLaPm7xeNMpYYnZc+agLWr9ENDz+zfnj3z9BeG2P/eKE2ydUTsEuGpzw3k77Q==}
     engines: {node: '>=16.0.0 || 14 >= 14.17'}
     peerDependencies:
       rollup: ^2.68.0||^3.0.0||^4.0.0||^5.0.0
@@ -4750,7 +4750,7 @@ snapshots:
 
   '@oxlint/plugins@1.82.0': {}
 
-  '@rollup/plugin-commonjs@29.1.0(rollup@4.70.1)':
+  '@rollup/plugin-commonjs@29.1.1(rollup@4.70.1)':
     dependencies:
       '@rollup/pluginutils': 5.6.1(rollup@4.70.1)
       commondir: 1.0.1
