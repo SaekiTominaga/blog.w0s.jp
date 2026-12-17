@@ -5,6 +5,12 @@ export default defineConfig({
 	extends: [config],
 	overrides: [
 		{
+			files: ['*.tsx'],
+			rules: {
+				'typescript/prefer-readonly-parameter-types': 'off',
+			},
+		},
+		{
 			files: ['src/**/*.ts'],
 			rules: {
 				'node/no-process-env': 'off',
