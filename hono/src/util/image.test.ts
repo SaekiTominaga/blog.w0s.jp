@@ -5,7 +5,7 @@ import { getDimensions, getFileName } from './image.ts';
 await test('getDimensions', async (t) => {
 	await t.test('オリジナル画像より幅、高さとも小さい', async (t2) => {
 		await t2.test('x1', () => {
-			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 50, maxHeight: 50, density: undefined });
+			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 50, maxHeight: 50 });
 			assert.equal(width, 50);
 			assert.equal(height, 25);
 		});
@@ -19,7 +19,7 @@ await test('getDimensions', async (t) => {
 
 	await t.test('オリジナル画像より幅のみが小さい', async (t2) => {
 		await t2.test('x1', () => {
-			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 150, maxHeight: 150, density: undefined });
+			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 150, maxHeight: 150 });
 			assert.equal(width, 150);
 			assert.equal(height, 75);
 		});
@@ -33,7 +33,7 @@ await test('getDimensions', async (t) => {
 
 	await t.test('オリジナル画像より高さのみが小さい', async (t2) => {
 		await t2.test('x1', () => {
-			const { width, height } = getDimensions({ width: 100, height: 200 }, { maxWidth: 150, maxHeight: 150, density: undefined });
+			const { width, height } = getDimensions({ width: 100, height: 200 }, { maxWidth: 150, maxHeight: 150 });
 			assert.equal(width, 75);
 			assert.equal(height, 150);
 		});
@@ -47,7 +47,7 @@ await test('getDimensions', async (t) => {
 
 	await t.test('オリジナル画像と同じ大きさ', async (t2) => {
 		await t2.test('x1', () => {
-			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 200, maxHeight: 100, density: undefined });
+			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 200, maxHeight: 100 });
 			assert.equal(width, 200);
 			assert.equal(height, 100);
 		});
@@ -61,7 +61,7 @@ await test('getDimensions', async (t) => {
 
 	await t.test('オリジナル画像より大きい', async (t2) => {
 		await t2.test('x1', () => {
-			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 201, maxHeight: 101, density: undefined });
+			const { width, height } = getDimensions({ width: 200, height: 100 }, { maxWidth: 201, maxHeight: 101 });
 			assert.equal(width, 200);
 			assert.equal(height, 100);
 		});

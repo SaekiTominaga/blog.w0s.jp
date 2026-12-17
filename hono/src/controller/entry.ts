@@ -7,7 +7,7 @@ import type { Variables } from '../app.ts';
 import configEntry from '../config/entry.ts';
 import configHono from '../config/hono.ts';
 import EntryDao from '../db/Entry.ts';
-import { getImageUrl, getImageUrlOgp } from '../util/blogUrl.ts';
+import { getImageUrlOgp, getThumbImage } from '../util/blogUrl.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/entry.ts';
@@ -59,9 +59,14 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 	const relations = relationDataListDto.map((relationData): Entry => ({
 		id: relationData.id,
 		title: new MarkdownTitle(relationData.title).mark(),
-		imageSrc: getImageUrl(relationData.image_internal ?? relationData.image_external, configEntry.relation.image),
-		imageWidth: entryDto.image_width,
-		imageHeight: entryDto.image_height,
+		image: getThumbImage(
+			{
+				filenameOrUrl: relationData.image_internal ?? relationData.image_external,
+				width: relationData.image_width,
+				height: relationData.image_height,
+			},
+			configEntry.relation.image,
+		),
 		registedAt: dayjs(relationData.registed_at),
 	}));
 

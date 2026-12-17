@@ -8,7 +8,7 @@
  */
 const getDimensions = (
 	base: Readonly<{ width: number; height: number }>,
-	thumb: Readonly<{ maxWidth: number; maxHeight: number; density: number | undefined }>,
+	thumb: Readonly<{ maxWidth: number; maxHeight: number; density?: number | undefined }>,
 ): { width: number; height: number } => {
 	const thumbDensity = thumb.density ?? 1;
 	const thumbMaxWidth = thumb.maxWidth * thumbDensity;

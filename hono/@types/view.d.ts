@@ -1,8 +1,10 @@
 import type { Dayjs } from 'dayjs';
 
-export interface ImageSrc {
-	'1x': string;
-	'2x'?: string;
+export interface Image {
+	src1x: string;
+	src2x?: string | undefined;
+	width?: number | undefined;
+	height?: number | undefined;
 }
 
 export interface Entry {
@@ -10,9 +12,7 @@ export interface Entry {
 	title: string;
 	message?: string;
 	description?: string | undefined;
-	imageSrc: ImageSrc | undefined;
-	imageWidth: number | undefined;
-	imageHeight: number | undefined;
+	image: Image | undefined;
 	registedAt: Dayjs;
 	updatedAt?: Dayjs | undefined;
 }
