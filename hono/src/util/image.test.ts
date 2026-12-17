@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { getDimensions, getFileName, getImageUrlOgp, getThumbImage } from './image.ts';
+import { getDimensions, getFileName, getImageExternalService, getThumbImage } from './image.ts';
 
 await test('getDimensions', async (t) => {
 	await t.test('オリジナル画像より幅、高さとも小さい', async (t2) => {
@@ -236,19 +236,47 @@ await test('getThumbImage', async (t) => {
 	});
 });
 
-await test('getImageUrlOgp', async (t) => {
+await test('getImageExternalService', async (t) => {
 	await t.test('undefined', () => {
-		const url = getImageUrlOgp(undefined, 'http://example.com');
-		assert.equal(url, undefined);
+		const image = getImageExternalService(
+			{
+				filenameOrUrl: undefined,
+				width: undefined,
+				height: undefined,
+			},
+			'http://example.com',
+		);
+
+		assert.equal(image, undefined);
 	});
 
 	await t.test('internal', () => {
-		const url = getImageUrlOgp('foo.jpg', 'http://example.com');
-		assert.equal(url?.toString(), 'http://example.com/entry/image/foo.jpg');
+		const image = getImageExternalService(
+			{
+				filenameOrUrl: 'foo.jpg',
+				width: 360,
+				height: 240,
+			},
+			'http://example.com',
+		);
+
+		assert.equal(image?.url.toString(), 'http://example.com/entry/image/foo.jpg');
+		assert.equal(image.width, 360);
+		assert.equal(image.height, 240);
 	});
 
 	await t.test('external', () => {
-		const url = getImageUrlOgp(new URL('https://example.net/foo.jpg'), 'http://example.com');
-		assert.equal(url?.toString(), 'https://example.net/foo.jpg');
+		const image = getImageExternalService(
+			{
+				filenameOrUrl: new URL('https://example.net/foo.jpg'),
+				width: 360,
+				height: 240,
+			},
+			'http://example.com',
+		);
+
+		assert.equal(image?.url.toString(), 'https://example.net/foo.jpg');
+		assert.equal(image.width, 360);
+		assert.equal(image.height, 240);
 	});
 });

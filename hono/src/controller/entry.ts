@@ -7,7 +7,7 @@ import type { Variables } from '../app.ts';
 import configEntry from '../config/entry.ts';
 import configHono from '../config/hono.ts';
 import EntryDao from '../db/Entry.ts';
-import { getImageUrlOgp, getThumbImage } from '../util/image.ts';
+import { getImageExternalService, getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/entry.ts';
@@ -76,7 +76,14 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		datePublished: dayjs(entryDto.registed_at),
 		dateModified: entryDto.updated_at !== undefined ? dayjs(entryDto.updated_at) : undefined,
 		description: entryDto.description,
-		image: getImageUrlOgp(entryDto.image_internal ?? entryDto.image_external, env('ORIGIN')),
+		image: getImageExternalService(
+			{
+				filenameOrUrl: entryDto.image_internal ?? entryDto.image_external,
+				width: entryDto.image_width,
+				height: entryDto.image_height,
+			},
+			env('ORIGIN'),
+		),
 	}; // 構造データ
 
 	const jsonLd = new Map<string, string | string[] | object>([
@@ -92,7 +99,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		jsonLd.set('description', structuredData.description);
 	}
 	if (structuredData.image !== undefined) {
-		jsonLd.set('image', structuredData.image.toString());
+		jsonLd.set('image', structuredData.image.url.toString());
 	}
 
 	/* HTML 生成 */

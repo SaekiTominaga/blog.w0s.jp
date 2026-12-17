@@ -92,7 +92,7 @@ const getFileName = (
 };
 
 /**
- * 画像 URL を取得する（`<img>` 要素用）
+ * サムネイル画像情報を取得する
  *
  * @param base - ベースとなる画像
  * @param thumb - リサイズ後の画像サイズ
@@ -166,23 +166,38 @@ const getThumbImage = (
 };
 
 /**
- * 画像 URL を取得する（OGP 用）
+ * 画像情報を取得する（外部サービス用）
  *
  * @param base - ベースとなる画像ファイル名ないし URL
  * @param origin - オリジン
  *
  * @returns HTML に出力する画像 URL
  */
-const getImageUrlOgp = (base: string | URL | undefined, origin: string): URL | undefined => {
-	if (base === undefined) {
+const getImageExternalService = (
+	base: Readonly<{
+		filenameOrUrl: string | URL | undefined;
+		width: number | undefined;
+		height: number | undefined;
+	}>,
+	origin: string,
+):
+	| {
+			url: URL;
+			width: number | undefined;
+			height: number | undefined;
+	  }
+	| undefined => {
+	if (base.filenameOrUrl === undefined) {
 		return undefined;
 	}
 
-	if (typeof base === 'string') {
-		return new URL(`${origin}/entry/image/${base}`);
-	}
+	const url = typeof base.filenameOrUrl === 'string' ? new URL(`${origin}/entry/image/${base.filenameOrUrl}`) : base.filenameOrUrl;
 
-	return base;
+	return {
+		url: url,
+		width: base.width,
+		height: base.height,
+	};
 };
 
-export { getDimensions, getFileName, getThumbImage, getImageUrlOgp };
+export { getDimensions, getFileName, getThumbImage, getImageExternalService };
