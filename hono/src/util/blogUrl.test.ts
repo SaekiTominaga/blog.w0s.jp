@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { getEntryUrl, getThumbImage, getImageUrlOgp } from './blogUrl.ts';
+import { getEntryUrl, getImageUrlOgp, getThumbImage } from './blogUrl.ts';
 
 await test('getEntryUrl', () => {
 	assert.equal(getEntryUrl(123, 'http://example.com'), 'http://example.com/entry/123');
