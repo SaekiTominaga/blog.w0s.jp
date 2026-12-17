@@ -7,7 +7,7 @@ import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
 import configList from '../config/list.ts';
 import ListDao from '../db/List.ts';
-import { getThumbImage } from '../util/blogUrl.ts';
+import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/list.ts';
