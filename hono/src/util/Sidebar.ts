@@ -3,7 +3,7 @@ import MarkdownTitle from '../../../remark/dist/Title.js';
 import type Dao from '../db/Database.ts';
 import type { NewlyEntry } from '../../@types/view.d.ts';
 
-interface EntryCountOfCategory {
+export interface EntryCountOfCategory {
 	categoryName: string;
 	count: number;
 }
@@ -26,7 +26,7 @@ export default class Sidebar {
 	 *
 	 * @returns カテゴリ毎の記事件数
 	 */
-	async getEntryCountOfCategory(): Promise<Map<string, readonly EntryCountOfCategory[]>> {
+	async getEntryCountOfCategory(): Promise<Map<string, EntryCountOfCategory[]>> {
 		const dto = await this.#dao.getEntryCountOfCategory();
 
 		const entryCountOfCategoryList = dto.reduce((map, entryCountOfCategory) => {
@@ -49,7 +49,7 @@ export default class Sidebar {
 	 *
 	 * @returns 新着記事
 	 */
-	async getNewlyEntries(limit: number): Promise<readonly NewlyEntry[]> {
+	async getNewlyEntries(limit: number): Promise<NewlyEntry[]> {
 		const entriesDto = await this.#dao.getNewlyEntries(limit);
 
 		const entries = entriesDto.map((entryDto): NewlyEntry => ({

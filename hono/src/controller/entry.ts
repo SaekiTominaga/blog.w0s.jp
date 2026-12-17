@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import ejs from 'ejs';
 import { Hono } from 'hono';
+import type { JSX } from 'hono/jsx/jsx-runtime';
 import { HTTPException } from 'hono/http-exception';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
@@ -122,6 +123,6 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 	/* キャッシュファイル出力、レンダリング */
 	return createCache(context, {
 		path: htmlFilePath,
-		data: htmlData,
+		element: htmlData as JSX.Element, // TODO: 暫定対応
 	});
 });

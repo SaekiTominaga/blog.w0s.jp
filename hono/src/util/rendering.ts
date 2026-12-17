@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import type { Context } from 'hono';
+import type { JSX } from 'hono/jsx/jsx-runtime';
 import { format, resolveConfig } from 'prettier';
 import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
@@ -116,7 +117,7 @@ const readCache = async (context: Context<{ Variables: Variables }>, htmlPath: s
  * @param context - Hono Context
  * @param html - HTML
  * @param html.path - ファイルパス
- * @param html.data - データ
+ * @param html.element - ページ全体の HTML 要素
  *
  * @returns レスポンス
  */
@@ -124,18 +125,20 @@ const htmlFormat = async (
 	context: Context<{ Variables: Variables }>,
 	html: Readonly<{
 		path: string;
-		data: string;
+		element: JSX.Element;
 	}>,
 ): Promise<string> => {
 	const logger = context.get('logger');
 
+	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
+
 	const prettierOptions = await resolveConfig(html.path, { editorconfig: true });
 	if (prettierOptions === null) {
 		logger.warn('Failed to resolve prettier config');
-		return html.data;
+		return data;
 	}
 
-	return format(html.data, prettierOptions);
+	return format(data, prettierOptions);
 };
 
 /**
@@ -144,7 +147,7 @@ const htmlFormat = async (
  * @param context - Hono Context
  * @param html - HTML
  * @param html.path - ファイルパス
- * @param html.data - データ
+ * @param html.element - ページ全体の HTML 要素
  *
  * @returns レスポンス
  */
@@ -152,7 +155,7 @@ const createCache = async (
 	context: Context<{ Variables: Variables }>,
 	html: Readonly<{
 		path: string;
-		data: string;
+		element: JSX.Element;
 	}>,
 ): Promise<Response> => {
 	const { req, res } = context;

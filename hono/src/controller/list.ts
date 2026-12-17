@@ -1,5 +1,4 @@
 import dayjs from 'dayjs';
-import ejs from 'ejs';
 import { type Context, Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { env } from '@w0s/env-value-type';
@@ -10,6 +9,7 @@ import ListDao from '../db/List.ts';
 import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
+import { getElement } from '../views/pages/List.tsx';
 import { param as validatorParam } from '../validator/list.ts';
 import type { Entry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
@@ -65,20 +65,17 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 
 	const totalPage = Math.ceil(entryCount / configList.maximum);
 
-	/* HTML 生成 */
-	const htmlData = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${configList.template}`, {
-		pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
-		page: page,
-		totalPage: totalPage,
-		entries: entries,
-		entryCountOfCategoryList: entryCountOfCategoryList,
-		newlyEntries: newlyEntries,
-	});
-
 	/* キャッシュファイル出力、レンダリング */
 	return createCache(context, {
 		path: htmlFilePath,
-		data: htmlData,
+		element: getElement({
+			pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
+			page: page,
+			totalPage: totalPage,
+			entries: entries,
+			entryCountOfCategoryList: entryCountOfCategoryList,
+			newlyEntries: newlyEntries,
+		}),
 	});
 };
 

@@ -1,5 +1,5 @@
 import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
-import type { Image } from '../../@types/view.js';
+import type { Image } from '../../@types/view.d.ts';
 
 /**
  * サムネイル画像の寸法を算出する
