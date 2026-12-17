@@ -37,10 +37,10 @@
 										<span class="p-entry-list__link"><%- entry.title %></span>
 									</span>
 									<span class="p-entry-list__thumb">
-										<%_ if (entry.image !== undefined && entry.image?.['2x'] !== undefined) { _%>
-										<img src="<%= entry.image['1x'] %>" srcset="<%= entry.image['2x'] %> 2x" alt="" />
+										<%_ if (entry.image !== undefined && entry.image.src2x !== undefined) { _%>
+										<img src="<%= entry.image.src1x %>" srcset="<%= entry.image.src2x %> 2x" alt="" width="<%= entry.image.width ?? 0 %>" height="<%= entry.image.height ?? 0 %>" />
 										<%_ } else if (entry.image !== undefined) { _%>
-										<img src="<%= entry.image['1x'] %>" alt="" />
+										<img src="<%= entry.image.src1x %>" alt="" width="<%= entry.image.width ?? 0 %>" height="<%= entry.image.height ?? 0 %>" />
 										<%_ } else { _%>
 										<img src="/image/noimage.svg" alt="" width="180" height="120" />
 										<%_ } _%>

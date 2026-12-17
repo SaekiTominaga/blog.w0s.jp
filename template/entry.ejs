@@ -28,7 +28,9 @@
 		<%_ if (structuredData.image !== undefined) { _%>
 		<meta property="og:title" content="<%= structuredData.title %>" />
 		<meta property="og:type" content="article" />
-		<meta property="og:image" content="<%= structuredData.image.toString() %>" />
+		<meta property="og:image" content="<%= structuredData.image.url.toString() %>" />
+		<meta property="og:image:width" content="<%= structuredData.image.width %>" />
+		<meta property="og:image:height" content="<%= structuredData.image.height %>" />
 		<meta property="og:url" content="https://blog.w0s.jp/entry/<%= entryId %>" />
 		<meta property="og:locale" content="ja_JP" />
 		<meta property="og:site_name" content="富永日記帳" />
@@ -116,10 +118,10 @@
 											<div class="p-entry-relation-item">
 												<a href="<%= relation.id %>">
 													<span class="p-entry-relation-item__thumb">
-														<%_ if (relation.image !== undefined && relation.image?.['2x'] !== undefined) { _%>
-														<img src="<%= relation.image['1x'] %>" srcset="<%= relation.image['2x'] %> 2x" alt="" />
+														<%_ if (relation.image !== undefined && relation.image.src2x !== undefined) { _%>
+														<img src="<%= relation.image.src1x %>" srcset="<%= relation.image.src2x %> 2x" alt="" width="<%= relation.image.width ?? 0 %>" height="<%= relation.image.height ?? 0 %>" />
 														<%_ } else if (relation.image !== undefined) { _%>
-														<img src="<%= relation.image['1x'] %>" alt="" />
+														<img src="<%= relation.image.src1x %>" alt="" width="<%= relation.image.width ?? 0 %>" height="<%= relation.image.height ?? 0 %>" />
 														<%_ } else { _%>
 														<img src="/image/noimage.svg" alt="" width="180" height="120" />
 														<%_ } _%>

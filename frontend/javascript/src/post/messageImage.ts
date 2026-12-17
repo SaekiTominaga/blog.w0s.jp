@@ -1,3 +1,4 @@
+import { imageDimensionsFromStream } from 'image-dimensions';
 import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
 
 /**
@@ -8,21 +9,83 @@ import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
  * @returns ラジオボタンで選択された値（画像ファイル名 or 外部サービス URL）
  */
 const pre = ($template: HTMLTemplateElement): string | undefined => {
-	let selectedImage: string | undefined;
+	const { parentNode: $templateParent } = $template;
+	if ($templateParent === null) {
+		return undefined;
+	}
 
-	[...($template.parentNode?.children ?? [])]
-		.filter(($element) => $element !== $template)
-		.forEach(($element) => {
-			const $radioChecked = $element.querySelector<HTMLInputElement>('input[type="radio"]:checked');
-			if ($radioChecked !== null) {
-				selectedImage = $radioChecked.value;
+	const $$targets = [...$templateParent.children].filter(($element) => $element !== $template);
+
+	const selectedImageFilenameOrUrls = $$targets
+		.map(($element): string | undefined => {
+			const $radioChecked = $element.querySelector<HTMLInputElement>('input[type="radio" i]:checked');
+			if ($radioChecked === null) {
+				return undefined;
 			}
 
-			/* いったんクリア */
-			$element.remove();
-		});
+			return $radioChecked.value;
+		})
+		.find((imageFilenameOrUrls) => imageFilenameOrUrls !== undefined);
 
-	return selectedImage;
+	$$targets.forEach(($element) => {
+		/* 要素をクリア */
+		$element.remove();
+	});
+
+	return selectedImageFilenameOrUrls;
+};
+
+/**
+ * 画像の寸法を取得する
+ *
+ * @param image - 画像リソースの場所
+ *
+ * @returns 画像寸法
+ */
+const getImageDimensions = async (image: string | URL | Request): Promise<{ width: number; height: number } | undefined> => {
+	const { body } = await fetch(image);
+	if (body === null) {
+		return undefined;
+	}
+
+	const dimensions = await imageDimensionsFromStream(body);
+	if (dimensions === undefined) {
+		return undefined;
+	}
+
+	return {
+		width: dimensions.width,
+		height: dimensions.height,
+	};
+};
+
+/**
+ * 記事画像の寸法を入力欄にセットする
+ *
+ * @param $radio - ラジオボタン要素
+ * @param targets - セットする対象要素
+ */
+const setImageDimensions = (
+	$radio: HTMLInputElement,
+	targets: Readonly<{
+		imageWidth: HTMLInputElement; // 画像幅の入力コントロール
+		imageHeight: HTMLInputElement; // 画像高さの入力コントロール
+	}>,
+): void => {
+	const { imageWidth: $imageWidthCtrl, imageHeight: $imageHeightCtrl } = targets;
+
+	if (!$radio.checked) {
+		return;
+	}
+
+	const { imageWidth, imageHeight } = $radio.dataset;
+
+	if (imageWidth !== undefined) {
+		$imageWidthCtrl.value = imageWidth;
+	}
+	if (imageHeight !== undefined) {
+		$imageHeightCtrl.value = imageHeight;
+	}
 };
 
 /**
@@ -30,15 +93,17 @@ const pre = ($template: HTMLTemplateElement): string | undefined => {
  *
  * @param elements - HTML 要素
  */
-const messageImage = (
+const messageImage = async (
 	elements: Readonly<{
-		$preview: HTMLTemplateElement; // 本文プレビューを表示する要素
-		$image: HTMLTemplateElement; // 選択画像を表示する要素
+		preview: HTMLTemplateElement; // 本文プレビューを表示する要素
+		image: HTMLTemplateElement; // 選択画像を表示する要素
+		imageWidth: HTMLInputElement; // 画像幅の入力コントロール
+		imageHeight: HTMLInputElement; // 画像高さの入力コントロール
 	}>,
-): void => {
-	const { $preview: $previewTemplate, $image: $selectImageTemplate } = elements;
+): Promise<void> => {
+	const { preview: $previewTemplate, image: $selectImageTemplate, imageWidth: $imageWidthCtrl, imageHeight: $imageHeightCtrl } = elements;
 
-	const selectedImage = pre($selectImageTemplate);
+	const selectedImageFilenameOrUrls = pre($selectImageTemplate);
 
 	const $preview = $previewTemplate.nextElementSibling;
 	if ($preview === null) {
@@ -59,29 +124,69 @@ const messageImage = (
 		return paapiItemImageUrlParser.toString();
 	});
 
-	const images = new Set<string>([...imageFileNames, ...youtubeImageUrls, ...amazonImageUrls]); // 抽出した画像情報
+	const imageFilenameOrUrls = [...imageFileNames, ...youtubeImageUrls, ...amazonImageUrls]; // 抽出した画像情報（ファイル名 or 外部サービス URL）
 
-	const originalImage = $selectImageTemplate.dataset['selected']; // 既存記事でもともと指定されていた画像（ファイル名 or 外部サービス URL）
+	const originalImageFilenameOrUrls = $selectImageTemplate.dataset['selected']; // 既存記事でもともと指定されていた画像（ファイル名 or 外部サービス URL）
 
 	/* 画像を選択するラジオボタンを表示する */
 	const $fragment = document.createDocumentFragment();
-	images.forEach((image) => {
+	for (const imageFilenameOrUrl of imageFilenameOrUrls) {
 		const $templateClone = $selectImageTemplate.content.cloneNode(true) as HTMLElement;
-		const $radio = $templateClone.querySelector<HTMLInputElement>('input[type="radio"]');
+
+		// oxlint-disable-next-line no-await-in-loop
+		const imageDimensions = await getImageDimensions(URL.canParse(imageFilenameOrUrl) ? imageFilenameOrUrl : `/entry/image/${imageFilenameOrUrl}`);
+
+		const $radio = $templateClone.querySelector<HTMLInputElement>('input[type="radio" i]');
 		if ($radio !== null) {
-			$radio.value = image;
-			$radio.checked = image === selectedImage || image === originalImage;
+			$radio.value = imageFilenameOrUrl;
+			$radio.checked = imageFilenameOrUrl === selectedImageFilenameOrUrls || imageFilenameOrUrl === originalImageFilenameOrUrls;
+			$radio.dataset['imageWidth'] = String(imageDimensions?.width ?? '');
+			$radio.dataset['imageHeight'] = String(imageDimensions?.height ?? '');
+
+			setImageDimensions($radio, {
+				imageWidth: $imageWidthCtrl,
+				imageHeight: $imageHeightCtrl,
+			});
+			$radio.addEventListener(
+				'change',
+				(event) => {
+					setImageDimensions(event.currentTarget as HTMLInputElement, {
+						imageWidth: $imageWidthCtrl,
+						imageHeight: $imageHeightCtrl,
+					});
+				},
+				{
+					passive: true,
+				},
+			);
 		}
 
 		const $image = $templateClone.querySelector('img');
 		if ($image !== null) {
-			$image.src = image.startsWith('https://') ? image : `/entry/image/thumb/${image}@d=1280x960;q=30.avif`;
-			$image.alt = image;
-			$image.title = image;
+			$image.src = URL.canParse(imageFilenameOrUrl) ? imageFilenameOrUrl : `/entry/image/thumb/${imageFilenameOrUrl}@d=1280x960;q=30.avif`;
+			$image.alt = '';
+			if (imageDimensions !== undefined) {
+				$image.width = imageDimensions.width;
+				$image.height = imageDimensions.height;
+			}
+		}
+
+		const $imagePath = $templateClone.querySelector('.js-image-path');
+		if ($imagePath !== null) {
+			$imagePath.textContent = URL.canParse(imageFilenameOrUrl) ? new URL(imageFilenameOrUrl).host : imageFilenameOrUrl;
+		}
+
+		const $imageDimensions = $templateClone.querySelector('.js-image-dimensions');
+		if ($imageDimensions !== null) {
+			if (imageDimensions !== undefined) {
+				$imageDimensions.textContent = `${imageDimensions.width}×${imageDimensions.height} px`;
+			} else {
+				$imageDimensions.innerHTML = `<strong lang="en">Image dimensions could not be retrieved</strong>`;
+			}
 		}
 
 		$fragment.append($templateClone);
-	});
+	}
 	$selectImageTemplate.parentNode?.append($fragment);
 };
 export default messageImage;

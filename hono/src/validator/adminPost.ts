@@ -12,6 +12,8 @@ export interface RequestForm {
 	message: string;
 	categories: string[] | undefined;
 	imagePath: string | URL | undefined;
+	imageWidth: number | undefined;
+	imageHeight: number | undefined;
 	relationIds: string[] | undefined;
 	public: boolean;
 	social: boolean;
@@ -20,7 +22,21 @@ export interface RequestForm {
 }
 
 export const form = validator('form', (value): RequestForm => {
-	const { id, title, description, message, category, image: imagePath, relation, public: pub, social, social_tag: socialTag, timestamp } = value;
+	const {
+		id,
+		title,
+		description,
+		message,
+		category,
+		image: imagePath,
+		'image-width': imageWidth,
+		'image-height': imageHeight,
+		relation,
+		public: pub,
+		social,
+		'social-tag': socialTag,
+		timestamp,
+	} = value;
 
 	if (Array.isArray(id)) {
 		throw new HTTPException(400, { message: 'The `id` parameter can only be singular' });
@@ -80,6 +96,20 @@ export const form = validator('form', (value): RequestForm => {
 		throw new HTTPException(400, { message: 'The `image` parameter is invalid' });
 	}
 
+	if (Array.isArray(imageWidth)) {
+		throw new HTTPException(400, { message: 'The `image-width` parameter can only be singular' });
+	}
+	if (typeof imageWidth === 'object') {
+		throw new HTTPException(400, { message: 'The `image-width` parameter is invalid' });
+	}
+
+	if (Array.isArray(imageHeight)) {
+		throw new HTTPException(400, { message: 'The `image-height` parameter can only be singular' });
+	}
+	if (typeof imageHeight === 'object') {
+		throw new HTTPException(400, { message: 'The `image-height` parameter is invalid' });
+	}
+
 	if (Array.isArray(relation)) {
 		throw new HTTPException(400, { message: 'The `relation` parameter can only be singular' });
 	}
@@ -88,10 +118,10 @@ export const form = validator('form', (value): RequestForm => {
 	}
 
 	if (Array.isArray(socialTag)) {
-		throw new HTTPException(400, { message: 'The `social_tag` parameter can only be singular' });
+		throw new HTTPException(400, { message: 'The `social-tag` parameter can only be singular' });
 	}
 	if (typeof socialTag === 'object') {
-		throw new HTTPException(400, { message: 'The `social_tag` parameter is invalid' });
+		throw new HTTPException(400, { message: 'The `social-tag` parameter is invalid' });
 	}
 
 	return {
@@ -101,6 +131,8 @@ export const form = validator('form', (value): RequestForm => {
 		message,
 		categories,
 		imagePath: imagePath !== undefined ? (URL.parse(imagePath) ?? imagePath) : undefined,
+		imageWidth: imageWidth !== undefined && imageWidth !== '' ? Number(imageWidth) : undefined,
+		imageHeight: imageHeight !== undefined && imageHeight !== '' ? Number(imageHeight) : undefined,
 		relationIds: relation?.split(','),
 		public: Boolean(pub),
 		social: Boolean(social),

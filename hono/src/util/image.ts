@@ -1,3 +1,6 @@
+import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
+import type { Image } from '../../@types/view.js';
+
 /**
  * サムネイル画像の寸法を算出する
  *
@@ -8,7 +11,7 @@
  */
 const getDimensions = (
 	base: Readonly<{ width: number; height: number }>,
-	thumb: Readonly<{ maxWidth: number; maxHeight: number; density: number | undefined }>,
+	thumb: Readonly<{ maxWidth: number; maxHeight: number; density?: number | undefined }>,
 ): { width: number; height: number } => {
 	const thumbDensity = thumb.density ?? 1;
 	const thumbMaxWidth = thumb.maxWidth * thumbDensity;
@@ -88,4 +91,113 @@ const getFileName = (
 	return `${baseFileName}@${[paramDimensions, paramQuality].filter((param) => param !== undefined).join(';')}${thumb.extension}`; // e.g `path/to.jpg@d=100x200;q=80.avif`
 };
 
-export { getDimensions, getFileName };
+/**
+ * サムネイル画像情報を取得する
+ *
+ * @param base - ベースとなる画像
+ * @param thumb - リサイズ後の画像サイズ
+ *
+ * @returns HTML に出力する画像 URL
+ */
+const getThumbImage = (
+	base: Readonly<{
+		filenameOrUrl: string | URL | undefined;
+		width: number | undefined;
+		height: number | undefined;
+	}>,
+	thumb: Readonly<{
+		maxWidth: number;
+		maxHeight: number;
+	}>,
+): Image | undefined => {
+	if (base.filenameOrUrl === undefined) {
+		return undefined;
+	}
+
+	const dimensions =
+		base.width !== undefined && base.height !== undefined
+			? getDimensions(
+					{
+						width: base.width,
+						height: base.height,
+					},
+					{
+						maxWidth: thumb.maxWidth,
+						maxHeight: thumb.maxHeight,
+					},
+				)
+			: undefined;
+
+	if (typeof base.filenameOrUrl === 'string') {
+		return {
+			src1x: `/entry/image/thumb/${base.filenameOrUrl}@d=${thumb.maxWidth}x${thumb.maxHeight};q=60.avif`,
+			src2x: `/entry/image/thumb/${base.filenameOrUrl}@d=${thumb.maxWidth * 2}x${thumb.maxHeight * 2};q=30.avif`,
+			width: dimensions?.width,
+			height: dimensions?.height,
+		};
+	}
+
+	switch (base.filenameOrUrl.origin) {
+		case 'https://m.media-amazon.com': {
+			/* Amazon */
+			const paapi5ItemImageUrlParser = new PaapiItemImageUrlParser(base.filenameOrUrl);
+
+			paapi5ItemImageUrlParser.setSize(thumb.maxHeight);
+			const url1x = paapi5ItemImageUrlParser.getURL();
+
+			paapi5ItemImageUrlParser.setSize(thumb.maxHeight * 2);
+			const url2x = paapi5ItemImageUrlParser.getURL();
+
+			return {
+				src1x: url1x.toString(),
+				src2x: url2x.toString(),
+				width: dimensions?.width,
+				height: dimensions?.height,
+			};
+		}
+		default:
+	}
+
+	return {
+		src1x: base.filenameOrUrl.toString(),
+		width: dimensions?.width,
+		height: dimensions?.height,
+	};
+};
+
+/**
+ * 画像情報を取得する（外部サービス用）
+ *
+ * @param base - ベースとなる画像ファイル名ないし URL
+ * @param origin - オリジン
+ *
+ * @returns HTML に出力する画像 URL
+ */
+const getImageExternalService = (
+	base: Readonly<{
+		filenameOrUrl: string | URL | undefined;
+		width: number | undefined;
+		height: number | undefined;
+	}>,
+	origin: string,
+):
+	| {
+			url: URL;
+			width: number | undefined;
+			height: number | undefined;
+	  }
+	| undefined => {
+	if (base.filenameOrUrl === undefined) {
+		return undefined;
+	}
+
+	const url = typeof base.filenameOrUrl === 'string' ? new URL(`${origin}/entry/image/${base.filenameOrUrl}`) : base.filenameOrUrl;
+
+	return {
+		url: url,
+		width: base.width,
+		height: base.height,
+	};
+};
+
+export { getDimensions, getFileName, getThumbImage, getImageExternalService };

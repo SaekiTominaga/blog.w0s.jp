@@ -59,7 +59,10 @@ export default class extends Database {
 	 * @returns 記事データ
 	 */
 	async getReviseData(id: number): Promise<
-		| (Pick<Selectable<DEntry>, 'id' | 'title' | 'description' | 'message' | 'image_internal' | 'image_external' | 'public'> & {
+		| (Pick<
+				Selectable<DEntry>,
+				'id' | 'title' | 'description' | 'message' | 'image_internal' | 'image_external' | 'image_width' | 'image_height' | 'public'
+		  > & {
 				category_ids: string[] | undefined;
 				relation_ids: string[] | undefined;
 		  })
@@ -76,6 +79,8 @@ export default class extends Database {
 				),
 				'e.image_internal',
 				'e.image_external',
+				'e.image_width',
+				'e.image_height',
 				sql<string | null>`(SELECT group_concat(er.relation_id, ' ') FROM d_entry_relation er WHERE e.id = er.entry_id ORDER BY er.relation_id)`.as(
 					'relation_ids',
 				),
@@ -96,6 +101,8 @@ export default class extends Database {
 			category_ids: sqliteToJS(row.category_ids)?.split(' ') ?? undefined,
 			image_internal: sqliteToJS(row.image_internal),
 			image_external: sqliteToJS(row.image_external, 'url'),
+			image_width: sqliteToJS(row.image_width),
+			image_height: sqliteToJS(row.image_height),
 			relation_ids: sqliteToJS(row.relation_ids)?.split(' ') ?? undefined,
 			public: sqliteToJS(row.public, 'boolean'),
 		};
@@ -146,6 +153,8 @@ export default class extends Database {
 			message: jsToSQLiteAssignment(entryData.message),
 			image_internal: jsToSQLiteAssignment(entryData.image_internal),
 			image_external: jsToSQLiteAssignment(entryData.image_external),
+			image_width: jsToSQLiteAssignment(entryData.image_width),
+			image_height: jsToSQLiteAssignment(entryData.image_height),
 			registed_at: jsToSQLiteAssignment(new Date()),
 			public: jsToSQLiteAssignment(entryData.public),
 		});
@@ -210,6 +219,8 @@ export default class extends Database {
 					message: jsToSQLiteAssignment(entryData.message),
 					image_internal: jsToSQLiteAssignment(entryData.image_internal),
 					image_external: jsToSQLiteAssignment(entryData.image_external),
+					image_width: jsToSQLiteAssignment(entryData.image_width),
+					image_height: jsToSQLiteAssignment(entryData.image_height),
 					updated_at: jsToSQLiteAssignment(new Date()),
 					public: jsToSQLiteAssignment(entryData.public),
 				});
@@ -220,6 +231,8 @@ export default class extends Database {
 					message: jsToSQLiteAssignment(entryData.message),
 					image_internal: jsToSQLiteAssignment(entryData.image_internal),
 					image_external: jsToSQLiteAssignment(entryData.image_external),
+					image_width: jsToSQLiteAssignment(entryData.image_width),
+					image_height: jsToSQLiteAssignment(entryData.image_height),
 					public: jsToSQLiteAssignment(entryData.public),
 				});
 			}

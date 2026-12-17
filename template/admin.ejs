@@ -49,7 +49,7 @@
 								<p>
 									<label class="c-label -input">
 										<span class="c-label__text">記事 ID</span>
-										<input type="number" class="c-input js-entry-summary" id="fc-idselect" name="id" value="<%= requestQuery.id ?? latestId %>" min="1" max="<%= latestId %>" required="" data-output="js-idselect-entry" style="--inline-size: 4.5em"
+										<input type="number" class="c-input js-entry-summary" id="fc-idselect" name="id" value="<%= requestQuery.id ?? latestId %>" min="1" max="<%= latestId %>" required="" data-size="3" data-output="js-idselect-entry"
 									/></label>
 								</p>
 								<p><button class="c-submit">選択</button></p>
@@ -186,14 +186,23 @@
 										<div class="p-form-grid__contents">
 											<ul class="c-form-controls" role="radiogroup" aria-labelledby="label-image">
 												<template id="js-select-image" data-selected="<%= entryData.imageInternal ?? entryData.imageExternal?.toString() %>">
-													<li class="p-post-select-image">
-														<label>
-															<input type="radio" name="image" value="" />
-															<img src="" alt="" title="" width="240" height="240" />
+													<li>
+														<label class="p-post-select-image">
+															<input type="radio" name="image" value="" data-image-width="" data-image-height="" />
+															<img src="" alt="" width="" height="" />
+															<div class="p-post-select-image__meta">
+																<p><span class="js-image-dimensions"></span></p>
+																<p><code class="js-image-path"></code></p>
+															</div>
 														</label>
 													</li>
 												</template>
 											</ul>
+
+											<div class="c-form-controls">
+												<label>幅 <input class="c-input" type="number" name="image-width" min="1" readonly="" id="fc-image-width" data-size="4" /></label>
+												<label>高さ <input class="c-input" type="number" name="image-height" min="1" readonly="" id="fc-image-height" data-size="4" /></label>
+											</div>
 										</div>
 									</fieldset>
 								</div>
@@ -203,7 +212,7 @@
 										<div class="p-form-grid__contents">
 											<div class="c-form-controls">
 												<span>
-													<input id="fc-relation" class="c-input js-convert-trim js-entry-summary-load" name="relation" value="<%= entryData.relationIds?.join(',') %>" maxlength="23" pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*" title="記事 ID のカンマ区切り" data-output="js-relation-entry" style="--inline-size: 15em" />
+													<input id="fc-relation" class="c-input js-convert-trim js-entry-summary-load" name="relation" value="<%= entryData.relationIds?.join(',') %>" pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*" title="記事 ID のカンマ区切り" data-size="20" data-output="js-relation-entry" />
 													<small>（カンマ区切り）</small>
 												</span>
 											</div>
@@ -269,7 +278,7 @@
 											<div class="c-form-controls">
 												<label class="c-label -input">
 													<span class="c-label__text">ハッシュタグ</span>
-													<input id="fc-social-tag" class="c-input js-convert-trim" name="social_tag" value="<%= entryData.socialTags?.join(',') %>" maxlength="100" pattern="#[^ ]+(, ?#[^ ]+)*" title="ハッシュタグのカンマ区切り" style="--inline-size: 15em" disabled="" />
+													<input id="fc-social-tag" class="c-input js-convert-trim" name="social-tag" value="<%= entryData.socialTags?.join(',') %>" pattern="#[^ ]+(, ?#[^ ]+)*" title="ハッシュタグのカンマ区切り" disabled="" data-size="20" />
 													<small>（カンマ区切り）</small>
 												</label>
 											</div>

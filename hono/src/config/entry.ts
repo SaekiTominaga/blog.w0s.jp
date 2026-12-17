@@ -1,8 +1,8 @@
 export default {
 	relation: {
 		image: {
-			width: 180,
-			height: 120,
+			maxWidth: 180,
+			maxHeight: 120,
 		},
 	},
 	template: 'entry.ejs',

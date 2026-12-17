@@ -7,7 +7,7 @@ import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
 import configList from '../config/list.ts';
 import ListDao from '../db/List.ts';
-import { getImageUrl } from '../util/blogUrl.ts';
+import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/list.ts';
@@ -51,7 +51,14 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 	const entries = entriesDto.map((entryDto): Entry => ({
 		id: entryDto.id,
 		title: new MarkdownTitle(entryDto.title).mark(),
-		image: getImageUrl(entryDto.image_internal ?? entryDto.image_external, configList.image),
+		image: getThumbImage(
+			{
+				filenameOrUrl: entryDto.image_internal ?? entryDto.image_external,
+				width: entryDto.image_width,
+				height: entryDto.image_height,
+			},
+			configList.image,
+		),
 		registedAt: dayjs(entryDto.registed_at),
 		updatedAt: entryDto.updated_at !== undefined ? dayjs(entryDto.updated_at) : undefined,
 	}));

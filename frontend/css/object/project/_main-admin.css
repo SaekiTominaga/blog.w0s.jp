@@ -36,27 +36,63 @@
 }
 
 /* ===== 画像選択 ===== */
+/* stylelint-disable property-layout-mappings */
 .p-post-select-image {
-	contain: layout;
-	block-size: 240px;
-	inline-size: 240px;
+	box-sizing: revert;
+	display: block grid;
+	grid-template:
+		"image image"
+		"ctrl  meta " / auto 1fr;
+	gap: 0.5em 1em;
+	align-items: start;
+	border: 1px solid var(--color-black);
+	border-radius: 0.5em;
+	background-color: var(--color-white);
+	padding: 0.5em;
+	width: 240px;
+	line-height: var(--line-height-narrow);
+	font-size: calc(100% / pow(var(--font-ratio), 2));
 
-	& img {
-		box-sizing: revert;
-		display: block flow;
-		position: absolute;
-		inset: 0;
-		border: 1px solid var(--color-black);
-		background-color: var(--color-white);
-		object-fit: contain;
-	}
-
-	& :checked + img {
+	&:has(:checked) {
 		border-color: var(--color-red);
 	}
 
-	& :focus + img {
+	&:focus-within {
 		outline: var(--outline-width-bold) solid var(--outline-color);
 		outline-offset: -1px;
 	}
+
+	& input[type="radio" i] {
+		grid-area: ctrl;
+		outline: none;
+	}
+
+	& img {
+		grid-area: image;
+		object-fit: contain;
+		object-position: top center;
+		width: 240px;
+		height: 160px;
+	}
 }
+
+.p-post-select-image__meta {
+	display: block grid;
+	grid-area: meta;
+	gap: 0.25em;
+
+	& input {
+		all: unset;
+	}
+
+	& code {
+		background-color: unset;
+		padding: unset;
+		color: unset;
+	}
+
+	& strong {
+		color: var(--color-red);
+	}
+}
+/* stylelint-enable property-layout-mappings */

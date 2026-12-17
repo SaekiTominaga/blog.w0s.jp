@@ -22,6 +22,12 @@ export default {
 			},
 		},
 		{
+			selector: 'img',
+			rules: {
+				'require-attr': ['width', 'height'],
+			},
+		},
+		{
 			selector: 'table',
 			rules: {
 				'require-accessible-name': false,

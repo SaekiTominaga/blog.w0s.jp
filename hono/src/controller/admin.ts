@@ -29,6 +29,8 @@ interface EntryData {
 	categoryIds: string[] | undefined;
 	imageInternal: string | undefined;
 	imageExternal: URL | undefined;
+	imageWidth: number | undefined;
+	imageHeight: number | undefined;
 	relationIds: string[] | undefined;
 	public: boolean;
 	social?: boolean;
@@ -159,6 +161,8 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 				categoryIds: reviseData.category_ids,
 				imageInternal: reviseData.image_internal,
 				imageExternal: reviseData.image_external,
+				imageWidth: reviseData.image_width,
+				imageHeight: reviseData.image_height,
 				relationIds: reviseData.relation_ids,
 				public: reviseData.public,
 			},
@@ -181,6 +185,8 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 			categoryIds: requestForm.categories,
 			imageInternal: typeof requestForm.imagePath === 'string' ? requestForm.imagePath : undefined,
 			imageExternal: requestForm.imagePath instanceof URL ? requestForm.imagePath : undefined,
+			imageWidth: requestForm.imageWidth,
+			imageHeight: requestForm.imageHeight,
 			relationIds: requestForm.relationIds,
 			public: requestForm.public,
 			social: requestForm.social,
@@ -210,6 +216,8 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 					message: entryData.message,
 					image_internal: entryData.imageInternal,
 					image_external: entryData.imageExternal,
+					image_width: entryData.imageWidth,
+					image_height: entryData.imageHeight,
 					public: entryData.public,
 				},
 				{
@@ -243,6 +251,8 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 					message: entryData.message,
 					image_internal: entryData.imageInternal,
 					image_external: entryData.imageExternal,
+					image_width: entryData.imageWidth,
+					image_height: entryData.imageHeight,
 					public: entryData.public,
 				},
 				{
