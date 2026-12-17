@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 
-const Nav: FC<{ page: number; totalPage: number }> = async ({ page, totalPage }) => (
+const ListPageNav: FC<{ page: number; totalPage: number }> = async ({ page, totalPage }) => (
 	<nav class="p-page-nav" aria-label="前後記事">
 		{page > 2 ? (
 			<a href="/" class="p-page-nav__link -start">
@@ -20,4 +20,4 @@ const Nav: FC<{ page: number; totalPage: number }> = async ({ page, totalPage })
 	</nav>
 );
 
-export default Nav;
+export default ListPageNav;

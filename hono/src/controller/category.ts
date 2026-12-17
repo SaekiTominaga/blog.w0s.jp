@@ -1,8 +1,6 @@
 import dayjs from 'dayjs';
-import ejs from 'ejs';
 import filenamify from 'filenamify';
 import { Hono } from 'hono';
-import type { JSX } from 'hono/jsx/jsx-runtime';
 import { HTTPException } from 'hono/http-exception';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
@@ -13,6 +11,7 @@ import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/category.ts';
+import { getElement } from '../views/page-templates/Category.tsx';
 import type { Entry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import MarkdownTitle from '../../../remark/dist/Title.js';
@@ -66,19 +65,16 @@ export const categoryApp = new Hono<{ Variables: Variables }>().get('/:categoryN
 		updatedAt: entryDto.updated_at !== undefined ? dayjs(entryDto.updated_at) : undefined,
 	}));
 
-	/* HTML 生成 */
-	const htmlData = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${configCategory.template}`, {
-		pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
-		categoryName: categoryName,
-		count: entries.length,
-		entries: entries,
-		entryCountOfCategoryList: entryCountOfCategoryList,
-		newlyEntries: newlyEntries,
-	});
-
 	/* キャッシュファイル出力、レンダリング */
 	return createCache(context, {
 		path: htmlFilePath,
-		element: htmlData as JSX.Element, // TODO: 暫定対応
+		element: getElement({
+			pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
+			categoryName: categoryName,
+			count: entries.length,
+			entries: entries,
+			entryCountOfCategoryList: entryCountOfCategoryList,
+			newlyEntries: newlyEntries,
+		}),
 	});
 });

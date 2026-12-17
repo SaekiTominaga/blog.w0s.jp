@@ -9,8 +9,8 @@ import ListDao from '../db/List.ts';
 import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
-import { getElement } from '../views/pages/List.tsx';
 import { param as validatorParam } from '../validator/list.ts';
+import { getElement } from '../views/page-templates/List.tsx';
 import type { Entry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import MarkdownTitle from '../../../remark/dist/Title.js';
