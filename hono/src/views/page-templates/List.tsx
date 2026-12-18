@@ -20,7 +20,7 @@ interface ElementParam {
 	newlyEntries: NewlyEntry[];
 }
 
-const List: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, page, totalPage, entries, entryCountOfCategoryList, newlyEntries }) => (
+const Page: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, page, totalPage, entries, entryCountOfCategoryList, newlyEntries }) => (
 	<html lang="ja">
 		<head>
 			<meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -73,7 +73,7 @@ const List: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, page, tot
 );
 
 const getElement = (params: Readonly<ElementParam>): JSX.Element => (
-	<List
+	<Page
 		pagePathAbsoluteUrl={params.pagePathAbsoluteUrl}
 		page={params.page}
 		totalPage={params.totalPage}
@@ -83,5 +83,5 @@ const getElement = (params: Readonly<ElementParam>): JSX.Element => (
 	/>
 );
 
-export default List;
+export default Page;
 export { getElement };

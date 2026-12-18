@@ -25,7 +25,7 @@ interface ElementParam {
 	newlyEntries: NewlyEntry[];
 }
 
-const Category: FC<Readonly<ElementParam>> = async ({
+const Page: FC<Readonly<ElementParam>> = async ({
 	pagePathAbsoluteUrl,
 	entryId,
 	structuredData,
@@ -302,7 +302,7 @@ const Category: FC<Readonly<ElementParam>> = async ({
 );
 
 const getElement = (params: Readonly<ElementParam>): JSX.Element => (
-	<Category
+	<Page
 		pagePathAbsoluteUrl={params.pagePathAbsoluteUrl}
 		entryId={params.entryId}
 		structuredData={params.structuredData}
@@ -316,5 +316,5 @@ const getElement = (params: Readonly<ElementParam>): JSX.Element => (
 	/>
 );
 
-export default Category;
+export default Page;
 export { getElement };

@@ -19,7 +19,7 @@ interface ElementParam {
 	newlyEntries: NewlyEntry[];
 }
 
-const Category: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, categoryName, count, entries, entryCountOfCategoryList, newlyEntries }) => (
+const Page: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, categoryName, count, entries, entryCountOfCategoryList, newlyEntries }) => (
 	<html lang="ja">
 		<head>
 			<meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -62,7 +62,7 @@ const Category: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, categ
 );
 
 const getElement = (params: Readonly<ElementParam>): JSX.Element => (
-	<Category
+	<Page
 		pagePathAbsoluteUrl={params.pagePathAbsoluteUrl}
 		categoryName={params.categoryName}
 		count={params.count}
@@ -72,5 +72,5 @@ const getElement = (params: Readonly<ElementParam>): JSX.Element => (
 	/>
 );
 
-export default Category;
+export default Page;
 export { getElement };
