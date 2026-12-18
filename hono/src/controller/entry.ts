@@ -1,7 +1,5 @@
 import dayjs from 'dayjs';
-import ejs from 'ejs';
 import { Hono } from 'hono';
-import type { JSX } from 'hono/jsx/jsx-runtime';
 import { HTTPException } from 'hono/http-exception';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
@@ -12,7 +10,8 @@ import { getImageExternalService, getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/entry.ts';
-import type { Entry } from '../../@types/view.d.ts';
+import { getElement } from '../views/page-templates/Entry.tsx';
+import type { Entry, StructuredData } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import Markdown from '../../../remark/dist/Markdown.js';
 // oxlint-disable-next-line import/extensions
@@ -71,7 +70,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		registedAt: dayjs(relationData.registed_at),
 	}));
 
-	const structuredData = {
+	const structuredData: StructuredData = {
 		title: entryDto.title,
 		titleMarked: new MarkdownTitle(entryDto.title).mark(),
 		datePublished: dayjs(entryDto.registed_at),
@@ -103,26 +102,23 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		jsonLd.set('image', structuredData.image.url.toString());
 	}
 
-	/* HTML 生成 */
-	const htmlData = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${configEntry.template}`, {
-		pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
-		entryId: entryId,
-		structuredData: structuredData,
-		jsonLd: Object.fromEntries(jsonLd),
-
-		message: message.value.toString(),
-
-		categoryNames: categoriesDto.map((category) => category.name),
-		categoryFileNames: categoriesDto.map((category) => category.file_name).find((fileName) => fileName !== undefined),
-		relations: relations,
-
-		entryCountOfCategoryList: entryCountOfCategoryList,
-		newlyEntries: newlyEntries,
-	});
-
 	/* キャッシュファイル出力、レンダリング */
 	return createCache(context, {
 		path: htmlFilePath,
-		element: htmlData as JSX.Element, // TODO: 暫定対応
+		element: getElement({
+			pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
+			entryId: entryId,
+			structuredData: structuredData,
+			jsonLd: Object.fromEntries(jsonLd),
+
+			message: message.value.toString(),
+
+			categoryNames: categoriesDto.map((category) => category.name),
+			categoryFileNames: categoriesDto.map((category) => category.file_name).find((fileName) => fileName !== undefined),
+			relations: relations,
+
+			entryCountOfCategoryList: entryCountOfCategoryList,
+			newlyEntries: newlyEntries,
+		}),
 	});
 });

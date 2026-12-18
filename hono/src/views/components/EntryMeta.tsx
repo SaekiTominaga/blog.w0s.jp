@@ -1,7 +1,7 @@
 import type { Dayjs } from 'dayjs';
 import type { FC } from 'hono/jsx';
 
-const EntryMeta: FC<{ registedAt: Dayjs; updatedAt: Dayjs | undefined }> = async ({ registedAt, updatedAt }) => (
+const EntryMeta: FC<{ registedAt: Dayjs; updatedAt?: Dayjs | undefined }> = async ({ registedAt, updatedAt }) => (
 	<div class="c-entry-meta">
 		<p>
 			<span class="c-entry-meta__name">投稿</span>

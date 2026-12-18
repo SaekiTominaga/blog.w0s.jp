@@ -1,5 +1,11 @@
 import type { Dayjs } from 'dayjs';
 
+interface ImageExternalService {
+	url: URL;
+	width: number | undefined;
+	height: number | undefined;
+}
+
 export interface Image {
 	src1x: string;
 	src2x?: string | undefined;
@@ -39,4 +45,13 @@ export interface SitemapEntry {
 export interface NewlyEntry {
 	id: number;
 	title: string;
+}
+
+export interface StructuredData {
+	title: string;
+	titleMarked: string;
+	datePublished: Dayjs;
+	dateModified: Dayjs | undefined;
+	description: string | undefined;
+	image: ImageExternalService | undefined;
 }
