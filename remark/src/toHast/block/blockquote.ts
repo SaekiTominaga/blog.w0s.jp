@@ -1,8 +1,8 @@
 import type { Element, ElementContent, Properties } from 'hast';
 import type { Blockquote } from 'mdast';
 import type { State } from 'mdast-util-to-hast';
-import { getLinkElements } from '../../lib/link.ts';
 import config from '../../config.ts';
+import { getLinkElements } from '../../lib/link.ts';
 
 /**
  * <blockquote>

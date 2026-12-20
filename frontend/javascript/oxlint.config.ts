@@ -1,5 +1,5 @@
-import { defineConfig } from 'oxlint';
 import config from '@w0s/oxlint-config/browser';
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
 	extends: [config],

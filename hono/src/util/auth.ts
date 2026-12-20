@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { promisify } from 'node:util';
 import fs from 'node:fs';
+import { promisify } from 'node:util';
 import { basicAuth as basicAuthHono } from 'hono/basic-auth';
 import type { MiddlewareHandler } from 'hono/types';
 

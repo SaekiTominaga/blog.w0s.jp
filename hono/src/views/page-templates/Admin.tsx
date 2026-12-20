@@ -1,14 +1,14 @@
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
-import type { RequestQuery } from '../../validator/admin.ts';
 import type { Category, ProcessResult, RegistEntry } from '../../../@types/view.js';
+import type { RequestQuery } from '../../validator/admin.ts';
+import FormErrors from '../components/FormErrors.tsx';
+import FormResults from '../components/FormResults.tsx';
 import Title from '../components/Title.tsx';
 import ContentHeader from '../layouts/content/Header.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
-import FormErrors from '../components/FormErrors.tsx';
-import FormResults from '../components/FormResults.tsx';
 
 interface ElementParam {
 	pagePathAbsoluteUrl: string; // U+002F (/) から始まるパス絶対 URL

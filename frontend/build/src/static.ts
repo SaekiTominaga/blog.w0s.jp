@@ -2,10 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
+import { iec } from '@w0s/file-size-format';
 import { watch as chokidarWatch } from 'chokidar';
 import slash from 'slash';
 import { type Output as SvgoOutput, optimize as svgOptimize, loadConfig as svgoLoadConfig } from 'svgo';
-import { iec } from '@w0s/file-size-format';
 import { create as createThumbImage } from '../../../hono/src/process/thumbImage.ts';
 
 /**

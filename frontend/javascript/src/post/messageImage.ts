@@ -1,5 +1,5 @@
-import { imageDimensionsFromStream } from 'image-dimensions';
 import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
+import { imageDimensionsFromStream } from 'image-dimensions';
 
 /**
  * 本処理前に行う処理

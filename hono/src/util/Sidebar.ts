@@ -1,7 +1,7 @@
 // oxlint-disable-next-line import/extensions
 import MarkdownTitle from '../../../remark/dist/Title.js';
-import type Dao from '../db/Database.ts';
 import type { EntryCountOfCategory, NewlyEntry } from '../../@types/view.d.ts';
+import type Dao from '../db/Database.ts';
 
 /**
  * サイドバー

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import type { Context } from 'hono';
 import type { JSX } from 'hono/jsx/jsx-runtime';
-import { format, resolveConfig } from 'prettier';
+import { format } from 'oxfmt';
 import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
 import { brotliCompressText } from './compress.ts';
@@ -28,13 +28,15 @@ const htmlFormat = async (
 
 	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
 
-	const prettierOptions = await resolveConfig(html.path, { editorconfig: true });
-	if (prettierOptions === null) {
-		logger.warn('Failed to resolve prettier config');
-		return data;
+	const { code, errors } = await format(html.path, data, {
+		printWidth: 320,
+		useTabs: true,
+	});
+	if (errors.length > 0) {
+		logger.warn(errors.map((error) => `[${error.severity}] ${error.message.trim()}`));
 	}
 
-	return format(data, prettierOptions);
+	return code;
 };
 
 /**

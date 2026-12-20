@@ -1,12 +1,12 @@
 import { strict as assert } from 'node:assert';
 import fs from 'node:fs';
 import { after, test } from 'node:test';
-import sharp from 'sharp';
 import { env } from '@w0s/env-value-type';
+import sharp from 'sharp';
+import type { MediaUpload } from '../../../../@types/api.d.ts';
 import app from '../../app.ts';
 import configProcess from '../../config/process.ts';
 import { getAuthFile } from '../../util/auth.ts';
-import type { MediaUpload } from '../../../../@types/api.d.ts';
 
 const auth = (await getAuthFile(`${env('ROOT')}/${env('AUTH_DIR')}/${env('AUTH_FILE_ADMIN')}`)).at(0);
 const authorization = `Basic ${Buffer.from(`${String(auth?.username)}:${String(auth?.password.orig)}`).toString('base64')}`;

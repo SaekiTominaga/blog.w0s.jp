@@ -1,10 +1,10 @@
-import fs from 'node:fs';
 import { strict as assert } from 'node:assert';
+import fs from 'node:fs';
 import { before, test } from 'node:test';
 import { env } from '@w0s/env-value-type';
 import app from '../app.ts';
-import configHono from '../config/hono.ts';
 import configCategory from '../config/category.ts';
+import configHono from '../config/hono.ts';
 import { getEntityTagWeak } from '../util/httpHeader.ts';
 
 await test('no param', async () => {

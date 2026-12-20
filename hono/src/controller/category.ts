@@ -1,8 +1,11 @@
+import { env } from '@w0s/env-value-type';
 import dayjs from 'dayjs';
 import filenamify from 'filenamify';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
-import { env } from '@w0s/env-value-type';
+// oxlint-disable-next-line import/extensions
+import MarkdownTitle from '../../../remark/dist/Title.js';
+import type { ListEntry } from '../../@types/view.d.ts';
 import type { Variables } from '../app.ts';
 import configCategory from '../config/category.ts';
 import configHono from '../config/hono.ts';
@@ -12,9 +15,6 @@ import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/category.ts';
 import { getElement } from '../views/page-templates/Category.tsx';
-import type { ListEntry } from '../../@types/view.d.ts';
-// oxlint-disable-next-line import/extensions
-import MarkdownTitle from '../../../remark/dist/Title.js';
 
 /* ===== カテゴリー ===== */
 
