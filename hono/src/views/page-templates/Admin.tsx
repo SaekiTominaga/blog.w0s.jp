@@ -6,6 +6,7 @@ import FormControls from '../components/FormControls.tsx';
 import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
 import FormResultMark from '../components/inline/FormResultMark.tsx';
+import Submit from '../components/inline/Submit.tsx';
 import Title from '../components/Title.tsx';
 import ContentHeader from '../layouts/content/Header.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
@@ -89,7 +90,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 										</label>
 									</p>
 									<p>
-										<button class="c-submit">選択</button>
+										<Submit>選択</Submit>
 									</p>
 								</FormControls>
 
@@ -347,7 +348,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 
 								<FormControls type="submit">
 									<p>
-										<button class="c-submit">{entrySubmitMode === 'update' ? <>修正実行</> : <>新規追加</>}</button>
+										<Submit>{entrySubmitMode === 'update' ? <>修正実行</> : <>新規追加</>}</Submit>
 									</p>
 								</FormControls>
 							</form>
@@ -406,7 +407,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 
 								<FormControls type="submit">
 									<p>
-										<button class="c-submit">アップロード</button>
+										<Submit>アップロード</Submit>
 									</p>
 								</FormControls>
 							</form>
@@ -422,7 +423,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							<form method="post" class="c-stack" id="js-clear-form">
 								<FormControls type="submit">
 									<p>
-										<button class="c-submit">クリア</button>
+										<Submit>クリア</Submit>
 									</p>
 								</FormControls>
 							</form>
