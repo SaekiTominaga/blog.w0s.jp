@@ -1,5 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { ProcessResult } from '../../../@types/view.d.ts';
+import FormResultMark from './inline/FormResultMark.tsx';
 
 const FormResults: FC<{ results?: ProcessResult[]; templateId?: string }> = async ({ results, templateId }) => (
 	<>
@@ -10,7 +11,7 @@ const FormResults: FC<{ results?: ProcessResult[]; templateId?: string }> = asyn
 						{results.map(async (result) => (
 							<li class="p-form-results__item">
 								<span class="p-form-results__mark">
-									{result.success ? <span class="c-form-result-mark -success">✔</span> : <span class="c-form-result-mark -error">⚠</span>}
+									<FormResultMark type={result.success ? 'success' : 'error'} />
 								</span>
 								<span class="p-form-results__message">{result.message}</span>
 							</li>
@@ -23,8 +24,8 @@ const FormResults: FC<{ results?: ProcessResult[]; templateId?: string }> = asyn
 				<template id={templateId}>
 					<li class="p-form-results__item">
 						<span class="p-form-results__mark">
-							<span class="c-form-result-mark -success js-success">✔</span>
-							<span class="c-form-result-mark -error js-error">⚠</span>
+							<FormResultMark type="success" jsClass="js-success" />
+							<FormResultMark type="error" jsClass="js-error" />
 						</span>
 						<span class="p-form-results__message js-message"></span>
 					</li>

@@ -2,8 +2,10 @@ import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { Category, ProcessResult, RegistEntry } from '../../../@types/view.js';
 import type { RequestQuery } from '../../validator/admin.ts';
+import FormControls from '../components/FormControls.tsx';
 import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
+import FormResultMark from '../components/inline/FormResultMark.tsx';
 import Title from '../components/Title.tsx';
 import ContentHeader from '../layouts/content/Header.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
@@ -68,7 +70,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							<FormErrors messages={selectValidates} />
 
 							<form action="/admin/#select" class="c-stack">
-								<div class="c-form-controls">
+								<FormControls>
 									<p>
 										<label class="c-label -input">
 											<span class="c-label__text">記事 ID</span>
@@ -89,7 +91,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<p>
 										<button class="c-submit">選択</button>
 									</p>
-								</div>
+								</FormControls>
 
 								<ul class="p-form-entry-summary" hidden>
 									<template id="js-idselect-entry">
@@ -129,9 +131,9 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<input class="c-input -full js-convert-trim" name="title" value={entryData?.title} id="fc-title" required />
-												</div>
+												</FormControls>
 											</div>
 										</fieldset>
 									</div>
@@ -143,9 +145,9 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<input class="c-input -full js-convert-trim" name="description" value={entryData?.description} id="fc-description" />
-												</div>
+												</FormControls>
 											</div>
 										</fieldset>
 									</div>
@@ -157,18 +159,18 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<textarea class="c-textarea js-convert-trim" name="message" id="fc-message" required style="--_block-size: 10lh">
 														{entryData?.message}
 													</textarea>
-												</div>
+												</FormControls>
 												<div class="p-post-preview">
 													<ul class="p-post-preview__messages" lang="en">
 														<template id="js-markdown-messages">
 															<li>
 																<span>
-																	<span class="c-form-result-mark -info js-info">⚠</span>
-																	<span class="c-form-result-mark -warning js-warning">❌</span>
+																	<FormResultMark type="info" jsClass="js-info" />
+																	<FormResultMark type="warning" jsClass="js-warning" />
 																</span>
 																<span>
 																	<span class="js-line"></span>:<span class="js-column"></span>
@@ -198,14 +200,14 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											<legend class="p-form-grid__legend">カテゴリ</legend>
 											<div class="p-form-grid__contents">
 												{[...categoryMaster].map(async ([_categoryGroupName, categories]) => (
-													<div class="c-form-controls -checkbox">
+													<FormControls type="checkbox">
 														{categories.map(async (category) => (
 															<label class="c-label -check">
 																<input type="checkbox" name="category" value={category.id} checked={entryData?.categoryIds?.includes(category.id)} />
 																<span class="c-label__text">{category.name}</span>
 															</label>
 														))}
-													</div>
+													</FormControls>
 												))}
 											</div>
 										</fieldset>
@@ -216,7 +218,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												画像
 											</legend>
 											<div class="p-form-grid__contents">
-												<ul class="c-form-controls" role="radiogroup" aria-labelledby="label-image">
+												<FormControls type="radiogroup" aria-labelledby="label-image">
 													<template id="js-select-image" data-selected={entryData?.imageInternal ?? entryData?.imageExternal?.toString()}>
 														<li>
 															<label class="p-post-select-image">
@@ -229,16 +231,16 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															</label>
 														</li>
 													</template>
-												</ul>
+												</FormControls>
 
-												<div class="c-form-controls">
+												<FormControls>
 													<label>
 														幅 <input class="c-input" type="number" name="image-width" min="1" readonly id="fc-image-width" data-size="4" />
 													</label>
 													<label>
 														高さ <input class="c-input" type="number" name="image-height" min="1" readonly id="fc-image-height" data-size="4" />
 													</label>
-												</div>
+												</FormControls>
 											</div>
 										</fieldset>
 									</div>
@@ -250,7 +252,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<span>
 														<input
 															id="fc-relation"
@@ -264,7 +266,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 														/>
 														<small>（カンマ区切り）</small>
 													</span>
-												</div>
+												</FormControls>
 
 												<ul class="p-form-entry-summary" hidden>
 													<template id="js-relation-entry">
@@ -280,12 +282,12 @@ const Page: FC<Readonly<ElementParam>> = async ({
 										<fieldset>
 											<legend class="p-form-grid__legend">公開</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<label class="c-label -check">
 														<input type="checkbox" name="public" value="1" class="js-disabled-control" data-targets="fc-external" checked={entryData?.public} />
 														<span class="c-label__text">公開状態</span>
 													</label>
-												</div>
+												</FormControls>
 											</div>
 										</fieldset>
 									</div>
@@ -294,12 +296,12 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											<fieldset>
 												<legend class="p-form-grid__legend">更新時の処理</legend>
 												<div class="p-form-grid__contents">
-													<div class="c-form-controls">
+													<FormControls>
 														<label class="c-label -check">
 															<input type="checkbox" name="timestamp" value="1" checked={entryData?.timestampUpdate} />
 															<span class="c-label__text">更新日時を変更</span>
 														</label>
-													</div>
+													</FormControls>
 												</div>
 											</fieldset>
 										</div>
@@ -308,7 +310,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											<fieldset id="fc-external" disabled>
 												<legend class="p-form-grid__legend">外部サービス</legend>
 												<div class="p-form-grid__contents">
-													<div class="c-form-controls">
+													<FormControls>
 														<label class="c-label -check">
 															<input
 																type="checkbox"
@@ -320,8 +322,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															/>
 															<span class="c-label__text">ソーシャルサービスへ投稿</span>
 														</label>
-													</div>
-													<div class="c-form-controls">
+													</FormControls>
+													<FormControls>
 														<label class="c-label -input">
 															<span class="c-label__text">ハッシュタグ</span>
 															<input
@@ -336,18 +338,18 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															/>
 															<small>（カンマ区切り）</small>
 														</label>
-													</div>
+													</FormControls>
 												</div>
 											</fieldset>
 										</div>
 									)}
 								</div>
 
-								<div class="c-form-controls -submit">
+								<FormControls type="submit">
 									<p>
 										<button class="c-submit">{entrySubmitMode === 'update' ? <>修正実行</> : <>新規追加</>}</button>
 									</p>
-								</div>
+								</FormControls>
 							</form>
 						</section>
 
@@ -366,7 +368,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<div class="c-form-controls">
+												<FormControls>
 													<p>
 														<input
 															type="file"
@@ -385,8 +387,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															<span class="c-label__text">上書き許可</span>
 														</label>
 													</p>
-												</div>
-												<div class="c-form-controls">
+												</FormControls>
+												<FormControls>
 													<ul class="p-image-preview">
 														<template id="image-preview">
 															<li>
@@ -396,17 +398,17 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															</li>
 														</template>
 													</ul>
-												</div>
+												</FormControls>
 											</div>
 										</fieldset>
 									</div>
 								</div>
 
-								<div class="c-form-controls -submit">
+								<FormControls type="submit">
 									<p>
 										<button class="c-submit">アップロード</button>
 									</p>
-								</div>
+								</FormControls>
 							</form>
 
 							<FormResults templateId="js-media-result" />
@@ -418,11 +420,11 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							</div>
 
 							<form method="post" class="c-stack" id="js-clear-form">
-								<div class="c-form-controls -submit">
+								<FormControls type="submit">
 									<p>
 										<button class="c-submit">クリア</button>
 									</p>
-								</div>
+								</FormControls>
 							</form>
 
 							<FormResults templateId="js-clear-result" />

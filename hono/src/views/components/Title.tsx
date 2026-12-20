@@ -1,8 +1,8 @@
-import type { FC } from 'hono/jsx';
+import type { FC, PropsWithChildren } from 'hono/jsx';
 
-const Title: FC = async (props) => (
+const Title: FC<PropsWithChildren> = async ({ children }) => (
 	<div class="p-title">
-		<h1>{props['children']}</h1>
+		<h1>{children}</h1>
 	</div>
 );
 
