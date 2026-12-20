@@ -11,7 +11,7 @@ import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/entry.ts';
 import { getElement } from '../views/page-templates/Entry.tsx';
-import type { Entry, StructuredData } from '../../@types/view.d.ts';
+import type { ListEntry, StructuredData } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import Markdown from '../../../remark/dist/Markdown.js';
 // oxlint-disable-next-line import/extensions
@@ -56,7 +56,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	const relations = relationDataListDto.map((relationData): Entry => ({
+	const relations = relationDataListDto.map((relationData): ListEntry => ({
 		id: relationData.id,
 		title: new MarkdownTitle(relationData.title).mark(),
 		image: getThumbImage(

@@ -11,7 +11,7 @@ import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/list.ts';
 import { getElement } from '../views/page-templates/List.tsx';
-import type { Entry } from '../../@types/view.d.ts';
+import type { ListEntry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import MarkdownTitle from '../../../remark/dist/Title.js';
 
@@ -48,7 +48,7 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	const entries = entriesDto.map((entryDto): Entry => ({
+	const entries = entriesDto.map((entryDto): ListEntry => ({
 		id: entryDto.id,
 		title: new MarkdownTitle(entryDto.title).mark(),
 		image: getThumbImage(

@@ -1,8 +1,7 @@
 import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
-import type { Entry, NewlyEntry, StructuredData } from '../../../@types/view.js';
-import type { EntryCountOfCategory } from '../../util/Sidebar.ts';
+import type { EntryCountOfCategory, ListEntry, NewlyEntry, StructuredData } from '../../../@types/view.d.ts';
 import EntryMeta from '../components/EntryMeta.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
@@ -19,7 +18,7 @@ interface ElementParam {
 
 	categoryNames: string[];
 	categoryFileNames: string | undefined;
-	relations: Entry[];
+	relations: ListEntry[];
 
 	entryCountOfCategoryList: Map<string, EntryCountOfCategory[]>;
 	newlyEntries: NewlyEntry[];

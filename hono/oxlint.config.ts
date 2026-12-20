@@ -7,6 +7,7 @@ export default defineConfig({
 		{
 			files: ['*.tsx'],
 			rules: {
+				'eslint/no-template-curly-in-string': 'off',
 				'typescript/prefer-readonly-parameter-types': 'off',
 			},
 		},

@@ -1,9 +1,9 @@
 import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
-import type { Entry } from '../../../@types/view.d.ts';
+import type { ListEntry } from '../../../@types/view.d.ts';
 import EntryMeta from './EntryMeta.tsx';
 
-const EntryList: FC<{ type: 'list' | 'category'; entries: Entry[] }> = async ({ type, entries }) => (
+const EntryList: FC<{ type: 'list' | 'category'; entries: ListEntry[] }> = async ({ type, entries }) => (
 	<ul class={`p-entry-list -${type}`}>
 		{entries.map(async (entry) => (
 			<li>

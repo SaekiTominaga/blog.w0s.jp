@@ -12,7 +12,7 @@ import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/category.ts';
 import { getElement } from '../views/page-templates/Category.tsx';
-import type { Entry } from '../../@types/view.d.ts';
+import type { ListEntry } from '../../@types/view.d.ts';
 // oxlint-disable-next-line import/extensions
 import MarkdownTitle from '../../../remark/dist/Title.js';
 
@@ -50,7 +50,7 @@ export const categoryApp = new Hono<{ Variables: Variables }>().get('/:categoryN
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	const entries = entriesDto.map((entryDto): Entry => ({
+	const entries = entriesDto.map((entryDto): ListEntry => ({
 		id: entryDto.id,
 		title: new MarkdownTitle(entryDto.title).mark(),
 		image: getThumbImage(

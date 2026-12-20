@@ -1,7 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
-import type { Entry, NewlyEntry } from '../../../@types/view.d.ts';
-import type { EntryCountOfCategory } from '../../util/Sidebar.ts';
+import type { EntryCountOfCategory, ListEntry, NewlyEntry } from '../../../@types/view.d.ts';
 import EntryList from '../components/EntryList.tsx';
 import ListPageNav from '../components/ListPageNav.tsx';
 import ContentFooter from '../layouts/content/Footer.tsx';
@@ -15,7 +14,7 @@ interface ElementParam {
 	pagePathAbsoluteUrl: string; // U+002F (/) から始まるパス絶対 URL
 	page: number;
 	totalPage: number;
-	entries: Entry[];
+	entries: ListEntry[];
 	entryCountOfCategoryList: Map<string, EntryCountOfCategory[]>;
 	newlyEntries: NewlyEntry[];
 }

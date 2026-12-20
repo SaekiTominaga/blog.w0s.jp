@@ -8,6 +8,36 @@ import { brotliCompressText } from './compress.ts';
 import { type CompressionCoding, getCsp, getEntityTagWeak, supportCompressionEncoding } from './httpHeader.ts';
 
 /**
+ * HTML を整形する
+ *
+ * @param context - Hono Context
+ * @param html - HTML
+ * @param html.path - ファイルパス
+ * @param html.element - ページ全体の HTML 要素
+ *
+ * @returns レスポンス
+ */
+const htmlFormat = async (
+	context: Context<{ Variables: Variables }>,
+	html: Readonly<{
+		path: string;
+		element: JSX.Element;
+	}>,
+): Promise<string> => {
+	const logger = context.get('logger');
+
+	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
+
+	const prettierOptions = await resolveConfig(html.path, { editorconfig: true });
+	if (prettierOptions === null) {
+		logger.warn('Failed to resolve prettier config');
+		return data;
+	}
+
+	return format(data, prettierOptions);
+};
+
+/**
  * 条件付きリクエストを検証する
  *
  * @param context - Hono Context
@@ -112,36 +142,6 @@ const readCache = async (context: Context<{ Variables: Variables }>, htmlPath: s
 };
 
 /**
- * HTML を整形する
- *
- * @param context - Hono Context
- * @param html - HTML
- * @param html.path - ファイルパス
- * @param html.element - ページ全体の HTML 要素
- *
- * @returns レスポンス
- */
-const htmlFormat = async (
-	context: Context<{ Variables: Variables }>,
-	html: Readonly<{
-		path: string;
-		element: JSX.Element;
-	}>,
-): Promise<string> => {
-	const logger = context.get('logger');
-
-	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
-
-	const prettierOptions = await resolveConfig(html.path, { editorconfig: true });
-	if (prettierOptions === null) {
-		logger.warn('Failed to resolve prettier config');
-		return data;
-	}
-
-	return format(data, prettierOptions);
-};
-
-/**
  * サーバーキャッシュファイルを生成する
  *
  * @param context - Hono Context
@@ -193,4 +193,4 @@ const createCache = async (
 	return context.body(data);
 };
 
-export { readCache, createCache };
+export { htmlFormat, readCache, createCache };

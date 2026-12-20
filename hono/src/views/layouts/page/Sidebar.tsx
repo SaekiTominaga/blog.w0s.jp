@@ -1,7 +1,6 @@
 import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
-import type { NewlyEntry } from '../../../../@types/view.d.ts';
-import type { EntryCountOfCategory } from '../../../util/Sidebar.ts';
+import type { EntryCountOfCategory, NewlyEntry } from '../../../../@types/view.d.ts';
 
 const PageSidebar: FC<{
 	entryId?: number;

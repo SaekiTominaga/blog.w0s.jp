@@ -1,4 +1,3 @@
 /.github/ISSUE_TEMPLATE/*.md
-/template/sns/*.ejs
 
 pnpm-lock.yaml

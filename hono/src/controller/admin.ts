@@ -1,5 +1,4 @@
 import { inspect } from 'node:util';
-import ejs from 'ejs';
 import { type Context, Hono } from 'hono';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
@@ -14,29 +13,9 @@ import { getEntryUrl } from '../util/blogUrl.ts';
 import { getCsp as cspHeader } from '../util/httpHeader.ts';
 import { type RequestQuery, query as validatorQuery } from '../validator/admin.ts';
 import { form as validatorPostForm } from '../validator/adminPost.ts';
-import type { Category } from '../../@types/view.d.ts';
-
-interface ProcessResult {
-	success: boolean;
-	message: string;
-}
-
-interface EntryData {
-	id?: number;
-	title: string;
-	description: string | undefined;
-	message: string;
-	categoryIds: string[] | undefined;
-	imageInternal: string | undefined;
-	imageExternal: URL | undefined;
-	imageWidth: number | undefined;
-	imageHeight: number | undefined;
-	relationIds: string[] | undefined;
-	public: boolean;
-	social?: boolean;
-	socialTags?: string[] | undefined;
-	timestampUpdate?: boolean;
-}
+import type { Category, ProcessResult, RegistEntry } from '../../@types/view.d.ts';
+import { getElement } from '../views/page-templates/Admin.tsx';
+import { htmlFormat } from '../util/rendering.ts';
 
 /* ===== 記事投稿 ===== */
 
@@ -54,7 +33,7 @@ interface EntryData {
  * @returns Response
  */
 const rendering = async (
-	context: Context,
+	context: Context<{ Variables: Variables }>,
 	{
 		requestQuery,
 		entryData,
@@ -63,7 +42,7 @@ const rendering = async (
 		results,
 	}: Readonly<{
 		requestQuery?: Readonly<RequestQuery>;
-		entryData?: Readonly<EntryData>;
+		entryData?: Readonly<RegistEntry>;
 		entrySubmitMode?: 'insert' | 'update';
 		validate?: Readonly<{
 			entrySelect?: string[]; // 記事選択
@@ -100,10 +79,10 @@ const rendering = async (
 	});
 
 	/* レンダリング */
-	const html = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${configProcess.post.template}`, {
+	const element = getElement({
 		pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
-		requestQuery: requestQuery ?? {},
-		entryData: entryData ?? {},
+		requestQuery: requestQuery,
+		entryData: entryData,
 		entrySubmitMode: entrySubmitMode,
 		selectValidates: validate?.entrySelect ?? [],
 		postValidates: validate?.entryPost ?? [],
@@ -115,6 +94,11 @@ const rendering = async (
 	res.headers.set('Cache-Control', 'no-cache');
 	res.headers.set('Content-Security-Policy', cspHeader(configHono.response.header.cspHtml));
 	res.headers.set('Referrer-Policy', 'no-referrer');
+
+	const html = htmlFormat(context, {
+		path: 'foo.html',
+		element: element,
+	});
 
 	return context.html(html);
 };
@@ -178,7 +162,8 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 
 		const dao = new PostDao(`${env('ROOT')}/${env('SQLITE_DIR')}/${env('SQLITE_BLOG')}`);
 
-		const entryData: EntryData = {
+		const entryData: RegistEntry = {
+			id: requestForm.id,
 			title: requestForm.title,
 			description: requestForm.description,
 			message: requestForm.message,
@@ -195,6 +180,7 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 		};
 
 		const postResults: ProcessResult[] = [];
+		let registedEntryId: number | undefined;
 
 		if (requestForm.id === undefined) {
 			/* 新規記事追加 */
@@ -209,7 +195,7 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 				});
 			}
 
-			entryData.id = await dao.insert(
+			registedEntryId = await dao.insert(
 				{
 					title: entryData.title,
 					description: entryData.description,
@@ -225,13 +211,11 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 					relationIds: entryData.relationIds,
 				},
 			);
-			logger.info(`新規記事追加: ${String(entryData.id)}`);
+			logger.info(`新規記事追加: ${String(registedEntryId)}`);
 
-			postResults.push({ success: true, message: `${configProcess.post.processMessage.insert.success} ${getEntryUrl(entryData.id, env('ORIGIN'))}` });
+			postResults.push({ success: true, message: `${configProcess.post.processMessage.insert.success} ${getEntryUrl(registedEntryId, env('ORIGIN'))}` });
 		} else {
 			/* 既存記事更新 */
-			entryData.id = requestForm.id;
-
 			if (await dao.isExistsTitle(requestForm.title, requestForm.id)) {
 				/* 既存記事と同じタイトルが指定された場合 */
 				return rendering(context, {
@@ -245,7 +229,7 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 
 			await dao.update(
 				{
-					id: entryData.id,
+					id: requestForm.id,
 					title: entryData.title,
 					description: entryData.description,
 					message: entryData.message,
@@ -261,16 +245,16 @@ export const adminApp = new Hono<{ Variables: Variables }>()
 					timestampUpdate: entryData.timestampUpdate,
 				},
 			);
-			logger.info(`既存記事更新: ${String(entryData.id)}`);
+			logger.info(`既存記事更新: ${String(requestForm.id)}`);
 
-			postResults.push({ success: true, message: `${configProcess.post.processMessage.update.success} ${getEntryUrl(entryData.id, env('ORIGIN'))}` });
+			postResults.push({ success: true, message: `${configProcess.post.processMessage.update.success} ${getEntryUrl(requestForm.id, env('ORIGIN'))}` });
 		}
 
 		const [clearResult, insertSNSQueue, createFeedResult, createSitemapResult, createNewlyJsonResult] = await Promise.allSettled([
 			clear(),
-			entryData.public && entryData.social
+			registedEntryId !== undefined && entryData.public && entryData.social
 				? // oxlint-disable-next-line unicorn/no-unreadable-iife
-					(async (entryId) => ({ insertId: await dao.insertSNSQueue(entryId, entryData.socialTags) }))(entryData.id)
+					(async (entryId) => ({ insertId: await dao.insertSNSQueue(entryId, entryData.socialTags) }))(registedEntryId)
 				: undefined,
 			createFeed(),
 			createSitemap(),
