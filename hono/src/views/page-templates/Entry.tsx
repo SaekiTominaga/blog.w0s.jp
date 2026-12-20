@@ -3,6 +3,7 @@ import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { EntryCountOfCategory, ListEntry, NewlyEntry, StructuredData } from '../../../@types/view.d.ts';
 import EntryMeta from '../components/EntryMeta.tsx';
+import LinkButton from '../components/LinkButton.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
@@ -116,18 +117,19 @@ const Page: FC<Readonly<ElementParam>> = async ({
 								<div class="l-entry-footer__action">
 									<section class="p-entry-action">
 										<p>
-											<a href="/feed" type="application/atom+xml" class="c-button -feed">
-												<img src="/image/icon/feed.svg" alt="" width="16" height="16" class="c-button__icon" />
-												<span class="c-button__text">新着フィード</span>
-											</a>
+											<LinkButton type="feed" linkHref="/feed" linkType="application/atom+xml" iconFilename="feed.svg">
+												新着フィード
+											</LinkButton>
 										</p>
 										<p>
-											<a href="https://github.com/SaekiTominaga/blog.w0s.jp/issues/new/choose" rel="external" class="c-button -github">
-												<img src="/image/icon/github.svg" alt="GitHub" width="16" height="16" class="c-button__icon" />
-												<span class="c-button__text">
-													コメント <small>(Issue)</small>
-												</span>
-											</a>
+											<LinkButton
+												type="github"
+												linkHref="https://github.com/SaekiTominaga/blog.w0s.jp/issues/new/choose"
+												linkRel={['external']}
+												iconFilename="github.svg"
+											>
+												コメント <small>(Issue)</small>
+											</LinkButton>
 										</p>
 									</section>
 								</div>

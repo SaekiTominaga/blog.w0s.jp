@@ -1,4 +1,5 @@
 import type { FC } from 'hono/jsx';
+import LinkButton from '../../components/LinkButton.tsx';
 
 const PageHeader: FC<{ pagePathAbsoluteUrl: string; heading?: boolean }> = async ({ pagePathAbsoluteUrl, heading = false }) => (
 	<header id="header" class="l-header">
@@ -21,10 +22,9 @@ const PageHeader: FC<{ pagePathAbsoluteUrl: string; heading?: boolean }> = async
 		</div>
 		<div class="l-header__utility">
 			<div class="l-header__feed">
-				<a href="/feed" type="application/atom+xml" class="c-button -feed">
-					<img src="/image/icon/feed.svg" alt="" width="16" height="16" class="c-button__icon" />
-					<span class="c-button__text">新着フィード</span>
-				</a>
+				<LinkButton type="feed" linkHref="/feed" linkType="application/atom+xml" iconFilename="feed.svg">
+					新着フィード
+				</LinkButton>
 			</div>
 			<search class="l-header__search" role="search" aria-label="サイト">
 				<form action="https://w0s.jp/search" class="p-header-search">
