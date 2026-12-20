@@ -1,5 +1,5 @@
-import type { FC } from 'hono/jsx';
+import type { FC, PropsWithChildren } from 'hono/jsx';
 
-const ContentHeader: FC = async (props) => <div class="l-content__header">{props['children']}</div>;
+const ContentHeader: FC<PropsWithChildren> = async ({ children }) => <div class="l-content__header">{children}</div>;
 
 export default ContentHeader;
