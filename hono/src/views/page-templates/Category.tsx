@@ -52,7 +52,7 @@ const Page: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, categoryN
 					</ContentMain>
 				</main>
 
-				<PageSidebar entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
+				<PageSidebar categoryName={categoryName} entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
 
 				<PageFooter />
 			</div>

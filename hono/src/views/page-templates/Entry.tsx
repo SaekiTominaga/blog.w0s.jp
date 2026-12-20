@@ -172,7 +172,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 					</ContentMain>
 				</main>
 
-				<PageSidebar entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
+				<PageSidebar entryId={entryId} entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
 
 				{categoryFileNames === 'railway' ? (
 					<div id="cm" class="l-cm">
