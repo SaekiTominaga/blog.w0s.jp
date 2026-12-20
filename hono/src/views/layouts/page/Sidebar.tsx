@@ -1,6 +1,7 @@
 import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
 import type { EntryCountOfCategory, NewlyEntry } from '../../../../@types/view.d.ts';
+import EntryCount from '../../components/EntryCount.tsx';
 
 const PageSidebar: FC<{
 	entryId?: number;
@@ -28,15 +29,15 @@ const PageSidebar: FC<{
 									{countData.categoryName === categoryName ? (
 										<a aria-current="page">
 											{countData.categoryName}
-											<span class="p-sidebar-link__icon c-entry-count">
-												<span class="c-entry-count__num">{countData.count}</span>件
+											<span class="p-sidebar-link__icon">
+												<EntryCount value={countData.count} />
 											</span>
 										</a>
 									) : (
 										<a href={`/category/${encodeURI(countData.categoryName)}`}>
 											{countData.categoryName}
-											<span class="p-sidebar-link__icon c-entry-count">
-												<span class="c-entry-count__num">{countData.count}</span>件
+											<span class="p-sidebar-link__icon">
+												<EntryCount value={countData.count} />
 											</span>
 										</a>
 									)}

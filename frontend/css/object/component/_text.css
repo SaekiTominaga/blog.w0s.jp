@@ -240,6 +240,11 @@
 	font-size: calc(100% / pow(var(--font-ratio), 4));
 }
 
+/* 件数を囲う括弧 */
+.c-entry-count__parenthesis {
+	display: none;
+}
+
 /* 件数の数字部分 */
 .c-entry-count__num {
 	font-size: calc(100% * pow(var(--font-ratio), 3));
