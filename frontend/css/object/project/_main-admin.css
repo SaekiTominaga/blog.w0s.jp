@@ -12,7 +12,6 @@
 .p-post-preview__messages {
 	display: block grid;
 	grid-template-columns: auto auto 1fr auto;
-	border: 1px solid var(--border-color-dark);
 	inline-size: fit-content;
 
 	& > li {
