@@ -25,13 +25,15 @@ const Page: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, page, tot
 			<meta name="viewport" content="width=device-width,initial-scale=1" />
 			<meta name="text-scale" content="scale" />
 
-			{page !== 1 ? (
-				<title>
-					富永日記帳：{entries.at(-1)?.registedAt.format('YYYY年M月D日')}〜{entries.at(0)?.registedAt.format('YYYY年M月D日')}の記事一覧
-				</title>
-			) : (
-				<title>富永日記帳</title>
-			)}
+			<title>
+				{page !== 1 ? (
+					<>
+						富永日記帳：{entries.at(-1)?.registedAt.format('YYYY年M月D日')}〜{entries.at(0)?.registedAt.format('YYYY年M月D日')}の記事一覧
+					</>
+				) : (
+					<>富永日記帳</>
+				)}
+			</title>
 
 			<link rel="stylesheet" href="/style/blog.css" />
 			<link rel="stylesheet" href="/style/layout_full.css" title="通常表示" />

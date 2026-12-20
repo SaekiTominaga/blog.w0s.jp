@@ -163,27 +163,25 @@ const Page: FC<Readonly<ElementParam>> = async ({
 													</textarea>
 												</div>
 												<div class="p-post-preview">
-													<table class="p-post-preview__messages" lang="en">
-														<tbody>
-															<template id="js-markdown-messages">
-																<tr>
-																	<td class="u-cell -center">
-																		<span class="c-form-result-mark -info js-info">⚠</span>
-																		<span class="c-form-result-mark -warning js-warning">❌</span>
-																	</td>
-																	<td>
-																		<span class="js-line"></span>:<span class="js-column"></span>
-																	</td>
-																	<td>
-																		<span class="js-reason"></span>
-																	</td>
-																	<td>
-																		<a class="js-rule-id"></a>
-																	</td>
-																</tr>
-															</template>
-														</tbody>
-													</table>
+													<ul class="p-post-preview__messages" lang="en">
+														<template id="js-markdown-messages">
+															<li>
+																<span>
+																	<span class="c-form-result-mark -info js-info">⚠</span>
+																	<span class="c-form-result-mark -warning js-warning">❌</span>
+																</span>
+																<span>
+																	<span class="js-line"></span>:<span class="js-column"></span>
+																</span>
+																<span>
+																	<span class="js-reason"></span>
+																</span>
+																<span>
+																	<a class="js-rule-id"></a>
+																</span>
+															</li>
+														</template>
+													</ul>
 													<div class="p-post-preview__preview">
 														<article aria-label="本文プレビュー" class="l-entry">
 															<template id="js-preview">
@@ -224,14 +222,10 @@ const Page: FC<Readonly<ElementParam>> = async ({
 															<label class="p-post-select-image">
 																<input type="radio" name="image" value="" data-image-width data-image-height />
 																<img src="" alt="" width="" height="" />
-																<div class="p-post-select-image__meta">
-																	<p>
-																		<span class="js-image-dimensions"></span>
-																	</p>
-																	<p>
-																		<code class="js-image-path"></code>
-																	</p>
-																</div>
+																<span class="p-post-select-image__meta">
+																	<span class="js-image-dimensions"></span>
+																	<code class="js-image-path"></code>
+																</span>
 															</label>
 														</li>
 													</template>

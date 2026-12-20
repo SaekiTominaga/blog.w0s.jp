@@ -2,9 +2,11 @@
 export default {
 	extends: ['@w0s/markuplint-config'],
 	parser: {
-		'.ejs$': '@markuplint/ejs-parser',
+		'\\.tsx$': '@markuplint/jsx-parser',
 	},
-	excludeFiles: ['template/sns', 'template/xml'],
+	spec: {
+		'\\.tsx$': '@markuplint/react-spec',
+	},
 	rules: {
 		'no-restricted-element': ['noscript', 'embed', 'base', 'style', 'h5', 'h6', 's', 'i', 'u', 'wbr', 'area'],
 		'class-naming': [
@@ -78,12 +80,24 @@ export default {
 	],
 	overrideMode: 'merge',
 	overrides: {
-		'**/*.ejs': {
+		'**/*.tsx': {
 			rules: {
-				'permitted-contents': false,
-				'label-no-multiple-controls': false,
-				'label-has-control': false,
+				'no-empty-palpable-content': false,
 			},
+			nodeRules: [
+				{
+					selector: 'title',
+					rules: {
+						'permitted-contents': false, // 変数を使用すると「必要以上のコンテンツがあります。必要な要素数の最大は1です」のエラーになる
+					},
+				},
+				{
+					selector: 'img',
+					rules: {
+						'require-accessible-name': false, // `alt` 属性を設定していても「クセシブルな名前が必要です」のエラーになる
+					},
+				},
+			],
 		},
 		'.html/**/*.html': {
 			rules: {
@@ -98,11 +112,6 @@ export default {
 		'template/404.html': {
 			rules: {
 				'permitted-contents': false, // Customizable Select
-			},
-		},
-		'template/list.ejs': {
-			rules: {
-				'require-h1': false,
 			},
 		},
 	},

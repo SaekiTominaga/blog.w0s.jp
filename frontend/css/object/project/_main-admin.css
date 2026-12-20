@@ -10,7 +10,17 @@
 }
 
 .p-post-preview__messages {
-	& tr {
+	display: block grid;
+	grid-template-columns: auto auto 1fr auto;
+	border: 1px solid var(--border-color-dark);
+	inline-size: fit-content;
+
+	& > li {
+		display: block grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
+		margin: -0.5px;
+
 		&:has(.c-form-result-mark.-info:not([hidden])) {
 			background-color: var(--bgcolor-light);
 		}
@@ -18,13 +28,13 @@
 		&:has(.c-form-result-mark.-warning:not([hidden])) {
 			background-color: var(--bgcolor-lightred);
 		}
-	}
 
-	& th,
-	& td {
-		border: 1px solid var(--border-color-dark);
-		padding-block: 0.125em;
-		padding-inline: 0.5em;
+		& > * {
+			margin: -0.5px;
+			border: 1px solid var(--border-color-dark);
+			padding-block: 0.125em;
+			padding-inline: 0.5em;
+		}
 	}
 }
 
@@ -80,10 +90,6 @@
 	display: block grid;
 	grid-area: meta;
 	gap: 0.25em;
-
-	& input {
-		all: unset;
-	}
 
 	& code {
 		background-color: unset;
