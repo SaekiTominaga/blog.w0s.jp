@@ -65,8 +65,42 @@
 	}
 }
 
-/* ===== 記事一覧 ===== */
-.p-sidebar-entries {
+.p-sidebar-categories__links {
+	font-size: calc(100% / pow(var(--font-ratio), 1));
+
+	& > li {
+		&:nth-child(odd) {
+			background-color: var(--color-white);
+		}
+
+		&:nth-child(even) {
+			background-color: var(--bgcolor-light);
+		}
+
+		&:not(:first-child) {
+			border-block-start: 1px dotted var(--border-color-dark);
+		}
+	}
+
+	& a {
+		outline-offset: -1px;
+		outline-width: var(--outline-width-bold);
+		padding-block: 0.25em;
+
+		&:not(:any-link) {
+			background-color: color-mix(var(--color-white), var(--color-aqua) 25%);
+		}
+
+		&:any-link {
+			&:hover {
+				background-color: color-mix(var(--color-white), var(--color-yellow) 25%);
+			}
+		}
+	}
+}
+
+/* ===== 新着記事一覧 ===== */
+.p-sidebar-newly {
 	--_border-width: 1px;
 
 	display: block grid;
@@ -74,10 +108,6 @@
 		".       heading .      " 1fr
 		"hleft   heading hright " 1fr
 		"content content content" auto / calc(var(--_border-width) + 0.5em) auto minmax(calc(var(--_border-width) + 0.5em), 1fr);
-
-	&:first-child {
-		margin-block-start: -0.5lh;
-	}
 
 	&::before,
 	&::after {
@@ -110,88 +140,44 @@
 	}
 }
 
-.p-sidebar-entries__hdg {
+.p-sidebar-newly__hdg {
 	& + * {
 		padding-block-start: 0.125em;
 	}
 }
 
-/* ===== リンクリスト ===== */
-.p-sidebar-link {
-	--_padding-block: 0.5em;
-	--_padding-inline: 0.5em;
-	--_min-block-size: auto;
-
-	& a {
-		box-sizing: revert;
-		display: block flow;
-		contain: content;
-		outline-offset: -1px;
-		outline-width: var(--outline-width-bold);
-		background-color: alpha(from var(--color-aqua) / 12.5%);
-		padding-block: var(--_padding-block);
-		padding-inline: var(--_padding-inline);
-		min-block-size: var(--_min-block-size);
-		font-size: calc(100% / pow(var(--font-ratio), 1));
-
-		&:any-link {
-			--_icon-color: var(--color-lightgray); /* アイコンの色 */
-			--_icon-inline-size: 0.67em; /* アイコンの幅 */
-			--_icon-block-size: 1em; /* アイコンの高さ */
-			--_icon-gap: 0.75em; /* テキストとアイコンの間隔 */
-
-			background-color: var(--color-white);
-			padding-inline-end: calc(var(--_icon-gap) + var(--_icon-inline-size) + var(--_padding-inline));
-			text-decoration-line: none;
-
-			&::after {
-				position: absolute;
-				inset-block-start: calc(50% - var(--_icon-block-size) / 2);
-				inset-inline-end: var(--_padding-inline);
-				border-block-start: var(--_icon-block-size) solid var(--_icon-color);
-				clip-path: var(--shape-link-arrow);
-				inline-size: var(--_icon-inline-size);
-				content: "";
-			}
-
-			&:hover {
-				--_icon-color: var(--color-gray);
-
-				background-color: alpha(from var(--color-yellow) / 25%);
-			}
-		}
-	}
+.p-sidebar-newly__links {
+	font-size: calc(100% / pow(var(--font-ratio), 1));
 
 	& > li {
-		& + li {
-			border-block-start: 1px dotted var(--border-color-dark);
+		display: block grid;
+		min-block-size: 3em;
+
+		&:nth-child(odd) {
+			background-color: var(--color-white);
 		}
 
-		/* 奇数行 */
-		&:nth-child(2n + 1) {
-			& a {
-				&:any-link {
-					background-color: var(--bgcolor-light);
+		&:nth-child(even) {
+			background-color: var(--bgcolor-light);
+		}
 
-					&:hover {
-						background-color: alpha(from var(--color-yellow) / 25%);
-					}
-				}
+		&:not(:first-child) {
+			border-block-start: 1px dotted var(--border-color-dark);
+		}
+	}
+
+	& a {
+		outline-offset: -1px;
+		outline-width: var(--outline-width-bold);
+
+		&:not(:any-link) {
+			background-color: color-mix(var(--color-white), var(--color-aqua) 25%);
+		}
+
+		&:any-link {
+			&:hover {
+				background-color: color-mix(var(--color-white), var(--color-yellow) 25%);
 			}
 		}
 	}
-
-	/* 記事 */
-	&.-entry {
-		--_min-block-size: 2em;
-	}
-
-	/* カテゴリー */
-	&.-category {
-		--_padding-block: 0.25em;
-	}
-}
-
-.p-sidebar-link__icon {
-	margin-inline-start: 0.5em;
 }

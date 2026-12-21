@@ -1,7 +1,7 @@
-import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
 import type { EntryCountOfCategory, NewlyEntry } from '../../../../@types/view.d.ts';
-import EntryCount from '../../components/inline/EntryCount.tsx';
+import SidebarCategory from '../../components/SidebarCategory.tsx';
+import SidebarNewly from '../../components/SidebarNewly.tsx';
 
 const PageSidebar: FC<{
 	entryId?: number;
@@ -10,58 +10,13 @@ const PageSidebar: FC<{
 	newlyEntries: NewlyEntry[];
 }> = async ({ entryId, categoryName, entryCountOfCategoryList, newlyEntries }) => (
 	<div id="sidebar" class="l-sidebar">
-		<aside class="p-sidebar-categories" aria-labelledby="landmark-category-label">
-			<h2 class="p-sidebar-categories__hdg" id="landmark-category-label">
-				記事カテゴリー
-			</h2>
+		<div class="l-sidebar__category">
+			<SidebarCategory id="landmark-category-label" heading="記事カテゴリー" nowCategory={categoryName} entryCountOfCategoryList={entryCountOfCategoryList} />
+		</div>
 
-			<w0s-tab tablist-label="記事カテゴリー" tabpanel-focus="false" storage-key="sidebar-category-tab">
-				{[...entryCountOfCategoryList].map(async ([groupName]) => (
-					<a href={`#category-tab-${groupName}`} slot="tab" class="p-sidebar-categories__item">
-						{groupName}
-					</a>
-				))}
-				{[...entryCountOfCategoryList].map(async ([groupName, countDataList]) => (
-					<div slot="tabpanel" class="p-sidebar-categories__panel" id={`category-tab-${groupName}`}>
-						<ul class="p-sidebar-link -category">
-							{countDataList.map(async (countData) => (
-								<li>
-									{countData.categoryName === categoryName ? (
-										<a aria-current="page">
-											{countData.categoryName}
-											<span class="p-sidebar-link__icon">
-												<EntryCount value={countData.count} />
-											</span>
-										</a>
-									) : (
-										<a href={`/category/${encodeURI(countData.categoryName)}`}>
-											{countData.categoryName}
-											<span class="p-sidebar-link__icon">
-												<EntryCount value={countData.count} />
-											</span>
-										</a>
-									)}
-								</li>
-							))}
-						</ul>
-					</div>
-				))}
-			</w0s-tab>
-		</aside>
-
-		<aside class="p-sidebar-entries" aria-labelledby="landmark-newly-label">
-			<h2 class="p-sidebar-entries__hdg" id="landmark-newly-label">
-				最近の記事
-			</h2>
-
-			<ul class="p-sidebar-link -entry">
-				{newlyEntries.map(async (newlyEntry) => (
-					<li>
-						{newlyEntry.id === entryId ? <a aria-current="page">{raw(newlyEntry.title)}</a> : <a href={`/entry/${newlyEntry.id}`}>{raw(newlyEntry.title)}</a>}
-					</li>
-				))}
-			</ul>
-		</aside>
+		<div class="l-sidebar__newly">
+			<SidebarNewly id="landmark-newly-label" heading="最近の記事" nowEntryId={entryId} entries={newlyEntries} />
+		</div>
 	</div>
 );
 

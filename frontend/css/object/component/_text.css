@@ -12,6 +12,38 @@
 	text-decoration-line: unset;
 }
 
+/* ===== 矢印付きブロックリンク ===== */
+.c-link-block-arrow {
+	display: block grid;
+	grid-template: "text arrow" / 1fr auto;
+	align-items: center;
+	padding: 0.5em;
+
+	&:any-link {
+		--_icon-color: var(--color-lightgray); /* アイコンの色 */
+
+		gap: 0.75em;
+		text-decoration-line: unset;
+
+		&::after {
+			grid-column: arrow;
+			border-block-end: 1em solid var(--_icon-color);
+			clip-path: var(--shape-link-arrow);
+			block-size: 1em;
+			inline-size: 0.67em;
+			content: "";
+		}
+
+		&:hover {
+			--_icon-color: var(--color-gray);
+		}
+	}
+}
+
+.c-link-block-arrow__text {
+	grid-column: text;
+}
+
 /* ===== ボタン ===== */
 .c-button {
 	--_padding-block: 0.5em;
@@ -235,14 +267,8 @@
 	padding-block: 0.15em;
 	padding-inline: 0.45em;
 	line-height: var(--line-height-nowrap);
-	text-wrap-mode: nowrap;
 	color: var(--color-black);
 	font-size: calc(100% / pow(var(--font-ratio), 4));
-}
-
-/* 件数を囲う括弧 */
-.c-entry-count__parenthesis {
-	display: none;
 }
 
 /* 件数の数字部分 */
