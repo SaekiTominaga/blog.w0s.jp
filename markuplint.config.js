@@ -91,12 +91,6 @@ export default {
 						'permitted-contents': false, // 変数を使用すると「必要以上のコンテンツがあります。必要な要素数の最大は1です」のエラーになる
 					},
 				},
-				{
-					selector: 'img',
-					rules: {
-						'require-accessible-name': false, // `alt` 属性を設定していても「クセシブルな名前が必要です」のエラーになる
-					},
-				},
 			],
 		},
 		'.html/**/*.html': {
