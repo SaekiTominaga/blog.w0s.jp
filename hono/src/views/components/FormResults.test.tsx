@@ -4,11 +4,11 @@ import { render } from '../../util/jsx.ts';
 import FormResults from './FormResults.tsx';
 
 await test('server side rendering', async (t) => {
-	await test.test('no data', async () => {
+	await t.test('no data', async () => {
 		assert.equal(await render(<FormResults results={[]} />), '');
 	});
 
-	await test.test('multi data', async () => {
+	await t.test('multi data', async () => {
 		assert.equal(
 			await render(
 				<FormResults
