@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       prettier:
-        specifier: '=3.10.2'
-        version: 3.10.2
+        specifier: '=3.10.3'
+        version: 3.10.3
       sharp:
         specifier: '=0.35.6'
         version: 0.35.6(@types/node@26.6.6)
@@ -205,7 +205,7 @@ importers:
         version: 7.0.2009
       prettier-plugin-ejs:
         specifier: '=1.0.4'
-        version: 1.0.4(prettier@3.10.2)
+        version: 1.0.4(prettier@3.10.3)
       rimraf:
         specifier: '=6.1.4'
         version: 6.1.4
@@ -326,7 +326,7 @@ importers:
         version: 4.70.1
       rollup-plugin-prettier:
         specifier: '=4.2.0'
-        version: 4.2.0(prettier@3.10.2)(rollup@4.70.1)
+        version: 4.2.0(prettier@3.10.3)(rollup@4.70.1)
 
   hono:
     dependencies:
@@ -3289,8 +3289,8 @@ packages:
     peerDependencies:
       prettier: 2.x - 3.x
 
-  prettier@3.10.2:
-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -6804,11 +6804,11 @@ snapshots:
   prelude-ls@1.2.1:
     optional: true
 
-  prettier-plugin-ejs@1.0.4(prettier@3.10.2):
+  prettier-plugin-ejs@1.0.4(prettier@3.10.3):
     dependencies:
-      prettier: 3.10.2
+      prettier: 3.10.3
 
-  prettier@3.10.2: {}
+  prettier@3.10.3: {}
 
   pretty-hrtime@1.0.3: {}
 
@@ -7177,11 +7177,11 @@ snapshots:
       glob: 14.0.3
       package-json-from-dist: 1.0.1
 
-  rollup-plugin-prettier@4.2.0(prettier@3.10.2)(rollup@4.70.1):
+  rollup-plugin-prettier@4.2.0(prettier@3.10.3)(rollup@4.70.1):
     dependencies:
       diff: 9.0.0
       magic-string: 0.30.21
-      prettier: 3.10.2
+      prettier: 3.10.3
       rollup: 4.70.1
 
   rollup@4.70.1:
