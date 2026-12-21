@@ -44,7 +44,7 @@ const PageFooter: FC = async () => (
 		</div>
 
 		<div class="l-footer__ads">
-			<FooterAds />
+			<FooterAds heading="広告" googleFormat="autorelaxed" googleClient="ca-pub-3297715785193216" googleSlot="5374501322" />
 		</div>
 	</footer>
 );
