@@ -1,6 +1,6 @@
 {
 	"extends": "@w0s/tsconfig/node",
-	"include": ["src/**/*.ts", "src/views/**/*.tsx"],
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"compilerOptions": {
 		/* Modules */
 		"rootDir": "src",

@@ -4,7 +4,7 @@ import type { ListEntry } from '../../../@types/view.d.ts';
 import EntryMeta from './EntryMeta.tsx';
 
 const EntryList: FC<{ type: 'list' | 'category'; entries: ListEntry[] }> = async ({ type, entries }) => (
-	<ul class={`p-entry-list -${type}`}>
+	<ul class={['p-entry-list', `-${type}`].join(' ')}>
 		{entries.map(async (entry) => (
 			<li>
 				<div class="p-entry-list__item">

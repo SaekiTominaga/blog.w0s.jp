@@ -12,7 +12,7 @@ const Box: FC<PropsWithChildren<{ elementName: 'aside' | 'section'; id: string; 
 
 	return (
 		<Root class="c-box" aria-labelledby={id}>
-			<Heading level={headingLevel} className="c-box__hdg" id={id}>
+			<Heading className="c-box__hdg" id={id}>
 				{heading}
 			</Heading>
 
