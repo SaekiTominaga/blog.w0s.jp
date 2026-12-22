@@ -72,6 +72,12 @@ export default {
 			},
 		},
 	],
+	pretenders: [
+		{
+			selector: 'Table',
+			as: 'table',
+		},
+	],
 	overrideMode: 'merge',
 	overrides: {
 		'**/*.tsx': {

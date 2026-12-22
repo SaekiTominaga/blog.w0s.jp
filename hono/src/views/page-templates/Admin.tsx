@@ -5,8 +5,10 @@ import type { RequestQuery } from '../../validator/admin.ts';
 import FormControls from '../components/FormControls.tsx';
 import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
+import Heading from '../components/Heading.tsx';
 import FormResultMark from '../components/inline/FormResultMark.tsx';
 import Submit from '../components/inline/Submit.tsx';
+import Table from '../components/Table.tsx';
 import Title from '../components/Title.tsx';
 import ContentHeader from '../layouts/content/Header.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
@@ -64,9 +66,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 					</ContentHeader>
 					<ContentMain>
 						<section id="select">
-							<div class="p-hdg">
-								<h2>記事選択</h2>
-							</div>
+							<Heading headingLevel={2}>記事選択</Heading>
 
 							<FormErrors messages={selectValidates} />
 
@@ -105,9 +105,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						</section>
 
 						<section id="post">
-							<div class="p-hdg">
-								<h2>記事投稿</h2>
-							</div>
+							<Heading headingLevel={2}>記事投稿</Heading>
 
 							<form
 								action="/admin/post#post"
@@ -355,9 +353,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						</section>
 
 						<section id="media">
-							<div class="p-hdg">
-								<h2>メディア登録</h2>
-							</div>
+							<Heading headingLevel={2}>メディア登録</Heading>
 
 							<form method="post" enctype="multipart/form-data" class="c-stack" id="js-media-form">
 								<div class="p-form-grid">
@@ -416,9 +412,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						</section>
 
 						<section id="clear">
-							<div class="p-hdg">
-								<h2>キャッシュクリア</h2>
-							</div>
+							<Heading headingLevel={2}>キャッシュクリア</Heading>
 
 							<form method="post" class="c-stack" id="js-clear-form">
 								<FormControls type="submit">
@@ -432,11 +426,9 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						</section>
 
 						<section>
-							<div class="p-hdg">
-								<h2>独自構文</h2>
-							</div>
+							<Heading headingLevel={2}>独自構文</Heading>
 
-							<table class="p-table">
+							<Table>
 								<thead>
 									<tr>
 										<th scope="col">種類</th>
@@ -567,7 +559,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 										</td>
 									</tr>
 								</tbody>
-							</table>
+							</Table>
 						</section>
 
 						<dialog
