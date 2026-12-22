@@ -38,6 +38,30 @@ await test('type', async (t) => {
 	});
 });
 
+await test('size', async (t) => {
+	await t.test('checkbox', async () => {
+		assert.equal(
+			await render(
+				<FormControls type="checkbox" size="full">
+					<p></p>
+				</FormControls>,
+			),
+			'<div class="c-form-controls -checkbox -full"><p></p></div>',
+		);
+	});
+
+	await t.test('radiogroup', async () => {
+		assert.equal(
+			await render(
+				<FormControls type="radiogroup" size="full">
+					<li></li>
+				</FormControls>,
+			),
+			'<ul class="c-form-controls -full" role="radiogroup"><li></li></ul>',
+		);
+	});
+});
+
 await test('additional attributes', async () => {
 	assert.equal(
 		await render(

@@ -8,6 +8,7 @@ import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
 import Heading from '../components/Heading.tsx';
 import FormCheckbox from '../components/inline/FormCheckbox.tsx';
+import FormFile from '../components/inline/FormFile.tsx';
 import FormResultMark from '../components/inline/FormResultMark.tsx';
 import FormText from '../components/inline/FormText.tsx';
 import FormTextarea from '../components/inline/FormTextarea.tsx';
@@ -342,24 +343,16 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls>
-													<p>
-														<input
-															type="file"
-															class="c-input-file js-input-file-preview"
-															id="fc-media"
-															name="files"
-															accept="image/*,video/*"
-															required
-															multiple
-															data-preview="image-preview"
-														/>
-													</p>
-													<p>
-														<label class="c-label -check">
-															<input type="checkbox" name="overwrite" />
-															<span class="c-label__text">上書き許可</span>
-														</label>
-													</p>
+													<FormFile
+														name="files"
+														accept="image/*,video/*"
+														multiple={true}
+														required={true}
+														id="fc-media"
+														jsClass={['js-input-file-preview']}
+														data-preview="image-preview"
+													/>
+													<FormCheckbox label="上書き許可" name="overwrite" />
 												</FormControls>
 												<FormControls>
 													<ul class="p-image-preview">

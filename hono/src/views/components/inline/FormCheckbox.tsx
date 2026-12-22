@@ -6,7 +6,7 @@ const FormCheckbox: FC<{
 
 	/* <input> 要素独自の属性 */
 	name: string;
-	value: string;
+	value?: string;
 	checked?: boolean | undefined;
 
 	/* グローバル属性 */

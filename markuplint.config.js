@@ -82,6 +82,10 @@ export default {
 			as: 'input',
 		},
 		{
+			selector: 'FormFile',
+			as: 'input',
+		},
+		{
 			selector: 'FormText:not([label])',
 			as: 'input',
 		},
@@ -101,7 +105,7 @@ export default {
 					},
 				},
 				{
-					selector: 'FormCheckbox, FormText:not([label]), FormTextarea',
+					selector: 'FormCheckbox,FormFile, FormText:not([label]), FormTextarea',
 					rules: {
 						'require-accessible-name': false, // pretenders を設定していてもエラーになる
 					},
