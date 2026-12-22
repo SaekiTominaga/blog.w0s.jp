@@ -9,7 +9,6 @@ import EntryCategory from '../components/EntryCategory.tsx';
 import EntryMeta from '../components/EntryMeta.tsx';
 import EntryRelation from '../components/EntryRelation.tsx';
 import EntryTitle from '../components/EntryTitle.tsx';
-import LinkButton from '../components/inline/LinkButton.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
