@@ -1,6 +1,6 @@
 import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
-import type { NewlyEntry } from '../../../@types/view.js';
+import type { NewlyEntry } from '../../../@types/view.d.ts';
 import LinkBlockArrow from './LinkBlockArrow.tsx';
 
 const SidebarLinkEntry: FC<{ id: string; heading: string; nowEntryId: number | undefined; entries: NewlyEntry[] }> = async ({

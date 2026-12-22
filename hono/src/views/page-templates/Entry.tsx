@@ -4,7 +4,11 @@ import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { EntryCountOfCategory, ListEntry, NewlyEntry, StructuredData } from '../../../@types/view.d.ts';
 import BookItem from '../components/BookItem.tsx';
 import Box from '../components/Box.tsx';
+import EntryAction from '../components/EntryAction.tsx';
+import EntryCategory from '../components/EntryCategory.tsx';
 import EntryMeta from '../components/EntryMeta.tsx';
+import EntryRelation from '../components/EntryRelation.tsx';
+import EntryTitle from '../components/EntryTitle.tsx';
 import LinkButton from '../components/inline/LinkButton.tsx';
 import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
@@ -21,7 +25,7 @@ interface ElementParam {
 
 	categoryNames: string[];
 	categoryFileNames: string | undefined;
-	relations: ListEntry[];
+	relations: Omit<ListEntry, 'updatedAt'>[];
 
 	entryCountOfCategoryList: Map<string, EntryCountOfCategory[]>;
 	newlyEntries: NewlyEntry[];
@@ -87,7 +91,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						<article class="l-entry">
 							<header class="l-entry-header">
 								<div class="l-entry-header__title">
-									<h1 class="p-entry-title">{raw(structuredData.titleMarked)}</h1>
+									<EntryTitle>{raw(structuredData.titleMarked)}</EntryTitle>
 								</div>
 
 								<div class="l-entry-header__meta">
@@ -100,75 +104,17 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							<footer class="l-entry-footer">
 								{categoryNames.length > 0 ? (
 									<div class="l-entry-footer__category">
-										<section class="p-entry-category">
-											<h2 class="p-entry-category__hdg">カテゴリー</h2>
-
-											<ul class="p-entry-category__list">
-												{categoryNames.map(async (categoryName) => (
-													<li>
-														<a href={`/category/${encodeURI(categoryName)}`} rel="tag">
-															{categoryName}
-														</a>
-													</li>
-												))}
-											</ul>
-										</section>
+										<EntryCategory heading="カテゴリー" categories={categoryNames} />
 									</div>
 								) : undefined}
 
 								<div class="l-entry-footer__action">
-									<section class="p-entry-action">
-										<p>
-											<LinkButton type="feed" linkHref="/feed" linkType="application/atom+xml" iconFilename="feed.svg">
-												新着フィード
-											</LinkButton>
-										</p>
-										<p>
-											<LinkButton
-												type="github"
-												linkHref="https://github.com/SaekiTominaga/blog.w0s.jp/issues/new/choose"
-												linkRel={['external']}
-												iconFilename="github.svg"
-											>
-												コメント <small>(Issue)</small>
-											</LinkButton>
-										</p>
-									</section>
+									<EntryAction />
 								</div>
 
 								{relations.length > 0 ? (
 									<div class="l-entry-footer__relation">
-										<section class="p-entry-relation">
-											<h2 class="p-entry-relation__hdg">関連記事</h2>
-
-											<ul class="p-entry-relation__list">
-												{relations.map(async (relation) => (
-													<li>
-														<div class="p-entry-relation-item">
-															<a href={String(relation.id)}>
-																<span class="p-entry-relation-item__thumb">
-																	{relation.image !== undefined ? (
-																		<img
-																			src={relation.image.src1x}
-																			srcset={relation.image.src2x !== undefined ? `${relation.image.src2x} 2x` : undefined}
-																			alt=""
-																			width={relation.image.width}
-																			height={relation.image.height}
-																		/>
-																	) : (
-																		<img src="/image/noimage.svg" alt="" width="180" height="120" />
-																	)}
-																</span>
-																<span class="p-entry-relation-item__title">{raw(relation.title)}</span>
-															</a>
-															<div class="p-entry-relation-item__meta">
-																<time datetime={relation.registedAt.format('YYYY-MM-DDTHH:mm:ssZ')}>{relation.registedAt.format('YYYY年M月D日')}</time>
-															</div>
-														</div>
-													</li>
-												))}
-											</ul>
-										</section>
+										<EntryRelation heading="関連記事" relations={relations} />
 									</div>
 								) : undefined}
 							</footer>

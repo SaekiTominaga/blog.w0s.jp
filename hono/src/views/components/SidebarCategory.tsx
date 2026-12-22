@@ -1,5 +1,5 @@
 import type { FC } from 'hono/jsx';
-import type { EntryCountOfCategory } from '../../../@types/view.js';
+import type { EntryCountOfCategory } from '../../../@types/view.d.ts';
 import EntryCount from './inline/EntryCount.tsx';
 import LinkBlockArrow from './LinkBlockArrow.tsx';
 

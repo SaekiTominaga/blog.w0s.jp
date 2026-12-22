@@ -56,7 +56,7 @@ export const entryApp = new Hono<{ Variables: Variables }>().get('/:entryId{[1-9
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	const relations = relationDataListDto.map((relationData): ListEntry => ({
+	const relations = relationDataListDto.map((relationData): Omit<ListEntry, 'updatedAt'> => ({
 		id: relationData.id,
 		title: new MarkdownTitle(relationData.title).mark(),
 		image: getThumbImage(

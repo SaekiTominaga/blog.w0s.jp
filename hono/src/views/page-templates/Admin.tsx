@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
-import type { Category, ProcessResult, RegistEntry } from '../../../@types/view.js';
+import type { Category, ProcessResult, RegistEntry } from '../../../@types/view.d.ts';
 import type { RequestQuery } from '../../validator/admin.ts';
 import FormControls from '../components/FormControls.tsx';
 import FormErrors from '../components/FormErrors.tsx';
