@@ -18,12 +18,6 @@ export default {
 	},
 	nodeRules: [
 		{
-			selector: '[id], ins.adsbygoogle',
-			rules: {
-				'no-empty-palpable-content': false,
-			},
-		},
-		{
 			selector: 'img',
 			rules: {
 				'require-attr': ['width', 'height'],
@@ -42,21 +36,22 @@ export default {
 			},
 		},
 		{
-			selector: '.p-post-preview__messages',
+			selector: '.l-entry-body',
 			rules: {
-				'require-owned-elements': false,
+				'no-empty-palpable-content': false,
 			},
 		},
 		{
-			selector: '.entry-list-description',
+			/* Customizable Select */
+			selector: '.c-search__engine',
 			rules: {
-				'require-element': false,
+				'permitted-contents': false,
 			},
 		},
 		{
-			selector: '.entry-table',
+			selector: '.adsbygoogle',
 			rules: {
-				'require-element': ['thead'],
+				'no-empty-palpable-content': false,
 			},
 		},
 	],
@@ -66,7 +61,6 @@ export default {
 			inheritance: true,
 			rules: {
 				'class-naming': false,
-				'no-empty-palpable-content': false,
 			},
 		},
 		{
@@ -81,9 +75,6 @@ export default {
 	overrideMode: 'merge',
 	overrides: {
 		'**/*.tsx': {
-			rules: {
-				'no-empty-palpable-content': false,
-			},
 			nodeRules: [
 				{
 					selector: 'title',
@@ -93,19 +84,14 @@ export default {
 				},
 			],
 		},
-		'.html/**/*.html': {
+		'./hono/src/views/components/**/*.tsx': {
 			rules: {
-				'permitted-contents': false, // Customizable Select
+				'no-empty-palpable-content': false,
 			},
 		},
-		'template/4xx.html': {
+		'./hono/src/views/layouts/**/*.tsx': {
 			rules: {
-				'permitted-contents': false, // Customizable Select
-			},
-		},
-		'template/404.html': {
-			rules: {
-				'permitted-contents': false, // Customizable Select
+				'no-empty-palpable-content': false,
 			},
 		},
 	},
