@@ -3,10 +3,14 @@ import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { Category, ProcessResult, RegistEntry } from '../../../@types/view.d.ts';
 import type { RequestQuery } from '../../validator/admin.ts';
 import FormControls from '../components/FormControls.tsx';
+import FormEntrySummary from '../components/FormEntrySummary.tsx';
 import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
 import Heading from '../components/Heading.tsx';
+import FormCheckbox from '../components/inline/FormCheckbox.tsx';
 import FormResultMark from '../components/inline/FormResultMark.tsx';
+import FormText from '../components/inline/FormText.tsx';
+import FormTextarea from '../components/inline/FormTextarea.tsx';
 import Submit from '../components/inline/Submit.tsx';
 import Table from '../components/Table.tsx';
 import Title from '../components/Title.tsx';
@@ -73,34 +77,25 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							<form action="/admin/#select" class="c-stack">
 								<FormControls>
 									<p>
-										<label class="c-label -input">
-											<span class="c-label__text">記事 ID</span>
-											<input
-												type="number"
-												class="c-input js-entry-summary"
-												id="fc-idselect"
-												name="id"
-												value={requestQuery?.id ?? latestId}
-												min="1"
-												max={latestId}
-												required
-												data-size="3"
-												data-output="js-idselect-entry"
-											/>
-										</label>
+										<FormText
+											name="social-tag"
+											type="number"
+											value={String(requestQuery?.id ?? latestId)}
+											min={1}
+											max={latestId}
+											required={true}
+											label="記事 ID"
+											jsClass={['js-entry-summary']}
+											data-size="3"
+											data-output="js-idselect-entry"
+										/>
 									</p>
 									<p>
 										<Submit>選択</Submit>
 									</p>
 								</FormControls>
 
-								<ul class="p-form-entry-summary" hidden>
-									<template id="js-idselect-entry">
-										<li>
-											<a class="js-anchor"></a>（<span class="js-registed"></span>）
-										</li>
-									</template>
-								</ul>
+								<FormEntrySummary templateId="js-idselect-entry" />
 							</form>
 						</section>
 
@@ -130,8 +125,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<FormControls>
-													<input class="c-input -full js-convert-trim" name="title" value={entryData?.title} id="fc-title" required />
+												<FormControls size="full">
+													<FormText name="title" value={entryData?.title} id="fc-title" required={true} jsClass={['js-convert-trim']} />
 												</FormControls>
 											</div>
 										</fieldset>
@@ -144,8 +139,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<FormControls>
-													<input class="c-input -full js-convert-trim" name="description" value={entryData?.description} id="fc-description" />
+												<FormControls size="full">
+													<FormText name="description" value={entryData?.description} id="fc-description" jsClass={['js-convert-trim']} />
 												</FormControls>
 											</div>
 										</fieldset>
@@ -158,10 +153,10 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</label>
 											</legend>
 											<div class="p-form-grid__contents">
-												<FormControls>
-													<textarea class="c-textarea js-convert-trim" name="message" id="fc-message" required style="--_block-size: 10lh">
+												<FormControls size="full">
+													<FormTextarea name="message" required={true} rows={10} id="fc-message" jsClass={['js-convert-trim']}>
 														{entryData?.message}
-													</textarea>
+													</FormTextarea>
 												</FormControls>
 												<div class="p-post-preview">
 													<ul class="p-post-preview__messages" lang="en">
@@ -201,10 +196,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												{[...categoryMaster].map(async ([_categoryGroupName, categories]) => (
 													<FormControls type="checkbox">
 														{categories.map(async (category) => (
-															<label class="c-label -check">
-																<input type="checkbox" name="category" value={category.id} checked={entryData?.categoryIds?.includes(category.id)} />
-																<span class="c-label__text">{category.name}</span>
-															</label>
+															<FormCheckbox label={category.name} name="category" value={category.id} checked={entryData?.categoryIds?.includes(category.id)} />
 														))}
 													</FormControls>
 												))}
@@ -233,12 +225,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												</FormControls>
 
 												<FormControls>
-													<label>
-														幅 <input class="c-input" type="number" name="image-width" min="1" readonly id="fc-image-width" data-size="4" />
-													</label>
-													<label>
-														高さ <input class="c-input" type="number" name="image-height" min="1" readonly id="fc-image-height" data-size="4" />
-													</label>
+													<FormText type="number" name="image-width" value="" min={1} readonly={true} label="幅" id="fc-image-width" data-size="4" />
+													<FormText type="number" name="image-height" value="" min={1} readonly={true} label="高さ" id="fc-image-height" data-size="4" />
 												</FormControls>
 											</div>
 										</fieldset>
@@ -252,28 +240,20 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls>
-													<span>
-														<input
-															id="fc-relation"
-															class="c-input js-convert-trim js-entry-summary-load"
-															name="relation"
-															value={entryData?.relationIds?.join(',')}
-															pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*"
-															title="記事 ID のカンマ区切り"
-															data-size="20"
-															data-output="js-relation-entry"
-														/>
-														<small>（カンマ区切り）</small>
-													</span>
+													<FormText
+														name="relation"
+														value={entryData?.relationIds?.join(',')}
+														pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*"
+														title="記事 ID のカンマ区切り"
+														note="カンマ区切り"
+														id="fc-relation"
+														jsClass={['js-convert-trim', 'js-entry-summary-load']}
+														data-size="20"
+														data-output="js-relation-entry"
+													/>
 												</FormControls>
 
-												<ul class="p-form-entry-summary" hidden>
-													<template id="js-relation-entry">
-														<li>
-															<a class="js-anchor"></a>（<span class="js-registed"></span>）
-														</li>
-													</template>
-												</ul>
+												<FormEntrySummary templateId="js-relation-entry" />
 											</div>
 										</fieldset>
 									</div>
@@ -282,10 +262,14 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											<legend class="p-form-grid__legend">公開</legend>
 											<div class="p-form-grid__contents">
 												<FormControls>
-													<label class="c-label -check">
-														<input type="checkbox" name="public" value="1" class="js-disabled-control" data-targets="fc-external" checked={entryData?.public} />
-														<span class="c-label__text">公開状態</span>
-													</label>
+													<FormCheckbox
+														label="公開状態"
+														name="public"
+														value="1"
+														checked={entryData?.public}
+														jsClass={['js-disabled-control']}
+														data-targets="fc-external"
+													/>
 												</FormControls>
 											</div>
 										</fieldset>
@@ -296,10 +280,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												<legend class="p-form-grid__legend">更新時の処理</legend>
 												<div class="p-form-grid__contents">
 													<FormControls>
-														<label class="c-label -check">
-															<input type="checkbox" name="timestamp" value="1" checked={entryData?.timestampUpdate} />
-															<span class="c-label__text">更新日時を変更</span>
-														</label>
+														<FormCheckbox label="更新日時を変更" name="timestamp" value="1" checked={entryData?.timestampUpdate} />
 													</FormControls>
 												</div>
 											</fieldset>
@@ -310,33 +291,28 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												<legend class="p-form-grid__legend">外部サービス</legend>
 												<div class="p-form-grid__contents">
 													<FormControls>
-														<label class="c-label -check">
-															<input
-																type="checkbox"
-																name="social"
-																value="1"
-																checked={entryData?.social}
-																class="js-disabled-control"
-																data-targets="fc-social-tag"
-															/>
-															<span class="c-label__text">ソーシャルサービスへ投稿</span>
-														</label>
+														<FormCheckbox
+															label="ソーシャルサービスへ投稿"
+															name="social"
+															value="1"
+															checked={entryData?.social}
+															jsClass={['js-disabled-control']}
+															data-targets="fc-social-tag"
+														/>
 													</FormControls>
 													<FormControls>
-														<label class="c-label -input">
-															<span class="c-label__text">ハッシュタグ</span>
-															<input
-																id="fc-social-tag"
-																class="c-input js-convert-trim"
-																name="social-tag"
-																value={entryData?.socialTags?.join(',')}
-																pattern="#[^ ]+(, ?#[^ ]+)*"
-																title="ハッシュタグのカンマ区切り"
-																disabled
-																data-size="20"
-															/>
-															<small>（カンマ区切り）</small>
-														</label>
+														<FormText
+															name="social-tag"
+															value={entryData?.socialTags?.join(',')}
+															disabled={true}
+															pattern="#[^ ]+(, ?#[^ ]+)*"
+															title="ハッシュタグのカンマ区切り"
+															label="ハッシュタグ"
+															note="カンマ区切り"
+															id="fc-social-tag"
+															jsClass={['js-convert-trim']}
+															data-size="20"
+														/>
 													</FormControls>
 												</div>
 											</fieldset>

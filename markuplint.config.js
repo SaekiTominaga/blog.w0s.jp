@@ -77,6 +77,18 @@ export default {
 			selector: 'Table',
 			as: 'table',
 		},
+		{
+			selector: 'FormCheckbox',
+			as: 'input',
+		},
+		{
+			selector: 'FormText:not([label])',
+			as: 'input',
+		},
+		{
+			selector: 'FormTextarea',
+			as: 'textarea',
+		},
 	],
 	overrideMode: 'merge',
 	overrides: {
@@ -86,6 +98,12 @@ export default {
 					selector: 'title',
 					rules: {
 						'permitted-contents': false, // 変数を使用すると「必要以上のコンテンツがあります。必要な要素数の最大は1です」のエラーになる
+					},
+				},
+				{
+					selector: 'FormCheckbox, FormText:not([label]), FormTextarea',
+					rules: {
+						'require-accessible-name': false, // pretenders を設定していてもエラーになる
 					},
 				},
 			],

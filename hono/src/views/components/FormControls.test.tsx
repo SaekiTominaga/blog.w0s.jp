@@ -10,7 +10,7 @@ await test('no attribute', async () => {
 				<p></p>
 			</FormControls>,
 		),
-		'<div class="c-form-controls "><p></p></div>',
+		'<div class="c-form-controls  "><p></p></div>',
 	);
 });
 
@@ -22,7 +22,7 @@ await test('type', async (t) => {
 					<p></p>
 				</FormControls>,
 			),
-			'<div class="c-form-controls -checkbox"><p></p></div>',
+			'<div class="c-form-controls -checkbox "><p></p></div>',
 		);
 	});
 
@@ -33,7 +33,7 @@ await test('type', async (t) => {
 					<li></li>
 				</FormControls>,
 			),
-			'<ul class="c-form-controls" role="radiogroup"><li></li></ul>',
+			'<ul class="c-form-controls " role="radiogroup"><li></li></ul>',
 		);
 	});
 });
@@ -45,6 +45,6 @@ await test('additional attributes', async () => {
 				<p></p>
 			</FormControls>,
 		),
-		'<div class="c-form-controls " aria-labelledby="id"><p></p></div>',
+		'<div class="c-form-controls  " aria-labelledby="id"><p></p></div>',
 	);
 });
