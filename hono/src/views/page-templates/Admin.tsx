@@ -17,6 +17,7 @@ import FormResultMark from '../components/inline/FormResultMark.tsx';
 import FormText from '../components/inline/FormText.tsx';
 import FormTextarea from '../components/inline/FormTextarea.tsx';
 import Submit from '../components/inline/Submit.tsx';
+import MarkdownPreview from '../components/MarkdownPreview.tsx';
 import PostSelectImage from '../components/PostSelectImage.tsx';
 import Table from '../components/Table.tsx';
 import Title from '../components/Title.tsx';
@@ -139,34 +140,8 @@ const Page: FC<Readonly<ElementParam>> = async ({
 												{entryData?.message}
 											</FormTextarea>
 										</FormControls>
-										<div class="p-post-preview">
-											<ul class="p-post-preview__messages" lang="en">
-												<template id="js-markdown-messages">
-													<li>
-														<span>
-															<FormResultMark type="info" jsClass="js-info" />
-															<FormResultMark type="warning" jsClass="js-warning" />
-														</span>
-														<span>
-															<span class="js-line"></span>:<span class="js-column"></span>
-														</span>
-														<span>
-															<span class="js-reason"></span>
-														</span>
-														<span>
-															<a class="js-rule-id"></a>
-														</span>
-													</li>
-												</template>
-											</ul>
-											<div class="p-post-preview__preview">
-												<article aria-label="本文プレビュー" class="l-entry">
-													<template id="js-preview">
-														<div class="l-entry-body"></div>
-													</template>
-												</article>
-											</div>
-										</div>
+
+										<MarkdownPreview previewLabel="本文プレビュー" />
 									</FormGridItem>
 									<FormGridItem caption="カテゴリ">
 										{[...categoryMaster].map(async ([_categoryGroupName, categories]) => (

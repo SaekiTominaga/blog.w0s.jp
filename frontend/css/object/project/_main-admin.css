@@ -2,17 +2,21 @@
  *   記事投稿
  * ============================== */
 
-/* ===== プレビュー ===== */
-.p-post-preview {
-	& > * {
-		margin-block-start: 0.5em;
-	}
+/* ===== Markdown プレビュー ===== */
+.p-markdown-preview {
+	display: block grid;
+	gap: 0.5em;
 }
 
-.p-post-preview__messages {
+.p-markdown-preview__messages {
 	display: block grid;
 	grid-template-columns: auto auto 1fr auto;
+	margin: 1px;
 	inline-size: fit-content;
+
+	&:has(> :only-child) {
+		display: none;
+	}
 
 	& > li {
 		display: block grid;
@@ -37,7 +41,7 @@
 	}
 }
 
-.p-post-preview__preview {
+.p-markdown-preview__preview {
 	border: 1px solid var(--border-color-dark);
 	max-block-size: 75dvb;
 	overflow-y: scroll;
