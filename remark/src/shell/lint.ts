@@ -1,7 +1,7 @@
 import { parseArgs } from 'node:util';
 import { env } from '@w0s/env-value-type';
-import Markdown from '../Markdown.ts';
 import Dao from '../db/Entry.ts';
+import Markdown from '../Markdown.ts';
 
 /**
  * Markdown の構文チェック

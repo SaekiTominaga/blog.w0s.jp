@@ -1,6 +1,6 @@
+import { jsToSQLiteComparison, sqliteToJS } from '@w0s/sqlite-utility';
 import SQLite from 'better-sqlite3';
 import { Kysely, SqliteDialect, sql } from 'kysely';
-import { jsToSQLiteComparison, sqliteToJS } from '@w0s/sqlite-utility';
 import type { DB } from '../../../@types/dbBlog.d.ts';
 
 /**

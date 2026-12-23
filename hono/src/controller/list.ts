@@ -1,8 +1,10 @@
+import { env } from '@w0s/env-value-type';
 import dayjs from 'dayjs';
-import ejs from 'ejs';
 import { type Context, Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
-import { env } from '@w0s/env-value-type';
+// oxlint-disable-next-line import/extensions
+import MarkdownTitle from '../../../remark/dist/Title.js';
+import type { ListEntry } from '../../@types/view.d.ts';
 import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
 import configList from '../config/list.ts';
@@ -11,9 +13,7 @@ import { getThumbImage } from '../util/image.ts';
 import { createCache, readCache } from '../util/rendering.ts';
 import Sidebar from '../util/Sidebar.ts';
 import { param as validatorParam } from '../validator/list.ts';
-import type { Entry } from '../../@types/view.d.ts';
-// oxlint-disable-next-line import/extensions
-import MarkdownTitle from '../../../remark/dist/Title.js';
+import { getElement } from '../views/page-templates/List.tsx';
 
 /* ===== 記事リスト ===== */
 
@@ -48,7 +48,7 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 		sidebar.getNewlyEntries(configHono.sidebar.newly.maximumNumber),
 	]);
 
-	const entries = entriesDto.map((entryDto): Entry => ({
+	const entries = entriesDto.map((entryDto): ListEntry => ({
 		id: entryDto.id,
 		title: new MarkdownTitle(entryDto.title).mark(),
 		image: getThumbImage(
@@ -65,20 +65,17 @@ const commonProcess = async (context: Context<{ Variables: Variables }>, page = 
 
 	const totalPage = Math.ceil(entryCount / configList.maximum);
 
-	/* HTML 生成 */
-	const htmlData = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${configList.template}`, {
-		pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
-		page: page,
-		totalPage: totalPage,
-		entries: entries,
-		entryCountOfCategoryList: entryCountOfCategoryList,
-		newlyEntries: newlyEntries,
-	});
-
 	/* キャッシュファイル出力、レンダリング */
 	return createCache(context, {
 		path: htmlFilePath,
-		data: htmlData,
+		element: getElement({
+			pagePathAbsoluteUrl: req.path, // U+002F (/) から始まるパス絶対 URL
+			page: page,
+			totalPage: totalPage,
+			entries: entries,
+			entryCountOfCategoryList: entryCountOfCategoryList,
+			newlyEntries: newlyEntries,
+		}),
 	});
 };
 

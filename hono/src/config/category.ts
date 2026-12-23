@@ -4,7 +4,6 @@ export default {
 		maxWidth: 180,
 		maxHeight: 120,
 	},
-	template: 'category.ejs',
 	html: {
 		directory: 'category',
 	},

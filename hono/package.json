@@ -8,7 +8,7 @@
 		"prebuild": "rimraf dist tsconfig.tsbuildinfo",
 		"build": "tsc",
 		"pretest": "pnpm -F frontend -F remark build",
-		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.node-test --test \"src/**/*.test.ts\""
+		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.node-test --import=tsx --test \"src/**/*.test.{ts,tsx}\""
 	},
 	"dependencies": {
 		"@hono/node-server": "=2.1.11",

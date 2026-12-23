@@ -2,15 +2,28 @@
  *   記事投稿
  * ============================== */
 
-/* ===== プレビュー ===== */
-.p-post-preview {
-	& > * {
-		margin-block-start: 0.5em;
-	}
+/* ===== Markdown プレビュー ===== */
+.p-markdown-preview {
+	display: block grid;
+	gap: 0.5em;
 }
 
-.p-post-preview__messages {
-	& tr {
+.p-markdown-preview__messages {
+	display: block grid;
+	grid-template-columns: auto auto 1fr auto;
+	margin: 1px;
+	inline-size: fit-content;
+
+	&:has(> :only-child) {
+		display: none;
+	}
+
+	& > li {
+		display: block grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
+		margin: -0.5px;
+
 		&:has(.c-form-result-mark.-info:not([hidden])) {
 			background-color: var(--bgcolor-light);
 		}
@@ -18,17 +31,17 @@
 		&:has(.c-form-result-mark.-warning:not([hidden])) {
 			background-color: var(--bgcolor-lightred);
 		}
-	}
 
-	& th,
-	& td {
-		border: 1px solid var(--border-color-dark);
-		padding-block: 0.125em;
-		padding-inline: 0.5em;
+		& > * {
+			margin: -0.5px;
+			border: 1px solid var(--border-color-dark);
+			padding-block: 0.125em;
+			padding-inline: 0.5em;
+		}
 	}
 }
 
-.p-post-preview__preview {
+.p-markdown-preview__preview {
 	border: 1px solid var(--border-color-dark);
 	max-block-size: 75dvb;
 	overflow-y: scroll;
@@ -80,10 +93,6 @@
 	display: block grid;
 	grid-area: meta;
 	gap: 0.25em;
-
-	& input {
-		all: unset;
-	}
 
 	& code {
 		background-color: unset;

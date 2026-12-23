@@ -32,7 +32,7 @@ jobs:
         run: pnpm i --frozen-lockfile
 
       - name: Check formatting
-        run: pnpm exec prettier . -c
+        run: pnpx oxfmt --check
 
       - name: Run build
         run: pnpm -F remark build

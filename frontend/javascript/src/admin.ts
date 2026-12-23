@@ -9,8 +9,8 @@ import messageImage from './post/messageImage.ts';
 import messageTitle from './post/messageTitle.ts';
 import preview from './post/preview.ts';
 import reportJsError from './util/reportJsError.ts';
-import trustedTypes from './util/trustedTypes.ts';
 import { clear as templateClear, update as updateTemplate } from './util/template.ts';
+import trustedTypes from './util/trustedTypes.ts';
 
 if ('reportError' in globalThis) {
 	/* JS エラーレポート */

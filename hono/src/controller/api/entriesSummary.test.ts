@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import app from '../../app.ts';
 import type { EntriesSummary } from '../../../../@types/api.d.ts';
+import app from '../../app.ts';
 
 await test('validator', async (t) => {
 	await t.test('no paramater', async () => {

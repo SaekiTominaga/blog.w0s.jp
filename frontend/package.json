@@ -13,7 +13,7 @@
 		"build:css": "postcss \"css/*.css\" --base css -d ../public/style",
 		"build:js": "rollup -c --environment build:production",
 		"build:static": "node build/src/static.ts -s static -d ../public --svgoConfig svgo.config.js",
-		"postbuild": "prettier --config ../.prettierrc.mjs -w \"../public/style/*.css\" && brotli-cli compress -g \"../public/.well-known/*.json\" \"../public/script/*.{js,mjs}\" \"../public/style/*.css\" \"../public/image/**/*.svg\" \"../public/*.svg\" \"../public/favicon.ico\" -m text",
+		"postbuild": "cd ../public && oxfmt --no-ignore script .well-known script style && brotli-cli compress -g \".well-known/*.json\" \"script/*.{js,mjs}\" \"style/*.css\" \"image/**/*.svg\" \"*.svg\" \"favicon.ico\" -m text",
 		"test": "node --experimental-test-coverage --experimental-test-module-mocks --test \"javascript/src/**/*.test.ts\""
 	},
 	"dependencies": {
@@ -51,8 +51,7 @@
 		"postcss-discard-empty": "=9.0.8",
 		"postcss-import": "=17.0.1",
 		"postcss-nesting": "=14.0.3",
-		"rollup": "=4.70.1",
-		"rollup-plugin-prettier": "=4.2.0"
+		"rollup": "=4.70.1"
 	},
 	"packageManager": "pnpm@12.16.1"
 }

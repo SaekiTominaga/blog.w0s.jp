@@ -1,0 +1,199 @@
+import { raw } from 'hono/html';
+import type { FC } from 'hono/jsx';
+import type { JSX } from 'hono/jsx/jsx-runtime';
+import type { EntryCountOfCategory, ListEntry, NewlyEntry, StructuredData } from '../../../@types/view.d.ts';
+import BookItem from '../components/BookItem.tsx';
+import Box from '../components/Box.tsx';
+import EntryAction from '../components/EntryAction.tsx';
+import EntryCategory from '../components/EntryCategory.tsx';
+import EntryMeta from '../components/EntryMeta.tsx';
+import EntryRelation from '../components/EntryRelation.tsx';
+import EntryTitle from '../components/EntryTitle.tsx';
+import ContentMain from '../layouts/content/Main.tsx';
+import PageFooter from '../layouts/page/Footer.tsx';
+import PageHeader from '../layouts/page/Header.tsx';
+import PageSidebar from '../layouts/page/Sidebar.tsx';
+
+interface ElementParam {
+	pagePathAbsoluteUrl: string; // U+002F (/) から始まるパス絶対 URL
+	entryId: number;
+	structuredData: StructuredData;
+	jsonLd: object;
+
+	message: string;
+
+	categoryNames: string[];
+	categoryFileNames: string | undefined;
+	relations: Omit<ListEntry, 'updatedAt'>[];
+
+	entryCountOfCategoryList: Map<string, EntryCountOfCategory[]>;
+	newlyEntries: NewlyEntry[];
+}
+
+const Page: FC<Readonly<ElementParam>> = async ({
+	pagePathAbsoluteUrl,
+	entryId,
+	structuredData,
+	jsonLd,
+	message,
+	categoryNames,
+	categoryFileNames,
+	relations,
+	entryCountOfCategoryList,
+	newlyEntries,
+}) => (
+	<html lang="ja">
+		<head>
+			<meta name="viewport" content="width=device-width,initial-scale=1" />
+			<meta name="text-scale" content="scale" />
+
+			<title>{structuredData.title}</title>
+
+			<link rel="stylesheet" href="/style/blog.css" />
+			<link rel="stylesheet" href="/style/layout_full.css" title="通常表示" />
+			<link rel="alternate stylesheet" href="/style/layout_reader.css" title="リーダー表示" />
+			<link rel="stylesheet" href="/style/layout_reader.css" media="print" />
+
+			<link rel="alternate" href="/feed" type="application/atom+xml" title="「富永日記帳」の新着フィード" />
+
+			<script src="/script/blog.mjs" type="module"></script>
+			<script src="https://analytics.w0s.jp/matomo.js" async></script>
+			<script src="/script/analytics.js" defer></script>
+
+			<script type="application/ld+json">{raw(JSON.stringify(jsonLd, undefined, '\t'))}</script>
+
+			{structuredData.description !== undefined ? <meta name="description" content={structuredData.description} /> : undefined}
+			{structuredData.image !== undefined ? (
+				<>
+					<meta property="og:title" content={structuredData.title} />
+					<meta property="og:type" content="article" />
+					<meta property="og:image" content={structuredData.image.url.toString()} />
+					{structuredData.image.width !== undefined && structuredData.image.height !== undefined ? (
+						<>
+							<meta property="og:image:width" content={String(structuredData.image.width)} />
+							<meta property="og:image:height" content={String(structuredData.image.height)} />
+						</>
+					) : undefined}
+					<meta property="og:url" content={`https://blog.w0s.jp/entry/${entryId}`} />
+					<meta property="og:locale" content="ja_JP" />
+					<meta property="og:site_name" content="富永日記帳" />
+					{structuredData.description !== undefined ? <meta property="og:description" content={structuredData.description} /> : undefined}
+				</>
+			) : undefined}
+		</head>
+		<body>
+			<div class="l-page">
+				<PageHeader pagePathAbsoluteUrl={pagePathAbsoluteUrl} />
+
+				<main id="content" class="l-content">
+					<ContentMain>
+						<article class="l-entry">
+							<header class="l-entry-header">
+								<div class="l-entry-header__title">
+									<EntryTitle>{raw(structuredData.titleMarked)}</EntryTitle>
+								</div>
+
+								<div class="l-entry-header__meta">
+									<EntryMeta registedAt={structuredData.datePublished} updatedAt={structuredData.dateModified} />
+								</div>
+							</header>
+
+							<div class="l-entry-body">{raw(message)}</div>
+
+							<footer class="l-entry-footer">
+								{categoryNames.length > 0 ? (
+									<div class="l-entry-footer__category">
+										<EntryCategory heading="カテゴリー" categories={categoryNames} />
+									</div>
+								) : undefined}
+
+								<div class="l-entry-footer__action">
+									<EntryAction />
+								</div>
+
+								{relations.length > 0 ? (
+									<div class="l-entry-footer__relation">
+										<EntryRelation heading="関連記事" relations={relations} />
+									</div>
+								) : undefined}
+							</footer>
+						</article>
+					</ContentMain>
+				</main>
+
+				<PageSidebar entryId={entryId} entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
+
+				{categoryFileNames === 'railway' ? (
+					<div id="cm" class="l-cm">
+						<Box elementName="aside" id="landmark-cm-label" heading="著書の紹介" headingLevel={2}>
+							<div class="c-grid -wide">
+								<div class="c-grid__item">
+									<BookItem
+										id="cm-9000"
+										title="私鉄車両ディテールガイド　東急9000系・1000系・2000系"
+										summary="イカロス・ムック、2025年11月発売"
+										details="東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。"
+										linkUrl={new URL('https://www.amazon.co.jp/dp/4802216769?tag=w0s.jp-22&amp;linkCode=ogi&amp;th=1&amp;psc=1')}
+										imageSrc="https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg"
+										imageSrc2x="https://m.media-amazon.com/images/I/811MJUZeFoL._SL320_.jpg"
+										imageAlt="表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真"
+										imageWidth={115}
+										imageHeight={160}
+									/>
+								</div>
+								<div class="c-grid__item">
+									<BookItem
+										id="cm-tamagawa"
+										title="公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両"
+										summary="自費出版、2024年12月発売"
+										details="資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。"
+										linkUrl={new URL('https://w0s.jp/tokyu/book/tamagawa1067')}
+										imageSrc="/image/book/tamagawa1067_cover.jpg@d=160x160;q=60.avif"
+										imageSrc2x="/image/book/tamagawa1067_cover.jpg@d=320x320;q=30.avif"
+										imageAlt="表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ"
+										imageWidth={112}
+										imageHeight={160}
+									/>
+								</div>
+								<div class="c-grid__item">
+									<BookItem
+										id="cm-7700"
+										title="東急7700系形態分類"
+										summary="自費出版、2019年8月発売"
+										details="池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。"
+										linkUrl={new URL('https://w0s.jp/tokyu/book/7700')}
+										imageSrc="/image/book/7700_cover.jpg@d=160x160;q=60.avif"
+										imageSrc2x="/image/book/7700_cover.jpg@d=320x320;q=30.avif"
+										imageAlt="表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる"
+										imageWidth={114}
+										imageHeight={160}
+									/>
+								</div>
+							</div>
+						</Box>
+					</div>
+				) : undefined}
+
+				<PageFooter />
+			</div>
+		</body>
+	</html>
+);
+
+const getElement = (params: Readonly<ElementParam>): JSX.Element => (
+	<Page
+		pagePathAbsoluteUrl={params.pagePathAbsoluteUrl}
+		entryId={params.entryId}
+		structuredData={params.structuredData}
+		jsonLd={params.jsonLd}
+		message={params.message}
+		categoryNames={params.categoryNames}
+		categoryFileNames={params.categoryFileNames}
+		relations={params.relations}
+		entryCountOfCategoryList={params.entryCountOfCategoryList}
+		newlyEntries={params.newlyEntries}
+	/>
+);
+
+export default Page;
+export { getElement };

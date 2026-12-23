@@ -1,10 +1,43 @@
 import fs from 'node:fs';
 import type { Context } from 'hono';
-import { format, resolveConfig } from 'prettier';
+import type { JSX } from 'hono/jsx/jsx-runtime';
+import { format } from 'oxfmt';
 import type { Variables } from '../app.ts';
 import configHono from '../config/hono.ts';
 import { brotliCompressText } from './compress.ts';
 import { type CompressionCoding, getCsp, getEntityTagWeak, supportCompressionEncoding } from './httpHeader.ts';
+
+/**
+ * HTML を整形する
+ *
+ * @param context - Hono Context
+ * @param html - HTML
+ * @param html.path - ファイルパス
+ * @param html.element - ページ全体の HTML 要素
+ *
+ * @returns レスポンス
+ */
+const htmlFormat = async (
+	context: Context<{ Variables: Variables }>,
+	html: Readonly<{
+		path: string;
+		element: JSX.Element;
+	}>,
+): Promise<string> => {
+	const logger = context.get('logger');
+
+	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
+
+	const { code, errors } = await format(html.path, data, {
+		printWidth: 320,
+		useTabs: true,
+	});
+	if (errors.length > 0) {
+		logger.warn(errors.map((error) => `[${error.severity}] ${error.message.trim()}`));
+	}
+
+	return code;
+};
 
 /**
  * 条件付きリクエストを検証する
@@ -111,40 +144,12 @@ const readCache = async (context: Context<{ Variables: Variables }>, htmlPath: s
 };
 
 /**
- * HTML を整形する
- *
- * @param context - Hono Context
- * @param html - HTML
- * @param html.path - ファイルパス
- * @param html.data - データ
- *
- * @returns レスポンス
- */
-const htmlFormat = async (
-	context: Context<{ Variables: Variables }>,
-	html: Readonly<{
-		path: string;
-		data: string;
-	}>,
-): Promise<string> => {
-	const logger = context.get('logger');
-
-	const prettierOptions = await resolveConfig(html.path, { editorconfig: true });
-	if (prettierOptions === null) {
-		logger.warn('Failed to resolve prettier config');
-		return html.data;
-	}
-
-	return format(html.data, prettierOptions);
-};
-
-/**
  * サーバーキャッシュファイルを生成する
  *
  * @param context - Hono Context
  * @param html - HTML
  * @param html.path - ファイルパス
- * @param html.data - データ
+ * @param html.element - ページ全体の HTML 要素
  *
  * @returns レスポンス
  */
@@ -152,7 +157,7 @@ const createCache = async (
 	context: Context<{ Variables: Variables }>,
 	html: Readonly<{
 		path: string;
-		data: string;
+		element: JSX.Element;
 	}>,
 ): Promise<Response> => {
 	const { req, res } = context;
@@ -190,4 +195,4 @@ const createCache = async (
 	return context.body(data);
 };
 
-export { readCache, createCache };
+export { htmlFormat, readCache, createCache };

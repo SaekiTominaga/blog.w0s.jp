@@ -1,10 +1,10 @@
 import path from 'node:path';
+import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
 import type { ElementContent, Properties } from 'hast';
 import type { Root } from 'mdast';
 import type { State } from 'mdast-util-to-hast';
-import PaapiItemImageUrlParser from '@w0s/paapi-item-image-url-parser';
-import type { AmazonImage, Dimensions } from '../../toMdast/block/paragraphRoot.ts';
 import config from '../../config.ts';
+import type { AmazonImage, Dimensions } from '../../toMdast/block/paragraphRoot.ts';
 
 /**
  * Embedded content

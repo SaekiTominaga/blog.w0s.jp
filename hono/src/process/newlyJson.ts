@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import { env } from '@w0s/env-value-type';
+// oxlint-disable-next-line import/extensions
+import MarkdownTitle from '../../../remark/dist/Title.js';
+import type { NewlyEntry } from '../../@types/view.d.ts';
 import configHono from '../config/hono.ts';
 import configProcess from '../config/process.ts';
 import NewlyJson from '../db/NewlyJson.ts';
 import { brotliCompressText } from '../util/compress.ts';
-import type { NewlyEntry } from '../../@types/view.d.ts';
-// oxlint-disable-next-line import/extensions
-import MarkdownTitle from '../../../remark/dist/Title.js';
 
 /**
  * 新着 JSON ファイル生成

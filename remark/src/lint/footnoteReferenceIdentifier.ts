@@ -1,8 +1,8 @@
 import type { FootnoteReference } from 'mdast';
 import { lintRule } from 'unified-lint-rule';
 import type { Parent } from 'unist';
-import { CONTINUE, visit } from 'unist-util-visit';
 import { generated } from 'unist-util-generated';
+import { CONTINUE, visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
 
 const footnoteReferenceIdentifier = lintRule('remark-lint:footnote-reference-identifier', (tree: Parent, file: VFile) => {

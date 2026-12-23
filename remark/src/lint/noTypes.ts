@@ -1,7 +1,7 @@
 import { lintRule } from 'unified-lint-rule';
 import type { Node, Parent } from 'unist';
-import { CONTINUE, visit } from 'unist-util-visit';
 import { generated } from 'unist-util-generated';
+import { CONTINUE, visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
 
 const noTypes = lintRule('remark-lint:no-types', (tree: Parent, file: VFile, options: readonly string[]) => {

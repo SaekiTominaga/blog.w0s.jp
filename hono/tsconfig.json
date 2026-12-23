@@ -1,11 +1,15 @@
 {
 	"extends": "@w0s/tsconfig/node",
-	"include": ["src/**/*.ts"],
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"compilerOptions": {
 		/* Modules */
 		"rootDir": "src",
 
 		/* Emit */
-		"outDir": "dist"
+		"outDir": "dist",
+
+		/* Language and Environment */
+		"jsx": "react-jsx",
+		"jsxImportSource": "hono/jsx"
 	}
 }

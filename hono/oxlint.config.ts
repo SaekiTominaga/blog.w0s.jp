@@ -1,9 +1,16 @@
-import { defineConfig } from 'oxlint';
 import config from '@w0s/oxlint-config/node';
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
 	extends: [config],
 	overrides: [
+		{
+			files: ['*.tsx'],
+			rules: {
+				'eslint/no-template-curly-in-string': 'off',
+				'typescript/prefer-readonly-parameter-types': 'off',
+			},
+		},
 		{
 			files: ['src/**/*.ts'],
 			rules: {

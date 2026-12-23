@@ -1,5 +1,5 @@
-import fs from 'node:fs';
 import { strict as assert } from 'node:assert';
+import fs from 'node:fs';
 import { before, test } from 'node:test';
 import { env } from '@w0s/env-value-type';
 import app from '../app.ts';

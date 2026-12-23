@@ -1,7 +1,7 @@
+import pluginGlobalData from '@csstools/postcss-global-data';
 import pluginCustomMedia from 'postcss-custom-media';
 import pluginDiscardComments from 'postcss-discard-comments';
 import pluginDiscardEmpty from 'postcss-discard-empty';
-import pluginGlobalData from '@csstools/postcss-global-data';
 import pluginImport from 'postcss-import';
 import pluginNesting from 'postcss-nesting';
 

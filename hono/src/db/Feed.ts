@@ -1,5 +1,5 @@
-import { type Selectable, sql } from 'kysely';
 import { jsToSQLiteComparison, sqliteToJS } from '@w0s/sqlite-utility';
+import { type Selectable, sql } from 'kysely';
 import type { DEntry } from '../../../@types/dbBlog.d.ts';
 import Database from './Database.ts';
 

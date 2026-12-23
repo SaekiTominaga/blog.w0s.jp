@@ -79,15 +79,12 @@
 
 /* ===== サイドバー ===== */
 .l-sidebar {
+	display: block grid;
 	container: sidebar / inline-size;
 	grid-column: sidebar;
+	gap: 2.5em;
+	align-self: start;
 	line-height: var(--line-height-narrow);
-
-	& > [class^="p-sidebar-"]:not([hidden]) {
-		& + [class^="p-sidebar-"] {
-			margin-block-start: 2.5em;
-		}
-	}
 }
 
 /* ===== 宣伝 ===== */
@@ -105,6 +102,7 @@
 	container: footer / inline-size;
 	grid-template: "content" auto / 1fr;
 	grid-column: footer;
+	align-self: start;
 	margin-block-start: 80px;
 	margin-inline: calc(0px - var(--_padding-inline));
 	border-block-start: 1px solid var(--border-color-light);

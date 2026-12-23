@@ -2,9 +2,11 @@
 export default {
 	extends: ['@w0s/markuplint-config'],
 	parser: {
-		'.ejs$': '@markuplint/ejs-parser',
+		'\\.tsx$': '@markuplint/jsx-parser',
 	},
-	excludeFiles: ['template/sns', 'template/xml'],
+	spec: {
+		'\\.tsx$': '@markuplint/react-spec',
+	},
 	rules: {
 		'no-restricted-element': ['noscript', 'embed', 'base', 'style', 'h5', 'h6', 's', 'i', 'u', 'wbr', 'area'],
 		'class-naming': [
@@ -15,12 +17,6 @@ export default {
 		],
 	},
 	nodeRules: [
-		{
-			selector: '[id], ins.adsbygoogle',
-			rules: {
-				'no-empty-palpable-content': false,
-			},
-		},
 		{
 			selector: 'img',
 			rules: {
@@ -40,21 +36,22 @@ export default {
 			},
 		},
 		{
-			selector: '.p-post-preview__messages',
+			selector: '.l-entry-body',
 			rules: {
-				'require-owned-elements': false,
+				'no-empty-palpable-content': false,
 			},
 		},
 		{
-			selector: '.entry-list-description',
+			/* Customizable Select */
+			selector: '.c-search__engine',
 			rules: {
-				'require-element': false,
+				'permitted-contents': false,
 			},
 		},
 		{
-			selector: '.entry-table',
+			selector: '.adsbygoogle',
 			rules: {
-				'require-element': ['thead'],
+				'no-empty-palpable-content': false,
 			},
 		},
 	],
@@ -64,7 +61,6 @@ export default {
 			inheritance: true,
 			rules: {
 				'class-naming': false,
-				'no-empty-palpable-content': false,
 			},
 		},
 		{
@@ -75,34 +71,61 @@ export default {
 				'no-unescaped-char': false,
 			},
 		},
+		{
+			selector: 'ImagePreview',
+			rules: {
+				'no-empty-palpable-content': false,
+			},
+		},
+	],
+	pretenders: [
+		{
+			selector: 'Table',
+			as: 'table',
+		},
+		{
+			selector: 'FormCheckbox',
+			as: 'input',
+		},
+		{
+			selector: 'FormFile',
+			as: 'input',
+		},
+		{
+			selector: 'FormText:not([label])',
+			as: 'input',
+		},
+		{
+			selector: 'FormTextarea',
+			as: 'textarea',
+		},
 	],
 	overrideMode: 'merge',
 	overrides: {
-		'**/*.ejs': {
+		'**/*.tsx': {
+			nodeRules: [
+				{
+					selector: 'title',
+					rules: {
+						'permitted-contents': false, // 変数を使用すると「必要以上のコンテンツがあります。必要な要素数の最大は1です」のエラーになる
+					},
+				},
+				{
+					selector: 'FormCheckbox,FormFile, FormText:not([label]), FormTextarea',
+					rules: {
+						'require-accessible-name': false, // pretenders を設定していてもエラーになる
+					},
+				},
+			],
+		},
+		'./hono/src/views/components/**/*.tsx': {
 			rules: {
-				'permitted-contents': false,
-				'label-no-multiple-controls': false,
-				'label-has-control': false,
+				'no-empty-palpable-content': false,
 			},
 		},
-		'.html/**/*.html': {
+		'./hono/src/views/layouts/**/*.tsx': {
 			rules: {
-				'permitted-contents': false, // Customizable Select
-			},
-		},
-		'template/4xx.html': {
-			rules: {
-				'permitted-contents': false, // Customizable Select
-			},
-		},
-		'template/404.html': {
-			rules: {
-				'permitted-contents': false, // Customizable Select
-			},
-		},
-		'template/list.ejs': {
-			rules: {
-				'require-h1': false,
+				'no-empty-palpable-content': false,
 			},
 		},
 	},

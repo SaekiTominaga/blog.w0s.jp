@@ -5,7 +5,6 @@ export default {
 			maxHeight: 120,
 		},
 	},
-	template: 'entry.ejs',
 	html: {
 		directory: 'entry',
 	},

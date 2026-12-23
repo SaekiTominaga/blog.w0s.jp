@@ -1,7 +1,7 @@
+import { env } from '@w0s/env-value-type';
 import { type Transporter, createTransport } from 'nodemailer';
 import winston from 'winston';
 import TransportStream from 'winston-transport';
-import { env } from '@w0s/env-value-type';
 
 class EmailTransport extends TransportStream {
 	readonly #transporter: Transporter;
