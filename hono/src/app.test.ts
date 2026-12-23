@@ -98,11 +98,11 @@ await test('serveStatic', async (t) => {
 		});
 
 		await t2.test('path', async () => {
-			assert.equal((await app.request('/favicon.ico')).headers.get('Content-Type'), 'image/x-icon'); // TODO: 本来は image/svg+xml; charset=utf-8（実際は後者が正しく送信される）
+			assert.equal((await app.request('/favicon.ico')).headers.get('Content-Type'), 'image/svg+xml; charset=utf-8');
 		});
 
 		await t2.test('extension', async () => {
-			assert.equal((await app.request('/feed')).headers.get('Content-Type'), 'application/octet-stream'); // TODO: 本来は application/atom+xml; charset=utf-8（実際は後者が正しく送信される）
+			assert.equal((await app.request('/feed')).headers.get('Content-Type'), 'application/atom+xml; charset=utf-8');
 		});
 	});
 
