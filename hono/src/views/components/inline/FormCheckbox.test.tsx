@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { render } from '../../../util/jsx.ts';
 import FormCheckbox from './FormCheckbox.tsx';
 
-await test('required attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(
 		await render(<FormCheckbox label="check" name="name" />),
 		'<label class="c-label -check"><input type="checkbox" name="name"/><span class="c-label__text">check</span></label>',

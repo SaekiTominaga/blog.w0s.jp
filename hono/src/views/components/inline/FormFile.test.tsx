@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { render } from '../../../util/jsx.ts';
 import FormFile from './FormFile.tsx';
 
-await test('required attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(await render(<FormFile name="name" />), '<span><input class="c-input-file" type="file" name="name"/></span>');
 });
 

@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { render } from '../../util/jsx.ts';
 import EntryList from './EntryList.tsx';
 
-await test('require attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(
 		await render(
 			<EntryList

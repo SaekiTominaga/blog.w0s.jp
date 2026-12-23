@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { render } from '../../../util/jsx.ts';
 import FormTextarea from './FormTextarea.tsx';
 
-await test('required attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(
 		await render(<FormTextarea name="name" rows={5}></FormTextarea>),
 		'<span><textarea class="c-textarea" name="name" data-rows="5"></textarea></span>',

@@ -16,7 +16,7 @@ await test('label', async () => {
 	});
 });
 
-await test('required attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(await render(<FormText name="name" value="1" />), '<span><input class="c-input" name="name" value="1"/></span>');
 });
 

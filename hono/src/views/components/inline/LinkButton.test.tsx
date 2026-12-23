@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { render } from '../../../util/jsx.ts';
 import LinkButton from './LinkButton.tsx';
 
-await test('require attributes', async () => {
+await test('minimum attributes', async () => {
 	assert.equal(
 		await render(
 			<LinkButton linkHref="foo.html" iconFilename="bar.png">
