@@ -7,6 +7,7 @@ import FormEntrySummary from '../components/FormEntrySummary.tsx';
 import FormErrors from '../components/FormErrors.tsx';
 import FormResults from '../components/FormResults.tsx';
 import Heading from '../components/Heading.tsx';
+import ImagePreview from '../components/ImagePreview.tsx';
 import FormCheckbox from '../components/inline/FormCheckbox.tsx';
 import FormFile from '../components/inline/FormFile.tsx';
 import FormLabel from '../components/inline/FormLabel.tsx';
@@ -346,15 +347,9 @@ const Page: FC<Readonly<ElementParam>> = async ({
 													<FormCheckbox label="上書き許可" name="overwrite" />
 												</FormControls>
 												<FormControls>
-													<ul class="p-image-preview">
-														<template id="image-preview">
-															<li>
-																<output for="fc-media">
-																	<code>{'${name}'}</code> (<data value={'${size}'}>{'${size}'} byte</data>) はプレビューできません。
-																</output>
-															</li>
-														</template>
-													</ul>
+													<ImagePreview templateId="image-preview" outputFor="fc-media">
+														<code>{'${name}'}</code> (<data value={'${size}'}>{'${size}'} byte</data>) はプレビューできません。
+													</ImagePreview>
 												</FormControls>
 											</div>
 										</fieldset>

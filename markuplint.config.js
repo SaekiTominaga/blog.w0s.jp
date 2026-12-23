@@ -71,6 +71,12 @@ export default {
 				'no-unescaped-char': false,
 			},
 		},
+		{
+			selector: 'ImagePreview',
+			rules: {
+				'no-empty-palpable-content': false,
+			},
+		},
 	],
 	pretenders: [
 		{
