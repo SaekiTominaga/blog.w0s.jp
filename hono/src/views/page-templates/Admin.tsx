@@ -15,6 +15,7 @@ import FormResultMark from '../components/inline/FormResultMark.tsx';
 import FormText from '../components/inline/FormText.tsx';
 import FormTextarea from '../components/inline/FormTextarea.tsx';
 import Submit from '../components/inline/Submit.tsx';
+import PostSelectImage from '../components/PostSelectImage.tsx';
 import Table from '../components/Table.tsx';
 import Title from '../components/Title.tsx';
 import ContentHeader from '../layouts/content/Header.tsx';
@@ -81,7 +82,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 								<FormControls>
 									<p>
 										<FormText
-											name="social-tag"
+											name="id"
 											type="number"
 											value={String(requestQuery?.id ?? latestId)}
 											min={1}
@@ -207,18 +208,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls type="radiogroup" aria-labelledby="label-image">
-													<template id="js-select-image" data-selected={entryData?.imageInternal ?? entryData?.imageExternal?.toString()}>
-														<li>
-															<label class="p-post-select-image">
-																<input type="radio" name="image" value="" data-image-width data-image-height />
-																<img src="" alt="" width="" height="" />
-																<span class="p-post-select-image__meta">
-																	<span class="js-image-dimensions"></span>
-																	<code class="js-image-path"></code>
-																</span>
-															</label>
-														</li>
-													</template>
+													<PostSelectImage selected={entryData?.imageInternal ?? entryData?.imageExternal?.toString()} />
 												</FormControls>
 
 												<FormControls>
