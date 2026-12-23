@@ -5,6 +5,8 @@ import type { RequestQuery } from '../../validator/admin.ts';
 import FormControls from '../components/FormControls.tsx';
 import FormEntrySummary from '../components/FormEntrySummary.tsx';
 import FormErrors from '../components/FormErrors.tsx';
+import FormGrid from '../components/FormGrid.tsx';
+import FormGridItem from '../components/FormGridItem.tsx';
 import FormResults from '../components/FormResults.tsx';
 import Heading from '../components/Heading.tsx';
 import ImagePreview from '../components/ImagePreview.tsx';
@@ -120,190 +122,135 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<input type="hidden" name="id" value={requestQuery?.id ?? entryData?.id} />
 								</p>
 
-								<div class="p-form-grid">
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">
-												<FormLabel for="fc-title" label="題名" required={true} />
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls size="full">
-													<FormText name="title" value={entryData?.title} id="fc-title" required={true} jsClass={['js-convert-trim']} />
-												</FormControls>
+								<FormGrid>
+									<FormGridItem caption={<FormLabel for="fc-title" label="題名" required={true} />}>
+										<FormControls size="full">
+											<FormText name="title" value={entryData?.title} id="fc-title" required={true} jsClass={['js-convert-trim']} />
+										</FormControls>
+									</FormGridItem>
+									<FormGridItem caption={<FormLabel for="fc-description" label="概要" />}>
+										<FormControls size="full">
+											<FormText name="description" value={entryData?.description} id="fc-description" jsClass={['js-convert-trim']} />
+										</FormControls>
+									</FormGridItem>
+									<FormGridItem caption={<FormLabel for="fc-message" label="本文" required={true} />}>
+										<FormControls size="full">
+											<FormTextarea name="message" required={true} rows={10} id="fc-message" jsClass={['js-convert-trim']}>
+												{entryData?.message}
+											</FormTextarea>
+										</FormControls>
+										<div class="p-post-preview">
+											<ul class="p-post-preview__messages" lang="en">
+												<template id="js-markdown-messages">
+													<li>
+														<span>
+															<FormResultMark type="info" jsClass="js-info" />
+															<FormResultMark type="warning" jsClass="js-warning" />
+														</span>
+														<span>
+															<span class="js-line"></span>:<span class="js-column"></span>
+														</span>
+														<span>
+															<span class="js-reason"></span>
+														</span>
+														<span>
+															<a class="js-rule-id"></a>
+														</span>
+													</li>
+												</template>
+											</ul>
+											<div class="p-post-preview__preview">
+												<article aria-label="本文プレビュー" class="l-entry">
+													<template id="js-preview">
+														<div class="l-entry-body"></div>
+													</template>
+												</article>
 											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">
-												<FormLabel for="fc-description" label="概要" />
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls size="full">
-													<FormText name="description" value={entryData?.description} id="fc-description" jsClass={['js-convert-trim']} />
-												</FormControls>
-											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">
-												<FormLabel for="fc-message" label="本文" required={true} />
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls size="full">
-													<FormTextarea name="message" required={true} rows={10} id="fc-message" jsClass={['js-convert-trim']}>
-														{entryData?.message}
-													</FormTextarea>
-												</FormControls>
-												<div class="p-post-preview">
-													<ul class="p-post-preview__messages" lang="en">
-														<template id="js-markdown-messages">
-															<li>
-																<span>
-																	<FormResultMark type="info" jsClass="js-info" />
-																	<FormResultMark type="warning" jsClass="js-warning" />
-																</span>
-																<span>
-																	<span class="js-line"></span>:<span class="js-column"></span>
-																</span>
-																<span>
-																	<span class="js-reason"></span>
-																</span>
-																<span>
-																	<a class="js-rule-id"></a>
-																</span>
-															</li>
-														</template>
-													</ul>
-													<div class="p-post-preview__preview">
-														<article aria-label="本文プレビュー" class="l-entry">
-															<template id="js-preview">
-																<div class="l-entry-body"></div>
-															</template>
-														</article>
-													</div>
-												</div>
-											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">カテゴリ</legend>
-											<div class="p-form-grid__contents">
-												{[...categoryMaster].map(async ([_categoryGroupName, categories]) => (
-													<FormControls type="checkbox">
-														{categories.map(async (category) => (
-															<FormCheckbox label={category.name} name="category" value={category.id} checked={entryData?.categoryIds?.includes(category.id)} />
-														))}
-													</FormControls>
+										</div>
+									</FormGridItem>
+									<FormGridItem caption="カテゴリ">
+										{[...categoryMaster].map(async ([_categoryGroupName, categories]) => (
+											<FormControls type="checkbox">
+												{categories.map(async (category) => (
+													<FormCheckbox label={category.name} name="category" value={category.id} checked={entryData?.categoryIds?.includes(category.id)} />
 												))}
-											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend" id="label-image">
-												画像
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls type="radiogroup" aria-labelledby="label-image">
-													<PostSelectImage selected={entryData?.imageInternal ?? entryData?.imageExternal?.toString()} />
-												</FormControls>
+											</FormControls>
+										))}
+									</FormGridItem>
+									<FormGridItem caption="画像" captionId="label-image">
+										<FormControls type="radiogroup" aria-labelledby="label-image">
+											<PostSelectImage selected={entryData?.imageInternal ?? entryData?.imageExternal?.toString()} />
+										</FormControls>
 
-												<FormControls>
-													<FormText type="number" name="image-width" value="" min={1} readonly={true} label="幅" id="fc-image-width" data-size="4" />
-													<FormText type="number" name="image-height" value="" min={1} readonly={true} label="高さ" id="fc-image-height" data-size="4" />
-												</FormControls>
-											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">
-												<FormLabel for="fc-relation" label="関連記事" />
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls>
-													<FormText
-														name="relation"
-														value={entryData?.relationIds?.join(',')}
-														pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*"
-														title="記事 ID のカンマ区切り"
-														note="カンマ区切り"
-														id="fc-relation"
-														jsClass={['js-convert-trim', 'js-entry-summary-load']}
-														data-size="20"
-														data-output="js-relation-entry"
-													/>
-												</FormControls>
+										<FormControls>
+											<FormText type="number" name="image-width" value="" min={1} readonly={true} label="幅" id="fc-image-width" data-size="4" />
+											<FormText type="number" name="image-height" value="" min={1} readonly={true} label="高さ" id="fc-image-height" data-size="4" />
+										</FormControls>
+									</FormGridItem>
+									<FormGridItem caption={<FormLabel for="fc-relation" label="関連記事" />}>
+										<FormControls>
+											<FormText
+												name="relation"
+												value={entryData?.relationIds?.join(',')}
+												pattern="[1-9]{1}[0-9]*(,[1-9]{1}[0-9]*)*"
+												title="記事 ID のカンマ区切り"
+												note="カンマ区切り"
+												id="fc-relation"
+												jsClass={['js-convert-trim', 'js-entry-summary-load']}
+												data-size="20"
+												data-output="js-relation-entry"
+											/>
+										</FormControls>
 
-												<FormEntrySummary templateId="js-relation-entry" />
-											</div>
-										</fieldset>
-									</div>
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">公開</legend>
-											<div class="p-form-grid__contents">
-												<FormControls>
-													<FormCheckbox
-														label="公開状態"
-														name="public"
-														value="1"
-														checked={entryData?.public}
-														jsClass={['js-disabled-control']}
-														data-targets="fc-external"
-													/>
-												</FormControls>
-											</div>
-										</fieldset>
-									</div>
+										<FormEntrySummary templateId="js-relation-entry" />
+									</FormGridItem>
+									<FormGridItem caption="公開">
+										<FormControls>
+											<FormCheckbox
+												label="公開状態"
+												name="public"
+												value="1"
+												checked={entryData?.public}
+												jsClass={['js-disabled-control']}
+												data-targets="fc-external"
+											/>
+										</FormControls>
+									</FormGridItem>
 									{entrySubmitMode === 'update' ? (
-										<div class="p-form-grid__group">
-											<fieldset>
-												<legend class="p-form-grid__legend">更新時の処理</legend>
-												<div class="p-form-grid__contents">
-													<FormControls>
-														<FormCheckbox label="更新日時を変更" name="timestamp" value="1" checked={entryData?.timestampUpdate} />
-													</FormControls>
-												</div>
-											</fieldset>
-										</div>
+										<FormGridItem caption="更新時の処理">
+											<FormControls>
+												<FormCheckbox label="更新日時を変更" name="timestamp" value="1" checked={entryData?.timestampUpdate} />
+											</FormControls>
+										</FormGridItem>
 									) : (
-										<div class="p-form-grid__group">
-											<fieldset id="fc-external" disabled>
-												<legend class="p-form-grid__legend">外部サービス</legend>
-												<div class="p-form-grid__contents">
-													<FormControls>
-														<FormCheckbox
-															label="ソーシャルサービスへ投稿"
-															name="social"
-															value="1"
-															checked={entryData?.social}
-															jsClass={['js-disabled-control']}
-															data-targets="fc-social-tag"
-														/>
-													</FormControls>
-													<FormControls>
-														<FormText
-															name="social-tag"
-															value={entryData?.socialTags?.join(',')}
-															disabled={true}
-															pattern="#[^ ]+(, ?#[^ ]+)*"
-															title="ハッシュタグのカンマ区切り"
-															label="ハッシュタグ"
-															note="カンマ区切り"
-															id="fc-social-tag"
-															jsClass={['js-convert-trim']}
-															data-size="20"
-														/>
-													</FormControls>
-												</div>
-											</fieldset>
-										</div>
+										<FormGridItem id="fc-external" disabled={true} caption="外部サービス">
+											<FormControls>
+												<FormCheckbox
+													label="ソーシャルサービスへ投稿"
+													name="social"
+													value="1"
+													checked={entryData?.social}
+													jsClass={['js-disabled-control']}
+													data-targets="fc-social-tag"
+												/>
+											</FormControls>
+											<FormControls>
+												<FormText
+													name="social-tag"
+													value={entryData?.socialTags?.join(',')}
+													disabled={true}
+													pattern="#[^ ]+(, ?#[^ ]+)*"
+													title="ハッシュタグのカンマ区切り"
+													label="ハッシュタグ"
+													note="カンマ区切り"
+													id="fc-social-tag"
+													jsClass={['js-convert-trim']}
+													data-size="20"
+												/>
+											</FormControls>
+										</FormGridItem>
 									)}
-								</div>
+								</FormGrid>
 
 								<FormControls type="submit">
 									<p>
@@ -317,34 +264,27 @@ const Page: FC<Readonly<ElementParam>> = async ({
 							<Heading headingLevel={2}>メディア登録</Heading>
 
 							<form method="post" enctype="multipart/form-data" class="c-stack" id="js-media-form">
-								<div class="p-form-grid">
-									<div class="p-form-grid__group">
-										<fieldset>
-											<legend class="p-form-grid__legend">
-												<FormLabel for="fc-media" label="ファイル" />
-											</legend>
-											<div class="p-form-grid__contents">
-												<FormControls>
-													<FormFile
-														name="files"
-														accept="image/*,video/*"
-														multiple={true}
-														required={true}
-														id="fc-media"
-														jsClass={['js-input-file-preview']}
-														data-preview="image-preview"
-													/>
-													<FormCheckbox label="上書き許可" name="overwrite" />
-												</FormControls>
-												<FormControls>
-													<ImagePreview templateId="image-preview" outputFor="fc-media">
-														<code>{'${name}'}</code> (<data value={'${size}'}>{'${size}'} byte</data>) はプレビューできません。
-													</ImagePreview>
-												</FormControls>
-											</div>
-										</fieldset>
-									</div>
-								</div>
+								<FormGrid>
+									<FormGridItem caption={<FormLabel for="fc-media" label="ファイル" />}>
+										<FormControls>
+											<FormFile
+												name="files"
+												accept="image/*,video/*"
+												multiple={true}
+												required={true}
+												id="fc-media"
+												jsClass={['js-input-file-preview']}
+												data-preview="image-preview"
+											/>
+											<FormCheckbox label="上書き許可" name="overwrite" />
+										</FormControls>
+										<FormControls>
+											<ImagePreview templateId="image-preview" outputFor="fc-media">
+												<code>{'${name}'}</code> (<data value={'${size}'}>{'${size}'} byte</data>) はプレビューできません。
+											</ImagePreview>
+										</FormControls>
+									</FormGridItem>
+								</FormGrid>
 
 								<FormControls type="submit">
 									<p>
