@@ -25,7 +25,7 @@
 		"ip-range-check": "=0.2.1",
 		"kysely": "=0.29.9",
 		"maxmind": "=5.1.1",
-		"nodemailer": "=10.6.6",
+		"nodemailer": "=10.6.7",
 		"whatwg-mimetype": "=5.0.0",
 		"winston": "=3.19.0",
 		"winston-transport": "=4.9.0"
