@@ -9,6 +9,7 @@ import FormResults from '../components/FormResults.tsx';
 import Heading from '../components/Heading.tsx';
 import FormCheckbox from '../components/inline/FormCheckbox.tsx';
 import FormFile from '../components/inline/FormFile.tsx';
+import FormLabel from '../components/inline/FormLabel.tsx';
 import FormResultMark from '../components/inline/FormResultMark.tsx';
 import FormText from '../components/inline/FormText.tsx';
 import FormTextarea from '../components/inline/FormTextarea.tsx';
@@ -121,9 +122,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<div class="p-form-grid__group">
 										<fieldset>
 											<legend class="p-form-grid__legend">
-												<label for="fc-title" class="c-label">
-													題名 <strong class="c-label-icon -required">必須</strong>
-												</label>
+												<FormLabel for="fc-title" label="題名" required={true} />
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls size="full">
@@ -135,9 +134,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<div class="p-form-grid__group">
 										<fieldset>
 											<legend class="p-form-grid__legend">
-												<label for="fc-description" class="c-label">
-													概要
-												</label>
+												<FormLabel for="fc-description" label="概要" />
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls size="full">
@@ -149,9 +146,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<div class="p-form-grid__group">
 										<fieldset>
 											<legend class="p-form-grid__legend">
-												<label for="fc-message" class="c-label">
-													本文 <strong class="c-label-icon -required">必須</strong>
-												</label>
+												<FormLabel for="fc-message" label="本文" required={true} />
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls size="full">
@@ -235,9 +230,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<div class="p-form-grid__group">
 										<fieldset>
 											<legend class="p-form-grid__legend">
-												<label for="fc-relation" class="c-label">
-													関連記事
-												</label>
+												<FormLabel for="fc-relation" label="関連記事" />
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls>
@@ -337,9 +330,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<div class="p-form-grid__group">
 										<fieldset>
 											<legend class="p-form-grid__legend">
-												<label for="fc-media" class="c-label">
-													ファイル
-												</label>
+												<FormLabel for="fc-media" label="ファイル" />
 											</legend>
 											<div class="p-form-grid__contents">
 												<FormControls>
