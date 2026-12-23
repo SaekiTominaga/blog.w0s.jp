@@ -13,7 +13,6 @@ import ImagePreview from '../components/ImagePreview.tsx';
 import FormCheckbox from '../components/inline/FormCheckbox.tsx';
 import FormFile from '../components/inline/FormFile.tsx';
 import FormLabel from '../components/inline/FormLabel.tsx';
-import FormResultMark from '../components/inline/FormResultMark.tsx';
 import FormText from '../components/inline/FormText.tsx';
 import FormTextarea from '../components/inline/FormTextarea.tsx';
 import Submit from '../components/inline/Submit.tsx';
