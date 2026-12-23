@@ -328,8 +328,8 @@ importers:
   hono:
     dependencies:
       '@hono/node-server':
-        specifier: '=2.1.12'
-        version: 2.1.12(hono@4.13.18)
+        specifier: '=2.1.13'
+        version: 2.1.13(hono@5.0.5)
       '@w0s/env-value-type':
         specifier: '=2.0.2'
         version: 2.0.2
@@ -358,8 +358,8 @@ importers:
         specifier: '=7.0.3'
         version: 7.0.3
       hono:
-        specifier: '=4.13.18'
-        version: 4.13.18
+        specifier: '=5.0.5'
+        version: 5.0.5
       ip-range-check:
         specifier: '=0.2.1'
         version: 0.2.1
@@ -872,8 +872,8 @@ packages:
   '@ezez/utils@1.9.0':
     resolution: {integrity: sha512-pIuKqUxf+U13Xc49x9k9WbIpGSVqzgmvTrNHEMOKS1XUpwT2F/dDxUjadJmwRLprXRmkDfTtOBU03v9b0+WqAw==}
 
-  '@hono/node-server@2.1.12':
-    resolution: {integrity: sha512-OgjlUO5pFUPNRYfymDdtefyUZyzD8cEf5PspbyL/zypoJpQnJVpkllrVA52JUhIM4te4f7atommq9hqij4MqHQ==}
+  '@hono/node-server@2.1.13':
+    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -2236,9 +2236,9 @@ packages:
     resolution: {integrity: sha512-eSmmWE5bZTK2Nou4g0AI3zZ9rswp7GRKoKXS1BLUkvPviOqs4YTN1djQIqrXy9k5gEtdLPy86JjRwsNM9tnDcA==}
     engines: {node: '>=0.10.0'}
 
-  hono@4.13.18:
-    resolution: {integrity: sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+    engines: {node: '>=22.12.0'}
 
   html-encoding-sniffer@7.0.0:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
@@ -3510,9 +3510,9 @@ snapshots:
 
   '@ezez/utils@1.9.0': {}
 
-  '@hono/node-server@2.1.12(hono@4.13.18)':
+  '@hono/node-server@2.1.13(hono@5.0.5)':
     dependencies:
-      hono: 4.13.18
+      hono: 5.0.5
 
   '@img/colour@1.1.0': {}
 
@@ -4679,7 +4679,7 @@ snapshots:
     dependencies:
       parse-passwd: 1.0.0
 
-  hono@4.13.18: {}
+  hono@5.0.5: {}
 
   html-encoding-sniffer@7.0.0:
     dependencies:
