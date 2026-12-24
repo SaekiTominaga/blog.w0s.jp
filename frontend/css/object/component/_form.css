@@ -296,7 +296,7 @@
 	/* 中身のフォームコントロールを全幅で表示 */
 	&.-full {
 		& > * {
-			flex-grow: 1;
+			flex: 1;
 		}
 
 		& :is(input, button, select, textarea) {
