@@ -12,18 +12,17 @@
 
 /* Object - Component */
 @import url("object/component/_embedded.css") layer(component);
-@import url("object/component/_etc.css") layer(component);
 @import url("object/component/_form-search.css") layer(component);
 @import url("object/component/_grouping.css") layer(component);
 @import url("object/component/_layout.css") layer(component);
 @import url("object/component/_text.css") layer(component);
 
 /* Object - Project */
+@import url("object/project/_cm.css") layer(project);
 @import url("object/project/_content.css") layer(project);
 @import url("object/project/_entry.css") layer(project);
 @import url("object/project/_footer.css") layer(project);
 @import url("object/project/_header.css") layer(project);
-@import url("object/project/_main-link.css") layer(project);
 @import url("object/project/_main.css") layer(project);
 @import url("object/project/_sidebar.css") layer(project);
 
