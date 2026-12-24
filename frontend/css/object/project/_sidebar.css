@@ -14,7 +14,7 @@
 
 .p-sidebar-categories__item {
 	display: inline grid;
-	flex-grow: 1;
+	flex: 1 auto;
 	justify-content: center;
 	outline-offset: -2px;
 	outline-width: 2px;

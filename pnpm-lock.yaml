@@ -189,8 +189,8 @@ importers:
         specifier: '=1.0.9'
         version: 1.0.9(oxlint-plugin-safely-storage@1.0.2(@oxlint/plugins@1.99.0)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009)))(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))
       '@w0s/stylelint-config':
-        specifier: '=5.0.2'
-        version: 5.0.2(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)
+        specifier: '=5.1.0'
+        version: 5.1.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)
       '@w0s/tsconfig':
         specifier: '=3.2.2'
         version: 3.2.2(typescript@6.0.3)
@@ -1738,8 +1738,8 @@ packages:
     resolution: {integrity: sha512-uFF80xDhcGJTOnq1sfb5/mSTF/sEZ/LRgpKnuGwnQOzUkQp9lrj5wAj1KkMPIMfMgIXz3BFOsprAP/dSIQ/mlg==}
     engines: {node: '>=22'}
 
-  '@w0s/stylelint-config@5.0.2':
-    resolution: {integrity: sha512-vk+zgt4LBst5ZtSuMOAkcEv39JJTE3pJD6ZNPdFwzVsjMoSB0PfFOrIX3UX9KeTQ14DRmXEi1UET2LCvzsFytw==}
+  '@w0s/stylelint-config@5.1.0':
+    resolution: {integrity: sha512-VU7iPkp25RUCEUQr+FNba88dE4gZqTSqBqMjbyg5So4MCkU/HJiw4z7salG+f4+w7gDLaJ3PcFQeRqpy8X9DBg==}
     peerDependencies:
       stylelint: ^18.0.0
       stylelint-attribute-case-sensitivity: ^3.1.3
@@ -4163,7 +4163,7 @@ snapshots:
 
   '@w0s/string-convert@4.0.2': {}
 
-  '@w0s/stylelint-config@5.0.2(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)':
+  '@w0s/stylelint-config@5.1.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)':
     dependencies:
       stylelint: 18.2.0
       stylelint-attribute-case-sensitivity: 3.1.5(stylelint@18.2.0)
