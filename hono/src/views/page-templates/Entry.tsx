@@ -2,8 +2,7 @@ import { raw } from 'hono/html';
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { EntryCountOfCategory, ListEntry, NewlyEntry, StructuredData } from '../../../@types/view.d.ts';
-import BookItem from '../components/BookItem.tsx';
-import Box from '../components/Box.tsx';
+import Book from '../components/Book.tsx';
 import EntryAction from '../components/EntryAction.tsx';
 import EntryCategory from '../components/EntryCategory.tsx';
 import EntryMeta from '../components/EntryMeta.tsx';
@@ -125,52 +124,49 @@ const Page: FC<Readonly<ElementParam>> = async ({
 
 				{categoryFileNames === 'railway' ? (
 					<div id="cm" class="l-cm">
-						<Box elementName="aside" id="landmark-cm-label" heading="著書の紹介" headingLevel={2}>
-							<div class="c-grid -wide">
-								<div class="c-grid__item">
-									<BookItem
-										id="cm-9000"
-										title="私鉄車両ディテールガイド　東急9000系・1000系・2000系"
-										summary="イカロス・ムック、2025年11月発売"
-										details="東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。"
-										linkUrl={new URL('https://www.amazon.co.jp/dp/4802216769?tag=w0s.jp-22&amp;linkCode=ogi&amp;th=1&amp;psc=1')}
-										imageSrc="https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg"
-										imageSrc2x="https://m.media-amazon.com/images/I/811MJUZeFoL._SL320_.jpg"
-										imageAlt="表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真"
-										imageWidth={115}
-										imageHeight={160}
-									/>
-								</div>
-								<div class="c-grid__item">
-									<BookItem
-										id="cm-tamagawa"
-										title="公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両"
-										summary="自費出版、2024年12月発売"
-										details="資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。"
-										linkUrl={new URL('https://w0s.jp/tokyu/book/tamagawa1067')}
-										imageSrc="/image/book/tamagawa1067_cover.jpg@d=160x160;q=60.avif"
-										imageSrc2x="/image/book/tamagawa1067_cover.jpg@d=320x320;q=30.avif"
-										imageAlt="表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ"
-										imageWidth={112}
-										imageHeight={160}
-									/>
-								</div>
-								<div class="c-grid__item">
-									<BookItem
-										id="cm-7700"
-										title="東急7700系形態分類"
-										summary="自費出版、2019年8月発売"
-										details="池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。"
-										linkUrl={new URL('https://w0s.jp/tokyu/book/7700')}
-										imageSrc="/image/book/7700_cover.jpg@d=160x160;q=60.avif"
-										imageSrc2x="/image/book/7700_cover.jpg@d=320x320;q=30.avif"
-										imageAlt="表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる"
-										imageWidth={114}
-										imageHeight={160}
-									/>
-								</div>
-							</div>
-						</Box>
+						<Book
+							landmarkId="landmark-cm-label"
+							heading="著書の紹介"
+							headingLevel={2}
+							items={[
+								{
+									id: 'cm-9000',
+									title: '私鉄車両ディテールガイド　東急9000系・1000系・2000系',
+									summary: 'イカロス・ムック、2025年11月発売',
+									details: '東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。',
+									linkUrl: new URL('https://www.amazon.co.jp/dp/4802216769?tag=w0s.jp-22&amp;linkCode=ogi&amp;th=1&amp;psc=1'),
+									imageSrc: 'https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg',
+									imageSrc2x: 'https://m.media-amazon.com/images/I/811MJUZeFoL._SL320_.jpg',
+									imageAlt: '表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真',
+									imageWidth: 115,
+									imageHeight: 160,
+								},
+								{
+									id: 'cm-tamagawa',
+									title: '公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両',
+									summary: '自費出版、2024年12月発売',
+									details: '資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。',
+									linkUrl: new URL('https://w0s.jp/tokyu/book/tamagawa1067'),
+									imageSrc: '/image/book/tamagawa1067_cover.jpg@d=160x160;q=60.avif',
+									imageSrc2x: '/image/book/tamagawa1067_cover.jpg@d=320x320;q=30.avif',
+									imageAlt: '表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ',
+									imageWidth: 112,
+									imageHeight: 160,
+								},
+								{
+									id: 'cm-7700',
+									title: '東急7700系形態分類',
+									summary: '自費出版、2019年8月発売',
+									details: '池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。',
+									linkUrl: new URL('https://w0s.jp/tokyu/book/7700'),
+									imageSrc: '/image/book/7700_cover.jpg@d=160x160;q=60.avif',
+									imageSrc2x: '/image/book/7700_cover.jpg@d=320x320;q=30.avif',
+									imageAlt: '表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる',
+									imageWidth: 114,
+									imageHeight: 160,
+								},
+							]}
+						/>
 					</div>
 				) : undefined}
 
