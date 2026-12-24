@@ -23,7 +23,7 @@
 		"filenamify": "=7.0.3",
 		"hono": "=5.0.5",
 		"ip-range-check": "=0.2.1",
-		"kysely": "=0.29.9",
+		"kysely": "=0.29.10",
 		"maxmind": "=5.1.1",
 		"nodemailer": "=10.6.7",
 		"whatwg-mimetype": "=5.0.0",
