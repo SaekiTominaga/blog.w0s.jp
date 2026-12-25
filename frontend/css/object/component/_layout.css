@@ -3,7 +3,7 @@
  * ============================== */
 
 /* ===== Stack ===== */
-:where(.l-content__header, .l-content__body, .l-content__body > section:not([class]), .l-content__footer, .c-stack, .c-box, .entry-quote, .entry-box) {
+:where(.l-content__header, .l-content__body, .l-content__body > section:not([class]), .l-content__footer, .c-stack, .entry-quote, .entry-box) {
 	& > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
