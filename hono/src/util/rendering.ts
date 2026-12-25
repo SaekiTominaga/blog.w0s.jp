@@ -28,7 +28,7 @@ const htmlFormat = async (
 
 	const data = `<!DOCTYPE html>${await (await context.html(html.element)).text()}`;
 
-	const { code, errors } = await format(html.path, data, {
+	const { code, errors } = await format(`${html.path}.xhtml` /* DOCTYPE の小文字変換を避けるために XHTML として扱う */, data, {
 		printWidth: 320,
 		useTabs: true,
 	});
