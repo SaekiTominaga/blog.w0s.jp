@@ -403,7 +403,7 @@ await test('blockquote', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><blockquote class="entry-quote"><p>quote</p></blockquote><figcaption class="c-caption -meta"><span class="c-caption__text"><a href="https://www.amazon.co.jp/dp/1111111111/ref=nosim?tag=w0s.jp-22" rel="external">text</a><small class="c-domain"><img src="/image/icon/amazon.png" alt="(Amazon)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><blockquote class="entry-quote"><p>quote</p></blockquote><figcaption class="c-caption -meta"><span class="c-caption__text"><a href="https://www.amazon.co.jp/dp/1111111111/ref=nosim?tag=w0s.jp-22" rel="external">text</a><small class="c-link-meta"><img src="/image/icon/amazon.png" alt="(Amazon)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -461,7 +461,7 @@ await test('blockquote', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><blockquote class="entry-quote" lang="en" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote><figcaption class="c-caption -meta"><span class="c-caption__text"><a href="http://example.com" rel="external">引用元</a><small class="c-domain">(<code>example.com</code>)</small></span></figcaption></figure>
+<figure><blockquote class="entry-quote" lang="en" cite="urn:ISBN:978-4-06-519981-7"><p>quote</p></blockquote><figcaption class="c-caption -meta"><span class="c-caption__text"><a href="http://example.com" rel="external">引用元</a><small class="c-link-meta">(<code>example.com</code>)</small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -812,7 +812,7 @@ await test('Link', async (t) => {
 		assert.equal(
 			(await markdown.toHtml('[link](http://example.com)')).value.toString(),
 			`
-<div class="entry-link"><p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p></div>
+<div class="entry-link"><p><a href="http://example.com" rel="external">link</a><small class="c-link-meta">(<code>example.com</code>)</small></p></div>
 `.trim(),
 		);
 	});
@@ -822,7 +822,7 @@ await test('Link', async (t) => {
 		assert.equal(
 			(await markdown.toHtml('[link](http://example.com)\n[link](http://example.com)')).value.toString(),
 			`
-<div class="entry-link"><p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p><p><a href="http://example.com" rel="external">link</a><small class="c-domain">(<code>example.com</code>)</small></p></div>
+<div class="entry-link"><p><a href="http://example.com" rel="external">link</a><small class="c-link-meta">(<code>example.com</code>)</small></p><p><a href="http://example.com" rel="external">link</a><small class="c-link-meta">(<code>example.com</code>)</small></p></div>
 `.trim(),
 		);
 	});
@@ -1102,7 +1102,7 @@ await test('YouTube', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-link-meta"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -1118,7 +1118,7 @@ await test('YouTube', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio:100/150"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio:100/150"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890" rel="external">title</a><small class="c-link-meta"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -1134,7 +1134,7 @@ await test('YouTube', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-link-meta"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -1150,7 +1150,7 @@ await test('YouTube', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="640" height="360" class="entry-embed__frame" style="--aspect-ratio:640/360"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-link-meta"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
@@ -1166,7 +1166,7 @@ await test('YouTube', async (t) => {
 				)
 			).value.toString(),
 			`
-<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio:100/150"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-domain"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
+<figure><div class="entry-embed"><iframe src="https://www.youtube-nocookie.com/embed/1234567890?cc_load_policy=1&amp;start=10&amp;end=20" allow="encrypted-media;fullscreen;gyroscope;picture-in-picture" title="YouTube 動画" width="100" height="150" class="entry-embed__frame" style="--aspect-ratio:100/150"></iframe></div><figcaption class="c-caption"><span class="c-caption__text"><a href="https://www.youtube.com/watch?v=1234567890&amp;t=10s" rel="external">title</a><small class="c-link-meta"><img src="/image/icon/youtube.svg" alt="(YouTube)" width="16" height="16"/></small></span></figcaption></figure>
 `.trim(),
 		);
 	});
