@@ -27,7 +27,7 @@ await test('link', async (t) => {
 		const markdown = new Markdown();
 		assert.equal(
 			(await markdown.toHtml('[link1](https://github.com/)text')).value.toString(),
-			`<p><a href="https://github.com/" rel="external">link1</a><small class="c-domain"><img src="/image/icon/github.svg" alt="(GitHub)" width="16" height="16"/></small>text</p>`,
+			`<p><a href="https://github.com/" rel="external">link1</a><small class="c-link-meta"><img src="/image/icon/github.svg" alt="(GitHub)" width="16" height="16"/></small>text</p>`,
 		);
 	});
 
@@ -35,7 +35,7 @@ await test('link', async (t) => {
 		const markdown = new Markdown();
 		assert.equal(
 			(await markdown.toHtml('[link1](https://example.com/?foo=hoge&bar=piyo)text')).value.toString(),
-			'<p><a href="https://example.com/?foo=hoge&amp;bar=piyo" rel="external">link1</a><small class="c-domain">(<code>example.com</code>)</small>text</p>',
+			'<p><a href="https://example.com/?foo=hoge&amp;bar=piyo" rel="external">link1</a><small class="c-link-meta">(<code>example.com</code>)</small>text</p>',
 		);
 	});
 
@@ -51,7 +51,7 @@ await test('link', async (t) => {
 		const markdown = new Markdown();
 		assert.equal(
 			(await markdown.toHtml('[link1](https://example.com/foo.pdf)text')).value.toString(),
-			'<p><a href="https://example.com/foo.pdf" rel="external" type="application/pdf">link1</a><img src="/image/icon/pdf.png" alt="(PDF)" width="16" height="16" class="c-link-icon"/><small class="c-domain">(<code>example.com</code>)</small>text</p>',
+			'<p><a href="https://example.com/foo.pdf" rel="external" type="application/pdf">link1</a><small class="c-link-meta"><img src="/image/icon/pdf.png" alt="(PDF)" width="16" height="16"/> (<code>example.com</code>)</small>text</p>',
 		);
 	});
 
@@ -64,7 +64,7 @@ await test('link', async (t) => {
 		const markdown = new Markdown();
 		assert.equal(
 			(await markdown.toHtml('[link1](https://www.amazon.co.jp/dp/4065199816)text')).value.toString(),
-			`<p><a href="https://www.amazon.co.jp/dp/4065199816/ref=nosim?tag=w0s.jp-22" rel="external">link1</a><small class="c-domain"><img src="/image/icon/amazon.png" alt="(Amazon)" width="16" height="16"/></small>text</p>`,
+			`<p><a href="https://www.amazon.co.jp/dp/4065199816/ref=nosim?tag=w0s.jp-22" rel="external">link1</a><small class="c-link-meta"><img src="/image/icon/amazon.png" alt="(Amazon)" width="16" height="16"/></small>text</p>`,
 		);
 	});
 

@@ -258,7 +258,7 @@ const xEmbeddedYouTubeToHast = (_state: State, node: XEmbeddedYouTube): ElementC
 								type: 'element',
 								tagName: 'small',
 								properties: {
-									className: ['c-domain'],
+									className: ['c-link-meta'],
 								},
 								children: [
 									{

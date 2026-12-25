@@ -11,7 +11,6 @@
 @import url("layout/_page-common.css") layer(layout);
 
 /* Object - Component */
-@import url("object/component/_embedded.css") layer(component);
 @import url("object/component/_form-search.css") layer(component);
 @import url("object/component/_grouping.css") layer(component);
 @import url("object/component/_layout.css") layer(component);

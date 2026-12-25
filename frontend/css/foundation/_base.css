@@ -87,15 +87,11 @@ code {
 	padding-block: 0.1lh;
 	color: var(--color-green);
 
-	:is(h1, h2, h3, h4, h5, h6, hgroup, pre, a, .c-domain) & {
-		border-radius: initial;
-		background-color: initial;
-		padding-block: initial;
-		color: inherit;
-	}
-
-	.c-domain & {
-		font-family: inherit;
+	:is(h1, h2, h3, h4, h5, h6, hgroup, pre, a, .c-link-meta) & {
+		border-radius: unset;
+		background-color: unset;
+		padding-block: unset;
+		color: unset;
 	}
 
 	/* for Chrome, Safari */

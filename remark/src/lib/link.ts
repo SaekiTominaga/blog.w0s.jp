@@ -7,12 +7,12 @@ interface Icon {
 	alt: string; // アイコンの代替テキスト
 }
 
-interface TypeInfo {
+interface MetaType {
 	mimeType: string;
 	icon: Icon;
 }
 
-type HostInfo = Icon | string;
+type MetaHost = Icon | string;
 
 /**
  * リソースタイプ情報を取得
@@ -21,7 +21,7 @@ type HostInfo = Icon | string;
  *
  * @returns リソースタイプ情報
  */
-const getTypeInfo = (url: URL): TypeInfo | undefined => {
+const getType = (url: URL): MetaType | undefined => {
 	const { pathname } = url;
 
 	/* PDFアイコン */
@@ -46,7 +46,7 @@ const getTypeInfo = (url: URL): TypeInfo | undefined => {
  *
  * @returns ホスト情報
  */
-const getHostInfo = (url: URL, content: string): HostInfo | undefined => {
+const getHost = (url: URL, content: string): MetaHost | undefined => {
 	/* 絶対 URL 表記の場合は必要ない */
 	if (new RegExp(`^${config.regexp.absoluteUrl}$`, 'v').test(content)) {
 		return undefined;
@@ -67,22 +67,22 @@ const getHostInfo = (url: URL, content: string): HostInfo | undefined => {
 };
 
 /**
- * リンク情報を取得する
+ * リンクのメタ情報を取得する
  *
  * @param mdContent - Markdown に書かれたリンクテキスト
  * @param mdPath - Markdown に書かれたリンクパス
  *
  * @returns リンク情報
  */
-const getInfo = (
+const getMeta = (
 	mdContent: string,
 	mdPath: string,
 ):
 	| {
 			href: string; // `href` 属性値
 			external?: boolean; // 外部サイトか否か
-			type?: TypeInfo | undefined; // リソースタイプ
-			host?: HostInfo | undefined; // ホスト情報
+			type?: MetaType | undefined; // リソースタイプ
+			host?: MetaHost | undefined; // ホスト情報
 	  }
 	| undefined => {
 	/* 絶対 URL */
@@ -94,15 +94,15 @@ const getInfo = (
 			return {
 				href: `${mdPath}/ref=nosim?tag=${config.amazonTrackingId}`, // https://affiliate.amazon.co.jp/help/node/topic/GP38PJ6EUR6PFBEC
 				external: true,
-				host: getHostInfo(url, mdContent),
+				host: getHost(url, mdContent),
 			};
 		}
 
 		return {
 			href: mdPath,
-			type: getTypeInfo(url),
+			type: getType(url),
 			external: !['w0s.jp', 'blog.w0s.jp'].includes(url.hostname),
-			host: getHostInfo(url, mdContent),
+			host: getHost(url, mdContent),
 		};
 	}
 
@@ -142,16 +142,16 @@ const getInfo = (
  * @returns リンク要素
  */
 export const getLinkElements = (content: Readonly<ElementContent>[] | string, mdPath: string): ElementContent[] => {
-	const info = getInfo(typeof content === 'string' ? content : toString(content), mdPath);
+	const meta = getMeta(typeof content === 'string' ? content : toString(content), mdPath);
 
 	const elements: ElementContent[] = [
 		{
 			type: 'element',
 			tagName: 'a',
 			properties: {
-				href: info?.href,
-				rel: info?.external ? ['external'] : undefined,
-				type: info?.type?.mimeType,
+				href: meta?.href,
+				rel: meta?.external ? ['external'] : undefined,
+				type: meta?.type?.mimeType,
 			},
 			children:
 				typeof content === 'string'
@@ -165,71 +165,76 @@ export const getLinkElements = (content: Readonly<ElementContent>[] | string, md
 		},
 	];
 
-	if (info?.type !== undefined) {
-		elements.push({
+	const linkMetaChildren: ElementContent[] = [];
+
+	/* ファイルタイプアイコン */
+	if (meta?.type !== undefined) {
+		linkMetaChildren.push({
 			type: 'element',
 			tagName: 'img',
 			properties: {
-				src: `/image/icon/${info.type.icon.fileName}`,
-				alt: `(${info.type.icon.alt})`,
+				src: `/image/icon/${meta.type.icon.fileName}`,
+				alt: `(${meta.type.icon.alt})`,
 				width: '16',
 				height: '16',
-				className: ['c-link-icon'],
 			},
 			children: [],
 		});
 	}
 
-	if (info?.external && info.host !== undefined) {
-		if (typeof info.host === 'string') {
-			elements.push({
-				type: 'element',
-				tagName: 'small',
-				properties: {
-					className: ['c-domain'],
-				},
-				children: [
-					{
-						type: 'text',
-						value: '(',
-					},
-					{
-						type: 'element',
-						tagName: 'code',
-						properties: {},
-						children: [
-							{
-								type: 'text',
-								value: info.host,
-							},
-						],
-					},
-					{
-						type: 'text',
-						value: ')',
-					},
-				],
+	/* ドメイン */
+	if (meta?.external && meta.host !== undefined) {
+		if (linkMetaChildren.length > 0) {
+			linkMetaChildren.push({
+				type: 'text',
+				value: ' ',
 			});
+		}
+
+		if (typeof meta.host === 'string') {
+			linkMetaChildren.push(
+				{
+					type: 'text',
+					value: '(',
+				},
+				{
+					type: 'element',
+					tagName: 'code',
+					properties: {},
+					children: [
+						{
+							type: 'text',
+							value: meta.host,
+						},
+					],
+				},
+				{
+					type: 'text',
+					value: ')',
+				},
+			);
 		} else {
+			linkMetaChildren.push({
+				type: 'element',
+				tagName: 'img',
+				properties: {
+					src: `/image/icon/${meta.host.fileName}`,
+					alt: `(${meta.host.alt})`,
+					width: '16',
+					height: '16',
+				},
+				children: [],
+			});
+		}
+
+		if (linkMetaChildren.length > 0) {
 			elements.push({
 				type: 'element',
 				tagName: 'small',
 				properties: {
-					className: ['c-domain'],
+					className: ['c-link-meta'],
 				},
-				children: [
-					{
-						type: 'element',
-						tagName: 'img',
-						properties: {
-							src: `/image/icon/${info.host.fileName}`,
-							alt: `(${info.host.alt})`,
-							width: '16',
-							height: '16',
-						},
-						children: [],
-					},
-				],
+				children: linkMetaChildren,
 			});
 		}
 	}
