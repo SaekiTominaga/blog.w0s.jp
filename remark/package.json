@@ -20,7 +20,7 @@
 		"github-slugger": "=2.0.0",
 		"hast-util-select": "=7.0.0",
 		"highlight.js": "=11.13.0",
-		"kysely": "=0.29.9",
+		"kysely": "=0.29.10",
 		"mdast-util-definition-list": "=2.0.1",
 		"mdast-util-gfm-footnote": "=2.1.0",
 		"mdast-util-gfm-table": "=2.0.1",
