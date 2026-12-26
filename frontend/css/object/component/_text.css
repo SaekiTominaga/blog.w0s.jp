@@ -217,10 +217,15 @@
 .c-link-meta {
 	--_font-size-ratio: calc(1 / pow(var(--font-ratio), 1));
 
-	margin-inline: 0.25em;
 	word-break: break-all;
 	color: var(--color-gray);
 	font-size: calc(100% * var(--_font-size-ratio));
+
+	/* HTML 内のリンク前後に空白を入れる場合、margin-inline だと空きが二重に掛かってしまうため CSS 側でも空白文字で表現する */
+	&::before,
+	&::after {
+		content: " ";
+	}
 
 	& code {
 		font-family: unset;
@@ -229,7 +234,7 @@
 	& > img {
 		block-size: calc(1em / var(--_font-size-ratio));
 		inline-size: auto;
-		vertical-align: calc((1cap - 1em / var(--_font-size-ratio)) / 2);
+		vertical-align: calc((1cap - 1em) / var(--_font-size-ratio) / 2);
 	}
 }
 
