@@ -9,12 +9,12 @@ const SidebarLinkEntry: FC<{ id: string; heading: string; nowEntryId: number | u
 	nowEntryId: nowId,
 	entries,
 }) => (
-	<aside class="p-sidebar-newly" aria-labelledby={id}>
-		<h2 class="p-sidebar-newly__hdg" id={id}>
+	<aside class="p-newly" aria-labelledby={id}>
+		<h2 class="p-newly__hdg" id={id}>
 			{heading}
 		</h2>
 
-		<ul class="p-sidebar-newly__links">
+		<ul class="p-newly__links">
 			{entries.map(async (entry) => (
 				<li>
 					<LinkBlockArrow href={entry.id !== nowId ? `/entry/${entry.id}` : undefined} text={raw(entry.title)} />

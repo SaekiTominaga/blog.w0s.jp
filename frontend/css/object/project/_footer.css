@@ -22,7 +22,7 @@
 }
 
 /* ===== ソーシャルメディア ===== */
-.p-footer-social {
+.p-social {
 	display: block flex;
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -46,16 +46,16 @@
 	}
 }
 
-.p-footer-social__icon {
+.p-social__icon {
 	padding-block-end: 0.5em;
 }
 
-.p-footer-social__title {
+.p-social__title {
 	word-break: auto-phrase;
 }
 
 /* ===== アドセンス ===== */
-.p-footer-ads {
+.p-ads {
 	margin-inline: auto;
 	inline-size: min(100%, 960px);
 
@@ -64,5 +64,5 @@
 	}
 }
 
-.p-footer-ads__hdg {
+.p-ads__hdg {
 }
