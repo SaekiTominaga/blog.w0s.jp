@@ -82,7 +82,6 @@
 	--page-max-width: 1280px; /* ページの最大幅 */
 	--page-content-width: 1024px; /* コンテンツエリアの最大幅 */
 	--page-padding-inline: 10px; /* ページの左右の余白 */
-	--page-margin-inline: calc((100% - var(--page-max-width)) / 2 - var(--page-padding-inline)); /* ページの左右の余白 */
 
 	/* ===== Entry ===== */
 	--entry-padding-inline: min(2rem, 3dvi); /* 記事の左右の余白 */

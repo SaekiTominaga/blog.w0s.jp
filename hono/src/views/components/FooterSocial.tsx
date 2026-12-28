@@ -7,14 +7,14 @@ const FooterSocial: FC<{
 		iconFilename: string;
 	}[];
 }> = async ({ datas }) => (
-	<ul class="p-footer-social">
+	<ul class="p-social">
 		{datas.map(async (data) => (
 			<li>
 				<a href={data.url.toString()} rel="external">
-					<span class="p-footer-social__icon">
+					<span class="p-social__icon">
 						<img src={`/image/icon/${data.iconFilename}`} alt="" width="48" height="48" />
 					</span>
-					<span class="p-footer-social__title">{data.name}</span>
+					<span class="p-social__title">{data.name}</span>
 				</a>
 			</li>
 		))}

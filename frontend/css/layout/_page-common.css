@@ -4,57 +4,68 @@
 
 .l-page {
 	display: block grid;
+	container: page / inline-size;
 }
 
 /* ===== ページヘッダー ===== */
 .l-header {
-	display: block grid;
-	container: header / inline-size;
-	grid-template-areas: "site utility";
-	grid-column: header;
-	gap: 20px;
-	padding-block: 10px 40px;
-	line-height: var(--line-height-narrow);
+	--_search-inline-size: min(16rem, 100%);
 
-	@media (width <= 54em) {
-		grid-template-areas:
-			"site   "
-			"utility";
+	grid-area: header;
+	gap: 0.5rem 2rem;
+	padding-block: 0.625rem 2.5rem;
+	line-height: var(--line-height-narrow);
+}
+
+@container page (inline-size > 48rem) {
+	.l-header {
+		display: block grid;
+		grid: "site feed search" / 1fr auto var(--_search-inline-size);
+		align-items: end;
+	}
+
+	.l-header__site {
+		grid-area: site;
+	}
+
+	.l-header__feed {
+		grid-area: feed;
+	}
+
+	.l-header__search {
+		grid-area: search;
 	}
 }
 
-/* サイトロゴ */
-.l-header__site {
-	grid-column: site;
-}
+@container page (inline-size <= 48rem) {
+	.l-header {
+		display: block flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: end;
+	}
 
-/* ユーティリティー */
-.l-header__utility {
-	display: block flex;
-	flex-wrap: wrap;
-	grid-column: utility;
-	gap: 10px 20px;
-	align-items: flex-end;
-	justify-content: flex-end;
-}
+	.l-header__site {
+		flex: 100%;
+	}
 
-/* フィードリンク */
-.l-header__feed {
-}
+	.l-header__feed {
+		margin-block-start: 1.5rem;
+	}
 
-/* サイト内検索 */
-.l-header__search {
-	inline-size: min(16em, 100%);
+	.l-header__search {
+		flex: 0 var(--_search-inline-size);
+	}
 }
 
 /* ===== コンテンツエリア ===== */
 .l-content {
 	container: content / inline-size;
-	grid-column: content;
+	grid-area: content;
 
 	/* サイドバーがない場合は全幅で表示 */
 	&:not(:has(+ .l-sidebar)) {
-		grid-column: content / sidebar;
+		grid-area: content / content / sidebar / sidebar;
 	}
 }
 
@@ -63,7 +74,7 @@
 
 .l-content__body {
 	.l-content__header + & {
-		margin-block-start: 80px;
+		margin-block-start: 5rem;
 	}
 
 	&:has(> .l-entry) {
@@ -74,24 +85,23 @@
 }
 
 .l-content__footer {
-	margin-block-start: 120px;
+	margin-block-start: 5rem;
 }
 
 /* ===== サイドバー ===== */
 .l-sidebar {
 	display: block grid;
-	container: sidebar / inline-size;
-	grid-column: sidebar;
-	gap: 2.5em;
+	grid-area: sidebar;
+	row-gap: 2.5rem;
 	align-self: start;
 	line-height: var(--line-height-narrow);
 }
 
 /* ===== 宣伝 ===== */
 .l-cm {
-	container: cm / inline-size;
-	grid-column: cm;
-	margin-block-start: 100px;
+	grid-area: cm;
+	margin-block-start: 5rem;
+	line-height: var(--line-height-narrow);
 }
 
 /* ===== ページフッター ===== */
@@ -99,11 +109,10 @@
 	--_padding-inline: max(calc((100dvi - var(--page-max-width)) / 2), var(--page-padding-inline));
 
 	display: block grid;
-	container: footer / inline-size;
-	grid-template: "content" auto / 1fr;
-	grid-column: footer;
+	grid: "content" auto / 1fr;
+	grid-area: footer;
 	align-self: start;
-	margin-block-start: 80px;
+	margin-block-start: 5rem;
 	margin-inline: calc(0px - var(--_padding-inline));
 	border-block-start: 1px solid var(--border-color-light);
 	background-color: var(--bgcolor-light);
@@ -127,7 +136,6 @@
 
 /* アドセンス */
 .l-footer__ads {
-	container: footer-ads / inline-size;
 	grid-column: content;
 	margin-block-start: 8em;
 }

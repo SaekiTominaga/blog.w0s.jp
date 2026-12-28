@@ -3,8 +3,8 @@
  * ============================== */
 
 .l-page {
-	box-sizing: content-box;
-	grid-template:
+	box-sizing: revert;
+	grid:
 		"header  header " auto
 		"content sidebar" 1fr
 		"cm      cm     " auto
@@ -18,7 +18,7 @@
 
 @media (--breakpoint) {
 	.l-page {
-		grid-template:
+		grid:
 			"header " auto
 			"content" 1fr
 			"sidebar" auto
@@ -27,6 +27,6 @@
 	}
 
 	.l-sidebar {
-		margin-block-start: 80px;
+		margin-block-start: 5rem;
 	}
 }

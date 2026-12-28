@@ -22,6 +22,6 @@ await test('minimum attributes', async () => {
 				]}
 			/>,
 		),
-		'<aside class="p-sidebar-newly" aria-labelledby="id"><h2 class="p-sidebar-newly__hdg" id="id">heading</h2><ul class="p-sidebar-newly__links"><li><a aria-current="page" class="c-link-block-arrow"><span class="c-link-block-arrow__text">entry<b>1</b></span></a></li><li><a href="/entry/2" class="c-link-block-arrow"><span class="c-link-block-arrow__text">entry<b>2</b></span></a></li></ul></aside>',
+		'<aside class="p-newly" aria-labelledby="id"><h2 class="p-newly__hdg" id="id">heading</h2><ul class="p-newly__links"><li><a aria-current="page" class="c-link-block-arrow"><span class="c-link-block-arrow__text">entry<b>1</b></span></a></li><li><a href="/entry/2" class="c-link-block-arrow"><span class="c-link-block-arrow__text">entry<b>2</b></span></a></li></ul></aside>',
 	);
 });

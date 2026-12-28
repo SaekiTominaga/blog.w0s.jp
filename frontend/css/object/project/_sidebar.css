@@ -3,16 +3,16 @@
  * ============================== */
 
 /* ===== カテゴリー ===== */
-.p-sidebar-categories {
+.p-category {
 }
 
-.p-sidebar-categories__hdg {
+.p-category__hdg {
 	& + * {
 		margin-block-start: 0.25em;
 	}
 }
 
-.p-sidebar-categories__item {
+.p-category__item {
 	display: inline grid;
 	flex: 1 auto;
 	justify-content: center;
@@ -54,7 +54,7 @@
 	}
 }
 
-.p-sidebar-categories__panel {
+.p-category__panel {
 	border-block-width: 0 1px;
 	border-inline-width: 1px;
 	border-style: solid;
@@ -65,7 +65,7 @@
 	}
 }
 
-.p-sidebar-categories__links {
+.p-category__links {
 	font-size: calc(100% / pow(var(--font-ratio), 1));
 
 	& > li {
@@ -100,7 +100,7 @@
 }
 
 /* ===== 新着記事一覧 ===== */
-.p-sidebar-newly {
+.p-newly {
 	--_border-width: 1px;
 
 	display: block grid;
@@ -140,13 +140,13 @@
 	}
 }
 
-.p-sidebar-newly__hdg {
+.p-newly__hdg {
 	& + * {
 		padding-block-start: 0.125em;
 	}
 }
 
-.p-sidebar-newly__links {
+.p-newly__links {
 	font-size: calc(100% / pow(var(--font-ratio), 1));
 
 	& > li {

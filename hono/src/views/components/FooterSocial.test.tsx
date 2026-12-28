@@ -13,6 +13,6 @@ await test('multi data', async () => {
 				]}
 			/>,
 		),
-		'<ul class="p-footer-social"><li><a href="http://example.com/social1" rel="external"><span class="p-footer-social__icon"><img src="/image/icon/sns1.png" alt="" width="48" height="48"/></span><span class="p-footer-social__title">name1</span></a></li><li><a href="http://example.com/social2" rel="external"><span class="p-footer-social__icon"><img src="/image/icon/sns2.png" alt="" width="48" height="48"/></span><span class="p-footer-social__title">name2</span></a></li></ul>',
+		'<ul class="p-social"><li><a href="http://example.com/social1" rel="external"><span class="p-social__icon"><img src="/image/icon/sns1.png" alt="" width="48" height="48"/></span><span class="p-social__title">name1</span></a></li><li><a href="http://example.com/social2" rel="external"><span class="p-social__icon"><img src="/image/icon/sns2.png" alt="" width="48" height="48"/></span><span class="p-social__title">name2</span></a></li></ul>',
 	);
 });
