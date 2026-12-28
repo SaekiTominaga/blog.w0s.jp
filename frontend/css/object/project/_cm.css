@@ -12,7 +12,6 @@
 	border-radius: var(--border-radius-normal);
 	background-color: var(--color-white);
 	padding: 1em;
-	line-height: var(--line-height-narrow);
 }
 
 .p-book__hdg {

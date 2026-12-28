@@ -2,7 +2,7 @@
  *   リーダー表示
  * ============================== */
 .l-page {
-	grid-template: "content" auto / 1fr;
+	grid: "content" auto / 1fr;
 }
 
 .l-header,
