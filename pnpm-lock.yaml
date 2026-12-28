@@ -370,8 +370,8 @@ importers:
         specifier: '=5.1.1'
         version: 5.1.1
       nodemailer:
-        specifier: '=10.6.7'
-        version: 10.6.7
+        specifier: '=10.6.10'
+        version: 10.6.10
       whatwg-mimetype:
         specifier: '=5.0.0'
         version: 5.0.0
@@ -2584,8 +2584,8 @@ packages:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.7:
-    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
+  nodemailer@10.6.10:
+    resolution: {integrity: sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==}
     engines: {node: '>=20.0.0'}
 
   nth-check@2.1.1:
@@ -5179,7 +5179,7 @@ snapshots:
 
   node-releases@2.0.70: {}
 
-  nodemailer@10.6.7: {}
+  nodemailer@10.6.10: {}
 
   nth-check@2.1.1:
     dependencies:
