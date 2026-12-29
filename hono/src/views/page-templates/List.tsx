@@ -3,9 +3,8 @@ import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { EntryCountOfCategory, ListEntry, NewlyEntry } from '../../../@types/view.d.ts';
 import EntryList from '../components/EntryList.tsx';
 import ListPageNav from '../components/ListPageNav.tsx';
-import ContentFooter from '../layouts/content/Footer.tsx';
-import ContentHeader from '../layouts/content/Header.tsx';
-import ContentMain from '../layouts/content/Main.tsx';
+import ContentBody from '../layouts/content/Body.tsx';
+import ContentNav from '../layouts/content/Nav.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
 import PageSidebar from '../layouts/page/Sidebar.tsx';
@@ -54,15 +53,15 @@ const Page: FC<Readonly<ElementParam>> = async ({ pagePathAbsoluteUrl, page, tot
 				<PageHeader pagePathAbsoluteUrl={pagePathAbsoluteUrl} heading={true} />
 
 				<main id="content" class="l-content">
-					<ContentHeader>
+					<ContentNav>
 						<ListPageNav page={page} totalPage={totalPage} />
-					</ContentHeader>
-					<ContentMain>
+					</ContentNav>
+					<ContentBody>
 						<EntryList type="list" entries={entries} />
-					</ContentMain>
-					<ContentFooter>
+					</ContentBody>
+					<ContentNav>
 						<ListPageNav page={page} totalPage={totalPage} />
-					</ContentFooter>
+					</ContentNav>
 				</main>
 
 				<PageSidebar entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />

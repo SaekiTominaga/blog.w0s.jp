@@ -20,8 +20,9 @@ import MarkdownPreview from '../components/MarkdownPreview.tsx';
 import PostSelectImage from '../components/PostSelectImage.tsx';
 import Table from '../components/Table.tsx';
 import Title from '../components/Title.tsx';
-import ContentHeader from '../layouts/content/Header.tsx';
-import ContentMain from '../layouts/content/Main.tsx';
+import ContentBody from '../layouts/content/Body.tsx';
+import ContentNav from '../layouts/content/Nav.tsx';
+import ContentTitle from '../layouts/content/Title.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
 
@@ -67,14 +68,15 @@ const Page: FC<Readonly<ElementParam>> = async ({
 				<PageHeader pagePathAbsoluteUrl={pagePathAbsoluteUrl} />
 
 				<main id="content" class="l-content">
-					<ContentHeader>
+					<ContentTitle>
 						<Title>記事投稿</Title>
-
+					</ContentTitle>
+					<ContentNav>
 						<p>
 							<a href="/admin/">新規記事投稿</a>
 						</p>
-					</ContentHeader>
-					<ContentMain>
+					</ContentNav>
+					<ContentBody>
 						<section id="select">
 							<Heading headingLevel={2}>記事選択</Heading>
 
@@ -429,7 +431,7 @@ const Page: FC<Readonly<ElementParam>> = async ({
 						>
 							<p id="form-submit-overlay-message">送信中</p>
 						</dialog>
-					</ContentMain>
+					</ContentBody>
 				</main>
 
 				<PageFooter />

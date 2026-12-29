@@ -12,9 +12,8 @@
 	--_search-inline-size: min(16rem, 100%);
 
 	grid-area: header;
-	gap: 0.5rem 2rem;
-	padding-block: 0.625rem 2.5rem;
-	line-height: var(--line-height-narrow);
+	column-gap: 2rem;
+	padding-block: 1rem 2rem;
 }
 
 @container page (inline-size > 48rem) {
@@ -50,11 +49,12 @@
 	}
 
 	.l-header__feed {
-		margin-block-start: 1.5rem;
+		margin-block-start: 2.5rem;
 	}
 
 	.l-header__search {
 		flex: 0 var(--_search-inline-size);
+		margin-block-start: 0.5rem;
 	}
 }
 
@@ -69,11 +69,17 @@
 	}
 }
 
-.l-content__header {
+.l-content__title {
+}
+
+.l-content__nav {
+	&:not(:first-child) {
+		margin-block-start: 2.5rem;
+	}
 }
 
 .l-content__body {
-	.l-content__header + & {
+	&:not(:first-child) {
 		margin-block-start: 5rem;
 	}
 
@@ -84,24 +90,21 @@
 	}
 }
 
-.l-content__footer {
-	margin-block-start: 5rem;
-}
-
 /* ===== サイドバー ===== */
 .l-sidebar {
 	display: block grid;
 	grid-area: sidebar;
+	grid-template-columns: minmax(0, 1fr);
 	row-gap: 2.5rem;
 	align-self: start;
-	line-height: var(--line-height-narrow);
 }
 
 /* ===== 宣伝 ===== */
 .l-cm {
+	display: block grid;
 	grid-area: cm;
+	grid-template-columns: minmax(0, 1fr);
 	margin-block-start: 5rem;
-	line-height: var(--line-height-narrow);
 }
 
 /* ===== ページフッター ===== */
@@ -109,33 +112,39 @@
 	--_padding-inline: max(calc((100dvi - var(--page-max-width)) / 2), var(--page-padding-inline));
 
 	display: block grid;
-	grid: "content" auto / 1fr;
+	container: footer / inline-size;
 	grid-area: footer;
-	align-self: start;
+	grid-template-columns: minmax(0, 1fr);
 	margin-block-start: 5rem;
 	margin-inline: calc(0px - var(--_padding-inline));
 	border-block-start: 1px solid var(--border-color-light);
 	background-color: var(--bgcolor-light);
-	padding-block: 50px;
+	padding-block: 2.5rem;
 	padding-inline: var(--_padding-inline);
-	line-height: var(--line-height-narrow);
 }
 
 /* サイトナビゲーション */
 .l-footer__nav {
-	container: footer-nav / inline-size;
-	grid-column: content;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 /* ソーシャルメディア */
 .l-footer__social {
-	container: footer-social / inline-size;
-	grid-column: content;
-	margin-block-start: 2em;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 2rem;
+
+	@container footer (inline-size >= 360px) {
+		justify-items: end;
+	}
 }
 
 /* アドセンス */
 .l-footer__ads {
-	grid-column: content;
-	margin-block-start: 8em;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 8rem;
+	margin-inline: auto;
+	inline-size: min(100%, 960px);
 }

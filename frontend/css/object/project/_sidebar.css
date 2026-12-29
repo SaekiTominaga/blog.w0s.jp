@@ -4,6 +4,7 @@
 
 /* ===== カテゴリー ===== */
 .p-category {
+	line-height: var(--line-height-narrow);
 }
 
 .p-category__hdg {
@@ -108,6 +109,7 @@
 		".       heading .      " 1fr
 		"hleft   heading hright " 1fr
 		"content content content" auto / calc(var(--_border-width) + 0.5em) auto minmax(calc(var(--_border-width) + 0.5em), 1fr);
+	line-height: var(--line-height-narrow);
 
 	&::before,
 	&::after {

@@ -36,7 +36,7 @@ export default {
 			},
 		},
 		{
-			selector: '.l-entry-body',
+			selector: '.l-entry__body',
 			rules: {
 				'no-empty-palpable-content': false,
 			},

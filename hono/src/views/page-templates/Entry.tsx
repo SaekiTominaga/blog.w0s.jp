@@ -8,7 +8,6 @@ import EntryCategory from '../components/EntryCategory.tsx';
 import EntryMeta from '../components/EntryMeta.tsx';
 import EntryRelation from '../components/EntryRelation.tsx';
 import EntryTitle from '../components/EntryTitle.tsx';
-import ContentMain from '../layouts/content/Main.tsx';
 import PageFooter from '../layouts/page/Footer.tsx';
 import PageHeader from '../layouts/page/Header.tsx';
 import PageSidebar from '../layouts/page/Sidebar.tsx';
@@ -85,39 +84,37 @@ const Page: FC<Readonly<ElementParam>> = async ({
 				<PageHeader pagePathAbsoluteUrl={pagePathAbsoluteUrl} />
 
 				<main id="content" class="l-content">
-					<ContentMain>
-						<article class="l-entry">
-							<header class="l-entry-header">
-								<div class="l-entry-header__title">
-									<EntryTitle>{raw(structuredData.titleMarked)}</EntryTitle>
+					<article class="l-entry">
+						<header>
+							<div class="l-entry__title">
+								<EntryTitle>{raw(structuredData.titleMarked)}</EntryTitle>
+							</div>
+
+							<div class="l-entry__meta">
+								<EntryMeta registedAt={structuredData.datePublished} updatedAt={structuredData.dateModified} />
+							</div>
+						</header>
+
+						<div class="l-entry__body">{raw(message)}</div>
+
+						<footer>
+							{categoryNames.length > 0 ? (
+								<div class="l-entry__category">
+									<EntryCategory heading="カテゴリー" categories={categoryNames} />
 								</div>
+							) : undefined}
 
-								<div class="l-entry-header__meta">
-									<EntryMeta registedAt={structuredData.datePublished} updatedAt={structuredData.dateModified} />
+							<div class="l-entry__action">
+								<EntryAction />
+							</div>
+
+							{relations.length > 0 ? (
+								<div class="l-entry__relation">
+									<EntryRelation heading="関連記事" relations={relations} />
 								</div>
-							</header>
-
-							<div class="l-entry-body">{raw(message)}</div>
-
-							<footer class="l-entry-footer">
-								{categoryNames.length > 0 ? (
-									<div class="l-entry-footer__category">
-										<EntryCategory heading="カテゴリー" categories={categoryNames} />
-									</div>
-								) : undefined}
-
-								<div class="l-entry-footer__action">
-									<EntryAction />
-								</div>
-
-								{relations.length > 0 ? (
-									<div class="l-entry-footer__relation">
-										<EntryRelation heading="関連記事" relations={relations} />
-									</div>
-								) : undefined}
-							</footer>
-						</article>
-					</ContentMain>
+							) : undefined}
+						</footer>
+					</article>
 				</main>
 
 				<PageSidebar entryId={entryId} entryCountOfCategoryList={entryCountOfCategoryList} newlyEntries={newlyEntries} />
