@@ -15,7 +15,7 @@ export default {
 		'function-disallowed-list': ['rgb', 'hsl', 'hwb', 'lab', 'lch'], // `color-function` parameter accepts only `oklab()` or `oklch()` <https://drafts.csswg.org/css-color/#typedef-color-function>
 	},
 	referenceFiles: {
-		files: ['css/foundation/_@custom-media.css', 'css/foundation/_@keyframes.css', 'css/foundation/_var.css', 'css/object/project/entry/_entry.css'],
+		files: ['css/foundation/_@custom-media.css', 'css/foundation/_@keyframes.css', 'css/foundation/_var.css'],
 	},
 	extends: ['@w0s/stylelint-config'],
 	overrides: [
