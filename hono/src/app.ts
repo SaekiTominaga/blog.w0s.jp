@@ -19,7 +19,7 @@ import { previewApp as apiPreviewApp } from './controller/api/preview.ts';
 import { categoryApp } from './controller/category.ts';
 import { entryApp } from './controller/entry.ts';
 import { listApp, topApp } from './controller/list.ts';
-import { getLogger } from './logger.ts';
+import loggerBase from './logger.ts';
 import { basicAuth } from './util/auth.ts';
 import { getCsp as cspHeader, parseXForwardedFor, getReportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
 import { isApi } from './util/request.ts';
@@ -32,7 +32,10 @@ const app = new Hono<{ Variables: Variables }>();
 
 /* Logger */
 app.use(async (context, next) => {
-	context.set('logger', getLogger(context.req.path));
+	const { req } = context;
+
+	context.set('logger', loggerBase.child({ label: req.path }));
+
 	await next();
 });
 
@@ -319,7 +322,7 @@ app.onError(async (err, context) => {
 });
 
 if (env('NODE_ENV') !== 'test') {
-	const logger = getLogger(path.basename(import.meta.url));
+	const logger = loggerBase.child({});
 
 	serve(
 		{
