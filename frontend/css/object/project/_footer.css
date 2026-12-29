@@ -4,16 +4,15 @@
 
 /* ===== サイトナビゲーション ===== */
 .p-footer-nav {
-	--_flex-direction: column;
-
 	display: block flex;
-	flex-direction: var(--_flex-direction);
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 1em 2em;
 	justify-content: flex-start;
+	line-height: var(--line-height-narrow);
 
-	@container footer-nav (inline-size >= 30em) {
-		--_flex-direction: row;
+	@container footer (inline-size >= 36em) {
+		flex-direction: row;
 	}
 
 	& :any-link {
@@ -27,11 +26,8 @@
 	flex-direction: row;
 	flex-wrap: wrap;
 	gap: 24px;
+	line-height: var(--line-height-narrow);
 	font-size: calc(100% / pow(var(--font-ratio), 2));
-
-	@container footer-social (inline-size >= 600px) {
-		justify-content: flex-end;
-	}
 
 	& :any-link {
 		display: block grid;
@@ -56,8 +52,7 @@
 
 /* ===== アドセンス ===== */
 .p-ads {
-	margin-inline: auto;
-	inline-size: min(100%, 960px);
+	line-height: var(--line-height-narrow);
 
 	& .adsbygoogle {
 		display: block flow;

@@ -3,7 +3,7 @@
  * ============================== */
 
 /* ===== Stack ===== */
-:where(.l-content__header, .l-content__body, .l-content__body > section:not([class]), .l-content__footer, .c-stack, .entry-quote, .entry-box) {
+:where(.l-content__body, .l-content__body > section:not([class]), .c-stack, .entry-quote, .entry-box) {
 	& > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
@@ -15,7 +15,7 @@
 	}
 }
 
-:where(.l-entry-body, .l-entry-body > section:not([class]), .l-entry-body > section:not([class]) > section:not([class])) {
+:where(.l-entry__body, .l-entry__body > section:not([class]), .l-entry__body > section:not([class]) > section:not([class])) {
 	& > * + * {
 		margin-block-start: calc(var(--stack-margin-base) * 1.5);
 	}
@@ -33,7 +33,7 @@
 	}
 }
 
-@scope (.l-entry-body) to (section > section) {
+@scope (.l-entry__body) to (section > section) {
 	section:not([class]) {
 		margin-block-start: calc(var(--stack-margin-base) * 3);
 	}
@@ -43,7 +43,7 @@
 	}
 }
 
-@scope (.l-entry-body > section) to (section > section) {
+@scope (.l-entry__body > section) to (section > section) {
 	section:not([class]) {
 		margin-block-start: calc(var(--stack-margin-base) * 2);
 	}

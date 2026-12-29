@@ -2,7 +2,7 @@
  *   Markdown 変換による記事本文
  * ============================== */
 
-.l-entry-body {
+.l-entry__body {
 	& section:not([class]) {
 		&:target {
 			animation-name: entry-section-target;
@@ -24,7 +24,7 @@
 	}
 }
 
-@scope (.l-entry-body > section) to (section) {
+@scope (.l-entry__body > section) to (section) {
 	.entry-hdg {
 		border-block-end: 1px solid var(--border-color-dark);
 		padding-block: 0.5em;
@@ -32,7 +32,7 @@
 	}
 }
 
-@scope (.l-entry-body > section > section) to (section) {
+@scope (.l-entry__body > section > section) to (section) {
 	.entry-hdg {
 		font-size: calc(100% * pow(var(--font-ratio), 3));
 

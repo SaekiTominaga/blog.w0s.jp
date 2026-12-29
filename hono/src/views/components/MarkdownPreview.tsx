@@ -26,7 +26,7 @@ const MarkdownPreview: FC<{ previewLabel: string }> = async ({ previewLabel }) =
 		<div class="p-markdown-preview__preview">
 			<section aria-label={previewLabel} class="l-entry">
 				<template id="js-preview">
-					<div class="l-entry-body"></div>
+					<div class="l-entry__body"></div>
 				</template>
 			</section>
 		</div>
