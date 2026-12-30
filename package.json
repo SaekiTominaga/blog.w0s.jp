@@ -26,7 +26,7 @@
 		"oxlint-plugin-safely-storage": "=1.0.2",
 		"oxlint-tsgolint": "=7.1.2000",
 		"rimraf": "=6.1.6",
-		"stylelint": "=18.2.0",
+		"stylelint": "=18.3.0",
 		"tslib": "=2.9.1",
 		"typescript": "=6.0.3",
 		"vfile-message": "=4.0.4"
