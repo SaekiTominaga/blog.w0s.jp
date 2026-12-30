@@ -53,7 +53,7 @@
 .p-post-select-image {
 	box-sizing: revert;
 	display: block grid;
-	grid-template:
+	grid:
 		"image image"
 		"ctrl  meta " / max-content minmax(0, 1fr);
 	gap: 0.5em 1em;

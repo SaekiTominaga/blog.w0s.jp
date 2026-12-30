@@ -521,7 +521,7 @@
 	--_bullet-gap: 0.5em;
 
 	display: block grid;
-	grid-template:
+	grid:
 		"image title" auto
 		"image .    " 1fr / max-content minmax(0, 1fr);
 	gap: 0.5em calc(24px + var(--_bullet-inline-size) + var(--_bullet-gap));
