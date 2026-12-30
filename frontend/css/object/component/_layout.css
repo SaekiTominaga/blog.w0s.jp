@@ -20,7 +20,7 @@
 		margin-block-start: calc(var(--stack-margin-base) * 1.5);
 	}
 
-	& > .entry-toc {
+	& > * + .entry-toc {
 		margin-block: calc(var(--stack-margin-base) * 3);
 	}
 
@@ -28,7 +28,7 @@
 		margin-block-start: calc(var(--stack-margin-base) / 2);
 	}
 
-	& > .entry-footnote {
+	& > * + .entry-footnote {
 		margin-block-start: calc(var(--stack-margin-base) * 6);
 	}
 }
