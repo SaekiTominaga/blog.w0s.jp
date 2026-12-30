@@ -22,11 +22,11 @@
 
 .p-book__item {
 	display: block grid;
-	grid-template:
+	grid:
 		"image title"
 		"image summary"
 		"image details"
-		"image link" / auto 1fr;
+		"image link" / max-content minmax(0, 1fr);
 	gap: 0 15px;
 	align-self: start;
 }
@@ -96,12 +96,12 @@
 
 @container book-item (inline-size <= calc(160px + 1px * 2 + 15px + 8em)) {
 	.p-book__item {
-		grid-template:
+		grid:
 			"title"
 			"summary"
 			"image"
 			"details"
-			"link";
+			"link" / minmax(0, 1fr);
 
 		& + & {
 			border-block-start: 1px solid var(--border-color-light);

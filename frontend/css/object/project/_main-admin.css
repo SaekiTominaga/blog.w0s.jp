@@ -10,7 +10,7 @@
 
 .p-markdown-preview__messages {
 	display: block grid;
-	grid-template-columns: auto auto 1fr auto;
+	grid-template-columns: max-content max-content auto auto;
 	margin: 1px;
 	inline-size: fit-content;
 
@@ -55,7 +55,7 @@
 	display: block grid;
 	grid-template:
 		"image image"
-		"ctrl  meta " / auto 1fr;
+		"ctrl  meta " / max-content minmax(0, 1fr);
 	gap: 0.5em 1em;
 	align-items: start;
 	border: 1px solid var(--color-black);

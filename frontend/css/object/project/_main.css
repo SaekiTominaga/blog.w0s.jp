@@ -43,7 +43,7 @@
 	display: block grid;
 	grid-template:
 		"image title" auto
-		"image meta " 1fr / auto 1fr;
+		"image meta " 1fr / max-content minmax(0, 1fr);
 	gap: 0.5em calc(24px + var(--_bullet-inline-size) + var(--_bullet-gap));
 	line-height: var(--line-height-narrow);
 	font-size: calc(100% * pow(var(--font-ratio), 3));
