@@ -4,7 +4,7 @@
 
 .l-entry {
 	display: block grid;
-	grid-template-columns: minmax(0, 1fr); /* コードフェンスによる <pre> 要素の長い行が含まれる場合の対策 */
+	grid-template-columns: minmax(0, 1fr);
 	row-gap: 5rem;
 	font-family: arial, sans-serif;
 

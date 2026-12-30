@@ -41,18 +41,18 @@
 	--_bullet-gap: 0.5em;
 
 	display: block grid;
-	grid-template:
+	grid:
 		"image title" auto
-		"image meta " 1fr / auto 1fr;
+		"image meta " 1fr / max-content minmax(0, 1fr);
 	gap: 0.5em calc(24px + var(--_bullet-inline-size) + var(--_bullet-gap));
 	line-height: var(--line-height-narrow);
 	font-size: calc(100% * pow(var(--font-ratio), 3));
 
 	@container entry-list (inline-size < 24em) {
-		grid-template:
+		grid:
 			"title"
 			"image"
-			"meta ";
+			"meta " / minmax(0, 1fr);
 	}
 
 	@container entry-list (16em <= inline-size < 24em) {

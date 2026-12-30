@@ -19,7 +19,7 @@
 @container page (inline-size > 48rem) {
 	.l-header {
 		display: block grid;
-		grid: "site feed search" / 1fr auto var(--_search-inline-size);
+		grid: "site feed search" / minmax(0, 1fr) auto var(--_search-inline-size);
 		align-items: end;
 	}
 

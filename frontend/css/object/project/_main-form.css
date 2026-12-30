@@ -4,13 +4,9 @@
 
 /* ===== コントロールエリア（グリッド形式の整形） ===== */
 .p-form-grid {
-	--_gap-block: 1em;
-	--_gap-inline: 1em;
-
 	display: block grid;
-	grid-template-areas: "legend contents";
-	grid-template-columns: auto 1fr;
-	gap: var(--_gap-block) var(--_gap-inline);
+	grid: "legend contents" / auto minmax(0, 1fr);
+	gap: 1em;
 }
 
 .p-form-grid__group {
@@ -20,12 +16,6 @@
 
 	&:has(> :disabled) {
 		opacity: 0.5;
-	}
-
-	/* 複雑なフォームは区切り線を付ける */
-	.p-form-grid.-complex & {
-		border-block-end: 1px solid var(--border-color-light);
-		padding-block-end: var(--_gap-block);
 	}
 
 	& > fieldset {
@@ -84,7 +74,7 @@
 
 	&:not([hidden]) {
 		display: block grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: max-content minmax(0, 1fr);
 		gap: 0.5em;
 	}
 }
