@@ -300,83 +300,57 @@ const Page: FC<Readonly<ElementParam>> = async ({
 									<tr>
 										<th scope="row">注釈</th>
 										<td>
-											<pre>
-												<code>
-													note:<b class="u-red">␣</b>
-												</code>
-											</pre>
+											<samp>
+												note:<b class="u-red">␣</b>
+											</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">追記</th>
 										<td>
-											<pre>
-												<code>
-													+YYYY-MM-DD:<b class="u-red">␣</b>
-												</code>
-											</pre>
+											<samp>
+												+YYYY-MM-DD:<b class="u-red">␣</b>
+											</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">画像、動画</th>
 										<td>
-											<pre>
-												<code>
-													@ファイル名:<b class="u-red">␣</b>キャプション<b class="u-red">␣</b>&lt;幅x高さ<b class="u-red">?</b>&gt;
-												</code>
-											</pre>
+											<samp>
+												@ファイル名:<b class="u-red">␣</b>キャプション<b class="u-red">␣</b>&lt;幅x高さ<b class="u-red">?</b>&gt;
+											</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">YouTube 動画</th>
 										<td>
-											<pre>
-												<code>
-													@youtube:<b class="u-red">␣</b>ID<b class="u-red">␣</b>キャプション<b class="u-red">␣</b>&lt;幅x高さ<b class="u-red">?</b>
-													<b class="u-red">␣</b>開始秒(-終了秒<b class="u-red">?</b>)s<b class="u-red">?</b>&gt;
-												</code>
-											</pre>
+											<samp>
+												@youtube:<b class="u-red">␣</b>ID<b class="u-red">␣</b>キャプション<b class="u-red">␣</b>&lt;幅x高さ<b class="u-red">?</b>
+												<b class="u-red">␣</b>開始秒(-終了秒<b class="u-red">?</b>)s<b class="u-red">?</b>&gt;
+											</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">Amazon 商品</th>
 										<td>
-											<pre>
-												<code>
-													@amazon:<b class="u-red">␣</b>ASIN<b class="u-red">␣</b>商品タイトル<b class="u-red">␣</b>&lt;画像ID<b class="u-red">?</b>
-													<b class="u-red">␣</b>幅x高さ<b class="u-red">?</b>&gt;
-												</code>
-											</pre>
-										</td>
-									</tr>
-									<tr>
-										<th scope="row">
-											記述リスト（<code>dl</code>）
-										</th>
-										<td>
-											<pre>
-												<code>
-													定義語 :<b class="u-red">␣</b>説明文
-												</code>
-											</pre>
+											<samp>
+												@amazon:<b class="u-red">␣</b>ASIN<b class="u-red">␣</b>商品タイトル<b class="u-red">␣</b>&lt;画像ID<b class="u-red">?</b>
+												<b class="u-red">␣</b>幅x高さ<b class="u-red">?</b>&gt;
+											</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">引用の「中略」</th>
 										<td>
-											<pre>
-												<code>&gt;~</code>
-											</pre>
+											<samp>&gt;~</samp>
 										</td>
 									</tr>
 									<tr>
 										<th scope="row">出典のURI、言語、タイトル</th>
 										<td>
-											<pre>
-												<code>
-													&gt;-<b class="u-red">␣</b>?
-												</code>
-											</pre>
+											<samp>
+												&gt;-<b class="u-red">␣</b>?
+											</samp>
 										</td>
 									</tr>
 									<tr>
@@ -384,39 +358,31 @@ const Page: FC<Readonly<ElementParam>> = async ({
 											表見出しセル（<code>th[scope=row]</code>）
 										</th>
 										<td>
-											<pre>
-												<code>|~</code>
-											</pre>
+											<samp>|~</samp>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row">汎用ボックス</th>
+										<th scope="row">汎用コンテナ</th>
 										<td>
-											<pre>
-												<code>:::normal :::</code>
-											</pre>
+											<samp>
+												:::normal
+												<br />
+												:::
+											</samp>
 										</td>
 									</tr>
 								</tbody>
 								<tbody>
 									<tr>
-										<th scope="row">
-											記事リンク（<code>a</code>）
-										</th>
+										<th scope="row">記事リンク</th>
 										<td>
-											<pre>
-												<code>[リンク名](記事 ID)</code>
-											</pre>
+											<samp>[リンク名](記事 ID)</samp>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row">
-											記事内リンク（<code>a</code>）
-										</th>
+										<th scope="row">記事内リンク</th>
 										<td>
-											<pre>
-												<code>[リンク名](#section-N)</code>
-											</pre>
+											<samp>[リンク名](#section-N)</samp>
 										</td>
 									</tr>
 								</tbody>
