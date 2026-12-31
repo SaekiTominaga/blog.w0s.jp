@@ -190,7 +190,7 @@ importers:
         version: 1.0.9(oxlint-plugin-safely-storage@1.0.2(@oxlint/plugins@1.99.0)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000)))(oxlint-tsgolint@7.1.2000)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))
       '@w0s/stylelint-config':
         specifier: '=5.2.0'
-        version: 5.2.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)
+        version: 5.2.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.3.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.3.0))(stylelint-config-standard@41.1.0(stylelint@18.3.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.3.0))(stylelint-order@8.1.3(stylelint@18.3.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.3.0))(stylelint-root-colors@3.0.4(stylelint@18.3.0))(stylelint@18.3.0)
       '@w0s/tsconfig':
         specifier: '=3.2.2'
         version: 3.2.2(typescript@6.0.3)
@@ -210,8 +210,8 @@ importers:
         specifier: '=6.1.6'
         version: 6.1.6
       stylelint:
-        specifier: '=18.2.0'
-        version: 18.2.0
+        specifier: '=18.3.0'
+        version: 18.3.0
       tslib:
         specifier: '=2.9.1'
         version: 2.9.1
@@ -3061,8 +3061,8 @@ packages:
     peerDependencies:
       stylelint: ^16.0.0 || ^17.0.0 || ^18.0.0
 
-  stylelint@18.2.0:
-    resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
+  stylelint@18.3.0:
+    resolution: {integrity: sha512-fcsBqord5OCCGr++dbfhKoa2UIwSnxJOqzRAb6IREBJJRKs3h7kS5JzhgnYOJxh0wXvS2wh1LXIdumdSPsktbw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -4163,16 +4163,16 @@ snapshots:
 
   '@w0s/string-convert@4.0.2': {}
 
-  '@w0s/stylelint-config@5.2.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.2.0))(stylelint-config-standard@41.1.0(stylelint@18.2.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.2.0))(stylelint-order@8.1.3(stylelint@18.2.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0))(stylelint-root-colors@3.0.4(stylelint@18.2.0))(stylelint@18.2.0)':
+  '@w0s/stylelint-config@5.2.0(stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.3.0))(stylelint-config-concentric-order@5.5.0(stylelint@18.3.0))(stylelint-config-standard@41.1.0(stylelint@18.3.0))(stylelint-no-default-viewport@2.0.4(stylelint@18.3.0))(stylelint-order@8.1.3(stylelint@18.3.0))(stylelint-plugin-defensive-css@2.10.1(stylelint@18.3.0))(stylelint-root-colors@3.0.4(stylelint@18.3.0))(stylelint@18.3.0)':
     dependencies:
-      stylelint: 18.2.0
-      stylelint-attribute-case-sensitivity: 3.1.5(stylelint@18.2.0)
-      stylelint-config-concentric-order: 5.5.0(stylelint@18.2.0)
-      stylelint-config-standard: 41.1.0(stylelint@18.2.0)
-      stylelint-no-default-viewport: 2.0.4(stylelint@18.2.0)
-      stylelint-order: 8.1.3(stylelint@18.2.0)
-      stylelint-plugin-defensive-css: 2.10.1(stylelint@18.2.0)
-      stylelint-root-colors: 3.0.4(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-attribute-case-sensitivity: 3.1.5(stylelint@18.3.0)
+      stylelint-config-concentric-order: 5.5.0(stylelint@18.3.0)
+      stylelint-config-standard: 41.1.0(stylelint@18.3.0)
+      stylelint-no-default-viewport: 2.0.4(stylelint@18.3.0)
+      stylelint-order: 8.1.3(stylelint@18.3.0)
+      stylelint-plugin-defensive-css: 2.10.1(stylelint@18.3.0)
+      stylelint-root-colors: 3.0.4(stylelint@18.3.0)
 
   '@w0s/tab@7.0.0': {}
 
@@ -5842,52 +5842,52 @@ snapshots:
 
   strip-json-comments@5.1.0: {}
 
-  stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.2.0):
+  stylelint-attribute-case-sensitivity@3.1.5(stylelint@18.3.0):
     dependencies:
       postcss-selector-parser: 7.2.1
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-config-concentric-order@5.5.0(stylelint@18.2.0):
+  stylelint-config-concentric-order@5.5.0(stylelint@18.3.0):
     dependencies:
-      stylelint-order: 7.0.1(stylelint@18.2.0)
+      stylelint-order: 7.0.1(stylelint@18.3.0)
     transitivePeerDependencies:
       - stylelint
 
-  stylelint-config-recommended@19.1.0(stylelint@18.2.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-config-standard@41.1.0(stylelint@18.2.0):
+  stylelint-config-standard@41.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
 
-  stylelint-no-default-viewport@2.0.4(stylelint@18.2.0):
+  stylelint-no-default-viewport@2.0.4(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-order@7.0.1(stylelint@18.2.0):
+  stylelint-order@7.0.1(stylelint@18.3.0):
     dependencies:
       postcss: 8.5.35
       postcss-sorting: 9.1.0(postcss@8.5.35)
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-order@8.1.3(stylelint@18.2.0):
+  stylelint-order@8.1.3(stylelint@18.3.0):
     dependencies:
       postcss: 8.5.35
       postcss-sorting: 10.0.0(postcss@8.5.35)
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-plugin-defensive-css@2.10.1(stylelint@18.2.0):
+  stylelint-plugin-defensive-css@2.10.1(stylelint@18.3.0):
     dependencies:
       postcss-selector-parser: 7.2.1
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-root-colors@3.0.4(stylelint@18.2.0):
+  stylelint-root-colors@3.0.4(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint@18.2.0:
+  stylelint@18.3.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
