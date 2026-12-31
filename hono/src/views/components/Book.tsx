@@ -2,9 +2,9 @@ import type { FC } from 'hono/jsx';
 import Anchor from './inline/Anchor.tsx';
 
 const Book: FC<{
+	sectionDepth: 1 | 2 | 3 | 4;
 	landmarkId: string;
 	heading: string;
-	headingLevel: 2 | 3 | 4 | 5 | 6;
 	items: {
 		id: string;
 		title: string;
@@ -19,8 +19,9 @@ const Book: FC<{
 			height: number;
 		};
 	}[];
-}> = async ({ landmarkId, heading, headingLevel, items }) => {
-	const Heading = `h${headingLevel}` as const;
+}> = async ({ sectionDepth, landmarkId, heading, items }) => {
+	const Heading = `h${sectionDepth + 1}` as 'h2' | 'h3' | 'h4' | 'h5';
+	const ItemHeading = `h${sectionDepth + 2}` as 'h3' | 'h4' | 'h5' | 'h6';
 
 	return (
 		<aside class="p-book" aria-labelledby={landmarkId}>
@@ -30,9 +31,9 @@ const Book: FC<{
 
 			{items.map(async ({ id, title, summary, details, linkUrl, image }) => (
 				<section class="p-book__item">
-					<h3 class="p-book__title" id={`${id}-title`}>
+					<ItemHeading class="p-book__title" id={`${id}-title`}>
 						<cite>{title}</cite>
-					</h3>
+					</ItemHeading>
 
 					<p class="p-book__summary">
 						<b>{summary}</b>

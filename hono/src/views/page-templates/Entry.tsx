@@ -122,9 +122,9 @@ const Page: FC<Readonly<ElementParam>> = async ({
 				{categoryFileNames === 'railway' ? (
 					<div id="cm" class="l-cm">
 						<Book
+							sectionDepth={1}
 							landmarkId="landmark-cm-label"
 							heading="著書の紹介"
-							headingLevel={2}
 							items={[
 								{
 									id: 'cm-9000',
