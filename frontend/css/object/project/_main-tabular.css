@@ -22,7 +22,7 @@
 	}
 
 	& > tbody {
-		thead + & {
+		:is(thead, tbody) + & {
 			border-block-start: 2px solid;
 		}
 
