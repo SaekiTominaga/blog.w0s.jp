@@ -23,10 +23,10 @@
 .p-book__item {
 	display: block grid;
 	grid:
-		"image title"
-		"image summary"
-		"image details"
-		"image link" / max-content minmax(0, 1fr);
+		"image title" auto
+		"image summary" auto
+		"image details" auto
+		"image link" 1fr / max-content minmax(0, 1fr);
 	gap: 0 15px;
 	align-self: start;
 }

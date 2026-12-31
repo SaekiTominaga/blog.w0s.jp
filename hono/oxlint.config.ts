@@ -8,6 +8,7 @@ export default defineConfig({
 			files: ['*.tsx'],
 			rules: {
 				'eslint/no-template-curly-in-string': 'off',
+				'typescript/no-unsafe-type-assertion': 'off', // 見出し要素の組み立てで `h${sectionDepth + 1}` as 'h2' のようなアサーションを許容
 				'typescript/prefer-readonly-parameter-types': 'off',
 			},
 		},
