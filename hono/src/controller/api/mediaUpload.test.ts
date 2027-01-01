@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { after, test } from 'node:test';
 import { env } from '@w0s/env-value-type';
 import sharp from 'sharp';
-import type { MediaUpload } from '../../../../@types/api.d.ts';
+import type { MediaUpload, Problem } from '../../../../@types/api.d.ts';
 import app from '../../app.ts';
 import configProcess from '../../config/process.ts';
 import { getAuthFile } from '../../util/auth.ts';
@@ -26,13 +26,13 @@ await test('no auth', async () => {
 	});
 
 	assert.equal(res.status, 401);
+	assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-	const json = (await res.json()) as MediaUpload;
+	const json = (await res.json()) as Problem;
 
-	assert.equal('error' in json, true);
-	if ('error' in json) {
-		assert.equal(json.error.message, 'Client error');
-	}
+	assert.equal(json.status, 401);
+	assert.equal(json.title, 'Client error');
+	assert.equal(json.detail, '');
 });
 
 await test('validator', async (t) => {
@@ -43,13 +43,13 @@ await test('validator', async (t) => {
 		});
 
 		assert.equal(res.status, 400);
+		assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-		const json = (await res.json()) as MediaUpload;
+		const json = (await res.json()) as Problem;
 
-		assert.equal('error' in json, true);
-		if ('error' in json) {
-			assert.equal(json.error.message, 'The `files` parameter is required');
-		}
+		assert.equal(json.status, 400);
+		assert.equal(json.title, 'Client error');
+		assert.equal(json.detail, 'The `files` parameter is required');
 	});
 
 	await t.test('files', async (t2) => {
@@ -64,13 +64,13 @@ await test('validator', async (t) => {
 			});
 
 			assert.equal(res.status, 400);
+			assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-			const json = (await res.json()) as MediaUpload;
+			const json = (await res.json()) as Problem;
 
-			assert.equal('error' in json, true);
-			if ('error' in json) {
-				assert.equal(json.error.message, 'The `files` parameter is invalid');
-			}
+			assert.equal(json.status, 400);
+			assert.equal(json.title, 'Client error');
+			assert.equal(json.detail, 'The `files` parameter is invalid');
 		});
 
 		await t2.test('array, not every File', async () => {
@@ -85,13 +85,13 @@ await test('validator', async (t) => {
 			});
 
 			assert.equal(res.status, 400);
+			assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-			const json = (await res.json()) as MediaUpload;
+			const json = (await res.json()) as Problem;
 
-			assert.equal('error' in json, true);
-			if ('error' in json) {
-				assert.equal(json.error.message, 'The `files` parameter is invalid');
-			}
+			assert.equal(json.status, 400);
+			assert.equal(json.title, 'Client error');
+			assert.equal(json.detail, 'The `files` parameter is invalid');
 		});
 	});
 
@@ -109,13 +109,13 @@ await test('validator', async (t) => {
 			});
 
 			assert.equal(res.status, 400);
+			assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-			const json = (await res.json()) as MediaUpload;
+			const json = (await res.json()) as Problem;
 
-			assert.equal('error' in json, true);
-			if ('error' in json) {
-				assert.equal(json.error.message, 'The `overwrite` parameter can only be singular');
-			}
+			assert.equal(json.status, 400);
+			assert.equal(json.title, 'Client error');
+			assert.equal(json.detail, 'The `overwrite` parameter can only be singular');
 		});
 
 		await t2.test('object', async () => {
@@ -130,13 +130,13 @@ await test('validator', async (t) => {
 			});
 
 			assert.equal(res.status, 400);
+			assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-			const json = (await res.json()) as MediaUpload;
+			const json = (await res.json()) as Problem;
 
-			assert.equal('error' in json, true);
-			if ('error' in json) {
-				assert.equal(json.error.message, 'The `overwrite` parameter is invalid');
-			}
+			assert.equal(json.status, 400);
+			assert.equal(json.title, 'Client error');
+			assert.equal(json.detail, 'The `overwrite` parameter is invalid');
 		});
 	});
 });

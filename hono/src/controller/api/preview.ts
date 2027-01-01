@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import type { PreviewData, Preview as Result } from '../../../../@types/api.d.ts';
+import type { Preview as ApiResponse } from '../../../../@types/api.d.ts';
 // oxlint-disable-next-line import/extensions
 import Markdown from '../../../../remark/dist/Markdown.js';
 import type { Variables } from '../../app.ts';
@@ -17,13 +17,11 @@ export const previewApp = new Hono<{ Variables: Variables }>().post(validatorJso
 	const markdown = new Markdown({ lint: true });
 	const { value, messages } = await markdown.toHtml(requestBody.markdown);
 
-	const previewData: PreviewData = {
+	const responseData: ApiResponse = {
 		html: value.toString(),
 		// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 		messages: messages,
 	};
 
-	return context.json({
-		data: previewData,
-	} as Result);
+	return context.json(responseData);
 });

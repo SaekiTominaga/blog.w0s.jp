@@ -6,7 +6,7 @@ info:
   license:
     name: MIT
     url: https://opensource.org/license/mit
-  version: 1.0.0
+  version: 2.0.0
 
 servers:
   - url: https://blog.w0s.jp
@@ -37,37 +37,32 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - data
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      required:
-                        - id
-                      properties:
-                        id:
-                          description: Entry ID
-                          type: integer
-                          format: int32
-                          minimum: 1
-                        title:
-                          description: Title
-                          type: string
-                        registed:
-                          description: Posted date
-                          type: string
-                        updated:
-                          description: Last updated date
-                          type: string
+                type: array
+                items:
+                  type: object
+                  required:
+                    - id
+                  properties:
+                    id:
+                      description: Entry ID
+                      type: integer
+                      format: int32
+                      minimum: 1
+                    title:
+                      description: Title
+                      type: string
+                    registed:
+                      description: Posted date
+                      type: string
+                    updated:
+                      description: Last updated date
+                      type: string
         '400':
           description: Validation error
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
 
   /api/preview:
     post:
@@ -94,28 +89,23 @@ paths:
               schema:
                 type: object
                 required:
-                  - data
+                  - html
+                  - messages
                 properties:
-                  data:
-                    type: object
-                    required:
-                      - html
-                      - messages
-                    properties:
-                      html:
-                        description: Converted HTML
-                        type: string
-                      messages:
-                        description: VFileMessage
-                        type: array
-                        items:
-                          type: object
+                  html:
+                    description: Converted HTML
+                    type: string
+                  messages:
+                    description: VFileMessage
+                    type: array
+                    items:
+                      type: object
         '400':
           description: Validation error
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
 
   /api/media:
     post:
@@ -162,15 +152,15 @@ paths:
         '400':
           description: Validation error
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
         '401':
           description: Unauthorized
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
 
   /api/clear:
     post:
@@ -211,30 +201,33 @@ paths:
         '400':
           description: Validation error
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
         '401':
           description: Unauthorized
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/Problem'
 
 components:
   schemas:
-    Error:
+    Problem:
       type: object
       required:
-        - error
+        - title
       properties:
-        error:
-          type: object
-          required:
-            - message
-          properties:
-            message:
-              type: string
+        type:
+          type: string
+        status:
+          type: number
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
 
   securitySchemes:
     BasicAuth:

@@ -75,8 +75,8 @@ export const mediaUploadApp = new Hono<{ Variables: Variables }>().post(validato
 
 	const { files, overwrite } = req.valid('form');
 
-	const fileResults = await Promise.all(
-		files.map(async (file): Promise<ApiResponseData> => {
+	const fileResults: ApiResponse = await Promise.all(
+		files.map(async (file) => {
 			const mimeType = new MIMEType(file.type);
 			switch (mimeType.type) {
 				case 'image': {
@@ -126,5 +126,5 @@ export const mediaUploadApp = new Hono<{ Variables: Variables }>().post(validato
 		}),
 	);
 
-	return context.json(fileResults as ApiResponse);
+	return context.json(fileResults);
 });

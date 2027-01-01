@@ -1,7 +1,7 @@
 import { env } from '@w0s/env-value-type';
 import dayjs from 'dayjs';
 import { Hono } from 'hono';
-import type { EntrySummaryData, EntriesSummary as Result } from '../../../../@types/api.d.ts';
+import type { EntrySummary as ApiResponse } from '../../../../@types/api.d.ts';
 import type { Variables } from '../../app.ts';
 import EntryDao from '../../db/Entry.ts';
 import { query as validatorQuery } from '../../validator/entriesSummary.ts';
@@ -21,7 +21,7 @@ export const entriesSummaryApp = new Hono<{ Variables: Variables }>().get(valida
 
 	const entriesDto = await dao.findEntries(entryIds);
 
-	const summaryData: readonly EntrySummaryData[] = entryIds.map((id) => {
+	const responseData = entryIds.map((id): ApiResponse => {
 		const entryDto = entriesDto.find((entry) => entry.id === id);
 
 		return {
@@ -32,7 +32,5 @@ export const entriesSummaryApp = new Hono<{ Variables: Variables }>().get(valida
 		};
 	});
 
-	return context.json({
-		data: summaryData,
-	} as Result);
+	return context.json(responseData);
 });
