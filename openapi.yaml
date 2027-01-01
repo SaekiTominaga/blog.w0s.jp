@@ -11,11 +11,15 @@ info:
 servers:
   - url: https://blog.w0s.jp
 
+security:
+  - BasicAuth: []
+
 paths:
   /api/summary:
     get:
       summary: Retrieve entries summary data
       operationId: entryies-summary
+      security: []
       parameters:
         - name: id
           in: query
@@ -69,6 +73,7 @@ paths:
     post:
       summary: Preview of the message body
       operationId: preview
+      security: []
       requestBody:
         required: true
         content:
@@ -116,8 +121,6 @@ paths:
     post:
       summary: Upload media files
       operationId: media-upload
-      security:
-        - BasicAuth: []
       requestBody:
         required: true
         content:
@@ -173,8 +176,6 @@ paths:
     post:
       summary: Clear the cache files
       operationId: clear
-      security:
-        - BasicAuth: []
       requestBody:
         required: true
         content:
