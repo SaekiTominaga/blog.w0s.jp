@@ -179,6 +179,9 @@ importers:
       '@markuplint/react-spec':
         specifier: '=5.11.0'
         version: 5.11.0
+      '@redocly/cli':
+        specifier: '=2.99.0'
+        version: 2.99.0
       '@types/node':
         specifier: '=26.6.6'
         version: 26.6.6
@@ -1398,6 +1401,11 @@ packages:
   '@oxlint/plugins@1.99.0':
     resolution: {integrity: sha512-CjStYF1dca8eRftFH/oCDUCYSBOngmO191mve1OuDX4uPQKiHOHaG9zIeip1DTedkzXDyPfrQT5YuqLU0aalZw==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
+
+  '@redocly/cli@2.99.0':
+    resolution: {integrity: sha512-tnrYHg4coMQR1fecV8WSjEIM2Gn52buHZEZjooAeM0/3OzcLRpv30RwZF08bPT21fcMlVj4XjskfxYLcuPkR8A==}
+    engines: {node: '>=22.13.0', npm: '>=10'}
+    hasBin: true
 
   '@rollup/plugin-commonjs@29.1.2':
     resolution: {integrity: sha512-O2DAV5xoOIL2hufphHYOF0rvp08TE3EJ0sxSlBBU1Phmz1t6i6yMVkGEKrH3Yni/6Yu7T/qBkcmD0MWhVb2Kbg==}
@@ -3903,6 +3911,8 @@ snapshots:
     optional: true
 
   '@oxlint/plugins@1.99.0': {}
+
+  '@redocly/cli@2.99.0': {}
 
   '@rollup/plugin-commonjs@29.1.2(rollup@5.2.1)':
     dependencies:
