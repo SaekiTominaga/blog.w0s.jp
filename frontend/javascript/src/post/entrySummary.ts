@@ -1,45 +1,5 @@
-import type { EntriesSummary as ApiResponseEntriesSummary, EntrySummaryData as ApiResponseEntrySummaryData } from '../../../../@types/api.d.ts';
+import type { EntrySummary as ApiResponse, Problem } from '../../../../@types/api.d.ts';
 import { clear as templateClear, update as updateTemplate } from '../util/template.ts';
-
-/**
- * 本文のプレビューを実施
- *
- * @param $template - 本文プレビューを表示する要素
- * @param datas - 本文の HTML
- */
-const display = ($template: HTMLTemplateElement, datas: readonly (ApiResponseEntrySummaryData | string)[]): void => {
-	templateClear($template);
-
-	datas.forEach((data) => {
-		const $templateContent = $template.content.cloneNode(true) as HTMLElement;
-
-		if (typeof data === 'string') {
-			const $li = $templateContent.querySelector('li');
-			$li?.setHTMLUnsafe(data);
-		} else {
-			const { id, title, registed } = data;
-
-			if (title === undefined || registed === undefined) {
-				const $li = $templateContent.querySelector('li');
-				$li?.setHTMLUnsafe(`<strong>記事 ID ${String(id)} は存在しないか非公開</strong>`);
-			} else {
-				const $anchor = $templateContent.querySelector<HTMLAnchorElement>('.js-anchor');
-				if ($anchor !== null) {
-					$anchor.href = `/entry/${String(id)}`;
-					$anchor.textContent = title;
-				}
-
-				const $registed = $templateContent.querySelector('.js-registed');
-				if ($registed !== null) {
-					const registedDate = new Date(registed);
-					$registed.textContent = `${String(registedDate.getFullYear())}年${String(registedDate.getMonth() + 1)}月${String(registedDate.getDate())}日`;
-				}
-			}
-		}
-
-		updateTemplate($template, $templateContent);
-	});
-};
 
 const exec = async ($ctrl: HTMLInputElement, $output: HTMLTemplateElement): Promise<void> => {
 	const entryIds = $ctrl.value.split(',').filter((entryId) => entryId !== '');
@@ -55,14 +15,47 @@ const exec = async ($ctrl: HTMLInputElement, $output: HTMLTemplateElement): Prom
 
 	const response = await fetch(`/api/summary?${urlSearchParams.toString()}`);
 
-	const responseJson = (await response.json()) as ApiResponseEntriesSummary;
+	templateClear($output);
 
-	if ('error' in responseJson) {
-		display($output, [`<strong>${String(response.status)} ${response.statusText}: ${responseJson.error.message}</strong>`]);
+	if (response.headers.get('Content-Type') === 'application/problem+json') {
+		const responseJson = (await response.json()) as Problem;
+
+		const $templateContent = $output.content.cloneNode(true) as HTMLElement;
+
+		$templateContent
+			.querySelector('li')
+			?.setHTMLUnsafe(`<strong>${String(response.status)} ${response.statusText}: ${responseJson.detail ?? responseJson.title}</strong>`);
+
+		updateTemplate($output, $templateContent);
+
+		return;
 	}
-	if ('data' in responseJson) {
-		display($output, responseJson.data);
-	}
+
+	const responseJson = (await response.json()) as ApiResponse[];
+	responseJson.forEach((data) => {
+		const $templateContent = $output.content.cloneNode(true) as HTMLElement;
+
+		const { id, title, registed } = data;
+
+		if (title === undefined || registed === undefined) {
+			const $li = $templateContent.querySelector('li');
+			$li?.setHTMLUnsafe(`<strong>記事 ID ${String(id)} は存在しないか非公開</strong>`);
+		} else {
+			const $anchor = $templateContent.querySelector<HTMLAnchorElement>('.js-anchor');
+			if ($anchor !== null) {
+				$anchor.href = `/entry/${String(id)}`;
+				$anchor.textContent = title;
+			}
+
+			const $registed = $templateContent.querySelector('.js-registed');
+			if ($registed !== null) {
+				const registedDate = new Date(registed);
+				$registed.textContent = `${String(registedDate.getFullYear())}年${String(registedDate.getMonth() + 1)}月${String(registedDate.getDate())}日`;
+			}
+		}
+
+		updateTemplate($output, $templateContent);
+	});
 };
 
 /**

@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import type { Preview } from '../../../../@types/api.d.ts';
+import type { Preview, Problem } from '../../../../@types/api.d.ts';
 import app from '../../app.ts';
 
 await test('GET', async () => {
@@ -20,13 +20,13 @@ await test('invalid paramater', async () => {
 	});
 
 	assert.equal(res.status, 400);
+	assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-	const json = (await res.json()) as Preview;
+	const json = (await res.json()) as Problem;
 
-	assert.equal('error' in json, true);
-	if ('error' in json) {
-		assert.equal(json.error.message, 'The `md` parameter is invalid');
-	}
+	assert.equal(json.status, 400);
+	assert.equal(json.title, 'Client error');
+	assert.equal(json.detail, 'The `md` parameter is invalid');
 });
 
 await test('not JSON', async () => {
@@ -38,13 +38,13 @@ await test('not JSON', async () => {
 	});
 
 	assert.equal(res.status, 400);
+	assert.equal(res.headers.get('Content-Type'), 'application/problem+json');
 
-	const json = (await res.json()) as Preview;
+	const json = (await res.json()) as Problem;
 
-	assert.equal('error' in json, true);
-	if ('error' in json) {
-		assert.equal(json.error.message, 'The `md` parameter is invalid');
-	}
+	assert.equal(json.status, 400);
+	assert.equal(json.title, 'Client error');
+	assert.equal(json.detail, 'The `md` parameter is invalid');
 });
 
 await test('no error', async () => {
@@ -61,9 +61,6 @@ await test('no error', async () => {
 
 	const json = (await res.json()) as Preview;
 
-	assert.equal('data' in json, true);
-	if ('data' in json) {
-		assert.equal(json.data.html, '<p>text<em>em</em></p>');
-		assert.equal(json.data.messages.length, 0);
-	}
+	assert.equal(json.html, '<p>text<em>em</em></p>');
+	assert.equal(json.messages.length, 0);
 });

@@ -1,5 +1,5 @@
 import type { VFileMessage } from 'vfile-message';
-import type { Preview as ApiResponsePreview } from '../../../../@types/api.d.ts';
+import type { Preview as ApiResponsePreview, Problem } from '../../../../@types/api.d.ts';
 
 /**
  * Markdown 変換に際してのメッセージを表示
@@ -124,14 +124,16 @@ const preview = async (
 		}),
 	});
 
+	if (response.headers.get('Content-Type') === 'application/problem+json') {
+		const responseJson = (await response.json()) as Problem;
+		setPreview($previewTemplate, `<strong>${String(response.status)} ${response.statusText}: ${responseJson.detail ?? responseJson.title}</strong>`);
+
+		return;
+	}
+
 	const responseJson = (await response.json()) as ApiResponsePreview;
 
-	if ('error' in responseJson) {
-		setPreview($previewTemplate, `<strong>${String(response.status)} ${response.statusText}: ${responseJson.error.message}</strong>`);
-	}
-	if ('data' in responseJson) {
-		setMessages($messagesTemplate, responseJson.data.messages);
-		setPreview($previewTemplate, responseJson.data.html);
-	}
+	setMessages($messagesTemplate, responseJson.messages);
+	setPreview($previewTemplate, responseJson.html);
 };
 export default preview;

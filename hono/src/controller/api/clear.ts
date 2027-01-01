@@ -65,5 +65,5 @@ export const clearApp = new Hono<{ Variables: Variables }>().post(validatorForm,
 		return context.text(`${results.map((result) => `${result.success ? '✅' : '❌'} ${result.message}`).join('\n')}\n\n`);
 	}
 
-	return context.json(results as ApiResponse);
+	return context.json(results);
 });

@@ -109,7 +109,8 @@ await test('fetch error', async () => {
 				url: 'http://example.com/sample',
 				status: 404,
 				statusText: 'Not Found',
-				json: () => Promise.resolve({ error: { message: 'message' } }),
+				headers: new Headers({ 'Content-Type': 'application/problem+json' }),
+				json: () => Promise.resolve({ status: 404, title: 'title', detail: 'detail' }),
 			}),
 		);
 	});
@@ -133,7 +134,7 @@ await test('fetch error', async () => {
 
 	assert.equal($parent?.hidden, false);
 	assert.equal($li?.length, 1);
-	assert.equal($li.item(0).innerHTML, '<strong>404 Not Found: message</strong>');
+	assert.equal($li.item(0).innerHTML, '<strong>404 Not Found: detail</strong>');
 });
 
 await test('load event', async (t) => {
@@ -170,7 +171,8 @@ await test('load event', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
-					json: () => Promise.resolve({ data: [{ id: 1 }] }),
+					headers: new Headers({ 'Content-Type': 'application/json' }),
+					json: () => Promise.resolve([{ id: 1 }]),
 				}),
 			);
 		});
@@ -193,7 +195,8 @@ await test('load event', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
-					json: () => Promise.resolve({ data: [{ id: 1 }, { id: 2, title: 'title', registed: '2001-02-03' }] }),
+					headers: new Headers({ 'Content-Type': 'application/json' }),
+					json: () => Promise.resolve([{ id: 1 }, { id: 2, title: 'title', registed: '2001-02-03' }]),
 				}),
 			);
 		});

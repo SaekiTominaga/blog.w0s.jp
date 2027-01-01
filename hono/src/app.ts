@@ -10,6 +10,7 @@ import { HTTPException } from 'hono/http-exception';
 import ipRangeCheck from 'ip-range-check';
 import maxmind, { type CountryResponse } from 'maxmind';
 import type { Logger } from 'winston';
+import type { Problem } from '../../@types/api.d.ts';
 import config from './config/hono.ts';
 import { adminApp } from './controller/admin.ts';
 import { clearApp as apiClearApp } from './controller/api/clear.ts';
@@ -306,15 +307,15 @@ app.onError(async (err, context) => {
 	const message = err instanceof HTTPException ? err.message : undefined;
 
 	if (isApi(context)) {
-		return context.json(
-			{
-				error: {
-					message: message !== undefined && message !== '' ? message : title,
-				},
-			},
-			status,
-			Object.fromEntries(headers.entries()),
-		);
+		const object: Problem = {
+			status: status,
+			title: title,
+			detail: message,
+		};
+
+		headers.set('Content-Type', 'application/problem+json');
+
+		return context.json(object, status, Object.fromEntries(headers.entries()));
 	}
 
 	const html = (await fs.promises.readFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/${htmlFilePath}`)).toString();

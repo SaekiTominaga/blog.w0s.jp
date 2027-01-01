@@ -50,7 +50,8 @@ await test('fetch error', async () => {
 				url: 'http://example.com/sample',
 				status: 404,
 				statusText: 'Not Found',
-				json: () => Promise.resolve({ error: { message: 'message' } }),
+				headers: new Headers({ 'Content-Type': 'application/problem+json' }),
+				json: () => Promise.resolve({ status: 404, title: 'title', detail: 'detail' }),
 			}),
 		);
 	});
@@ -68,7 +69,7 @@ await test('fetch error', async () => {
 	const $parent = $previewTemplate.parentElement;
 
 	assert.equal($parent?.hidden, true);
-	assert.equal($parent.querySelector(':scope > div')?.innerHTML, '<strong>404 Not Found: message</strong>');
+	assert.equal($parent.querySelector(':scope > div')?.innerHTML, '<strong>404 Not Found: detail</strong>');
 });
 
 await test('preview HTML', async (t) => {
@@ -77,7 +78,8 @@ await test('preview HTML', async (t) => {
 		globalThis.fetch = mock.fn(() =>
 			Promise.resolve({
 				ok: true,
-				json: () => Promise.resolve({ data: { html: '<p>text</p>', messages: [] } }),
+				headers: new Headers({ 'Content-Type': 'application/json' }),
+				json: () => Promise.resolve({ html: '<p>text</p>', messages: [] }),
 			}),
 		);
 	});
@@ -104,19 +106,18 @@ await test('messages', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
+					headers: new Headers({ 'Content-Type': 'application/json' }),
 					json: () =>
 						Promise.resolve({
-							data: {
-								html: '<p>text</p>',
-								messages: [
-									{
-										line: 1,
-										column: 2,
-										ruleId: 'no-recommended-foo',
-										reason: 'Reason',
-									},
-								],
-							},
+							html: '<p>text</p>',
+							messages: [
+								{
+									line: 1,
+									column: 2,
+									ruleId: 'no-recommended-foo',
+									reason: 'Reason',
+								},
+							],
 						}),
 				}),
 			);
@@ -150,19 +151,18 @@ await test('messages', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
+					headers: new Headers({ 'Content-Type': 'application/json' }),
 					json: () =>
 						Promise.resolve({
-							data: {
-								html: '<p>text</p>',
-								messages: [
-									{
-										line: 1,
-										column: 2,
-										ruleId: 'no-foo',
-										reason: 'Reason',
-									},
-								],
-							},
+							html: '<p>text</p>',
+							messages: [
+								{
+									line: 1,
+									column: 2,
+									ruleId: 'no-foo',
+									reason: 'Reason',
+								},
+							],
 						}),
 				}),
 			);
@@ -196,20 +196,19 @@ await test('messages', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
+					headers: new Headers({ 'Content-Type': 'application/json' }),
 					json: () =>
 						Promise.resolve({
-							data: {
-								html: '<p>text</p>',
-								messages: [
-									{
-										line: 1,
-										column: 2,
-										ruleId: 'no-foo',
-										reason: 'Reason',
-										url: 'http://example.com/',
-									},
-								],
-							},
+							html: '<p>text</p>',
+							messages: [
+								{
+									line: 1,
+									column: 2,
+									ruleId: 'no-foo',
+									reason: 'Reason',
+									url: 'http://example.com/',
+								},
+							],
 						}),
 				}),
 			);
@@ -236,29 +235,28 @@ await test('messages', async (t) => {
 			globalThis.fetch = mock.fn(() =>
 				Promise.resolve({
 					ok: true,
+					headers: new Headers({ 'Content-Type': 'application/json' }),
 					json: () =>
 						Promise.resolve({
-							data: {
-								html: '<p>text</p>',
-								messages: [
-									{
-										line: 2,
-										column: 1,
-										reason: 'Reason1',
-									},
-									{
-										reason: 'Reason2',
-									},
-									{
-										reason: 'Reason3',
-									},
-									{
-										line: 1,
-										column: 2,
-										reason: 'Reason4',
-									},
-								],
-							},
+							html: '<p>text</p>',
+							messages: [
+								{
+									line: 2,
+									column: 1,
+									reason: 'Reason1',
+								},
+								{
+									reason: 'Reason2',
+								},
+								{
+									reason: 'Reason3',
+								},
+								{
+									line: 1,
+									column: 2,
+									reason: 'Reason4',
+								},
+							],
 						}),
 				}),
 			);
