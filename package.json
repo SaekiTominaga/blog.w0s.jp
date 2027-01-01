@@ -3,11 +3,13 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"build-docs": "redocly build-docs openapi.yaml -o public/openapi.html",
 		"lint": "pnpm run /^lint:.*/",
 		"lint:html-template": "markuplint \"hono/src/views/**/*.tsx\" \"template/**/*.html\"",
 		"lint:html-output": "markuplint \".html/**/*.html\"",
 		"lint:css": "stylelint -f verbose \"frontend/css\"",
-		"lint:js": "oxlint"
+		"lint:js": "oxlint",
+		"lint:openapi": "redocly lint openapi.yaml"
 	},
 	"dependencies": {
 		"oxfmt": "=0.84.0",
@@ -16,6 +18,7 @@
 	"devDependencies": {
 		"@markuplint/jsx-parser": "=5.11.0",
 		"@markuplint/react-spec": "=5.11.0",
+		"@redocly/cli": "=2.99.0",
 		"@types/node": "=26.6.6",
 		"@w0s/markuplint-config": "=4.1.0",
 		"@w0s/oxlint-config": "=1.0.9",

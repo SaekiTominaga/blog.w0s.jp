@@ -1,0 +1,241 @@
+openapi: 3.1.2
+
+info:
+  title: blog.w0s.jp
+  summary: API for use in this blog
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+  version: 1.0.0
+
+servers:
+  - url: https://blog.w0s.jp
+
+paths:
+  /api/summary:
+    get:
+      summary: Retrieve entries summary data
+      operationId: entryies-summary
+      parameters:
+        - name: id
+          in: query
+          description: Entry ID
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int32
+              minimum: 1
+      responses:
+        '200':
+          description: Successful completion
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Entry ID
+                          type: integer
+                          format: int32
+                          minimum: 1
+                        title:
+                          description: Title
+                          type: string
+                        registed:
+                          description: Posted date
+                          type: string
+                        updated:
+                          description: Last updated date
+                          type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/preview:
+    post:
+      summary: Preview of the message body
+      operationId: preview
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - md
+              properties:
+                md:
+                  description: Markdown string
+                  type: string
+      responses:
+        '200':
+          description: Successful completion
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: object
+                    required:
+                      - html
+                      - messages
+                    properties:
+                      html:
+                        description: Converted HTML
+                        type: string
+                      messages:
+                        description: VFileMessage
+                        type: array
+                        items:
+                          type: object
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/media:
+    post:
+      summary: Upload media files
+      operationId: media-upload
+      security:
+        - BasicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                files:
+                  description: Files to upload
+                  type: array
+                  items:
+                    type: object
+                overwrite:
+                  description: Whether to overwrite an existing file
+                  type: boolean
+      responses:
+        '200':
+          description: Successful completion
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - success
+                    - message
+                    - filename
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+                    filename:
+                      type: string
+                    thumbnails:
+                      type: array
+                      items:
+                        type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/clear:
+    post:
+      summary: Clear the cache files
+      operationId: clear
+      security:
+        - BasicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              properties:
+                response:
+                  description: Return format
+                  type: string
+                  enum:
+                    - json
+                    - text
+      responses:
+        '200':
+          description: Successful completion
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - success
+                    - message
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+            text/plain:
+              schema:
+                type: string
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+          properties:
+            message:
+              type: string
+
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
