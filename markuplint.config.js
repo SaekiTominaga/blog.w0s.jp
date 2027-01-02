@@ -36,19 +36,6 @@ export default {
 			},
 		},
 		{
-			selector: '.l-entry__body',
-			rules: {
-				'no-empty-palpable-content': false,
-			},
-		},
-		{
-			/* Customizable Select */
-			selector: '.c-search__engine',
-			rules: {
-				'permitted-contents': false,
-			},
-		},
-		{
 			selector: '.adsbygoogle',
 			rules: {
 				'no-empty-palpable-content': false,
@@ -61,20 +48,6 @@ export default {
 			inheritance: true,
 			rules: {
 				'class-naming': false,
-			},
-		},
-		{
-			/* Customizable Select */
-			selector: '.c-search__engine',
-			inheritance: true,
-			rules: {
-				'no-unescaped-char': false,
-			},
-		},
-		{
-			selector: 'ImagePreview',
-			rules: {
-				'no-empty-palpable-content': false,
 			},
 		},
 	],
@@ -105,28 +78,12 @@ export default {
 		'**/*.tsx': {
 			nodeRules: [
 				{
-					selector: 'title',
-					rules: {
-						'permitted-contents': false, // 変数を使用すると「必要以上のコンテンツがあります。必要な要素数の最大は1です」のエラーになる
-					},
-				},
-				{
-					selector: 'FormCheckbox,FormFile, FormText:not([label]), FormTextarea',
+					selector: 'FormCheckbox, FormFile, FormText:not([label]), FormTextarea',
 					rules: {
 						'require-accessible-name': false, // pretenders を設定していてもエラーになる
 					},
 				},
 			],
-		},
-		'./hono/src/views/components/**/*.tsx': {
-			rules: {
-				'no-empty-palpable-content': false,
-			},
-		},
-		'./hono/src/views/layouts/**/*.tsx': {
-			rules: {
-				'no-empty-palpable-content': false,
-			},
 		},
 	},
 };

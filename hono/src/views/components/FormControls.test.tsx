@@ -7,10 +7,10 @@ await test('no attribute', async () => {
 	assert.equal(
 		await render(
 			<FormControls>
-				<p></p>
+				<p>text</p>
 			</FormControls>,
 		),
-		'<div class="c-form-controls  "><p></p></div>',
+		'<div class="c-form-controls  "><p>text</p></div>',
 	);
 });
 
@@ -19,10 +19,10 @@ await test('type', async (t) => {
 		assert.equal(
 			await render(
 				<FormControls type="checkbox">
-					<p></p>
+					<p>text</p>
 				</FormControls>,
 			),
-			'<div class="c-form-controls -checkbox "><p></p></div>',
+			'<div class="c-form-controls -checkbox "><p>text</p></div>',
 		);
 	});
 
@@ -30,10 +30,10 @@ await test('type', async (t) => {
 		assert.equal(
 			await render(
 				<FormControls type="radiogroup">
-					<li></li>
+					<li>list</li>
 				</FormControls>,
 			),
-			'<ul class="c-form-controls " role="radiogroup"><li></li></ul>',
+			'<ul class="c-form-controls " role="radiogroup"><li>list</li></ul>',
 		);
 	});
 });
@@ -43,10 +43,10 @@ await test('size', async (t) => {
 		assert.equal(
 			await render(
 				<FormControls type="checkbox" size="full">
-					<p></p>
+					<p>text</p>
 				</FormControls>,
 			),
-			'<div class="c-form-controls -checkbox -full"><p></p></div>',
+			'<div class="c-form-controls -checkbox -full"><p>text</p></div>',
 		);
 	});
 
@@ -54,10 +54,10 @@ await test('size', async (t) => {
 		assert.equal(
 			await render(
 				<FormControls type="radiogroup" size="full">
-					<li></li>
+					<li>list</li>
 				</FormControls>,
 			),
-			'<ul class="c-form-controls -full" role="radiogroup"><li></li></ul>',
+			'<ul class="c-form-controls -full" role="radiogroup"><li>list</li></ul>',
 		);
 	});
 });
@@ -66,9 +66,9 @@ await test('additional attributes', async () => {
 	assert.equal(
 		await render(
 			<FormControls aria-labelledby="id">
-				<p></p>
+				<p>text</p>
 			</FormControls>,
 		),
-		'<div class="c-form-controls  " aria-labelledby="id"><p></p></div>',
+		'<div class="c-form-controls  " aria-labelledby="id"><p>text</p></div>',
 	);
 });
